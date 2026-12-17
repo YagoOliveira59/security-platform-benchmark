@@ -1,0 +1,12 @@
+Copyright (c) 2026 Yago Oliveira
+
+The files in labels/, results/ and floors.json, and corpus.json, are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You may share and adapt them for any purpose, provided you give appropriate credit,
+link to the license and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The files in scanner-output/ were produced by Trivy and KICS on the projects listed in
+corpus.json. They may quote short lines of those projects, which keep their own licenses.

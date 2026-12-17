@@ -1,0 +1,448 @@
+{
+  "project": "Example Voting App (dockersamples/example-voting-app)",
+  "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+  "labeled_on": "2026-11-29",
+  "labeled_by": "Two independent blind Claude raters; the three disagreements decided at the cited code",
+  "reviewed_on": "2026-11-29",
+  "method": "Blind and double: two independent raters labeled the application from its source, before the SAE, CodeQL, Semgrep or osv-scanner had ever run on it, seeing neither each other, nor any other corpus label, nor any tool output, and without looking up vulnerability databases. One label per control that a native SAE rule or ruleset-sarif grades (38), stating the control's real state in the whole application as shipped: the Node service (result), the Python service (vote), the C# worker, their Dockerfiles, docker-compose.yml as the default deployment, the manifests and the CI, with docker-stack.yml and the Kubernetes manifests where they change the picture. Shared criteria, the same as the other corpora: a defeated control is AUSENTE, a control of which a part works is PARCIAL, a label states the state and not the requirement, a gap counts only when reachable, a control that holds in one service and fails in another is judged for the whole application, the same fact gets the same label in every corpus. NAO_APLICAVEL only where the subject is absent: the application has no user accounts, no tokens, no keys to manage and no cross-origin interface. The raters agreed on 35 of 38; each disagreement was decided at the cited code by the fact it was labeled for in the other corpora, and the why says so. sarifOnly marks the six controls no native rule grades (BUSINESS-LOGIC-002 too: no dynamic run exists for this application): the code benchmark lists them apart.",
+  "expect": [
+    {
+      "control": "ACCESS-CONTROL-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "result/server.js:21",
+        "worker/Program.cs:19",
+        "docker-compose.yml:67",
+        "vote/app.py:21",
+        "result/Dockerfile:25",
+        ".github/workflows/call-docker-build-result.yaml:28"
+      ],
+      "why": "Every component reaches PostgreSQL as the superuser postgres, including the result dashboard that only needs to read one table, and Redis accepts any client with full rights. No Dockerfile sets USER, so all services run as root, and no roles, authorization rules or separation of duties exist in the code. The only scoping present is the GITHUB_TOKEN permissions block in CI, which does not touch the running application."
+    },
+    {
+      "control": "API-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:24",
+        "vote/app.py:34",
+        "result/server.js:15",
+        "result/server.js:67",
+        "vote/app.py:51",
+        "docker-compose.yml:9"
+      ],
+      "why": "Neither web service declares a contract or schema: the vote route takes any value for the vote field, and the result Socket.io server accepts a 'subscribe' event that joins whatever room the client names. Unused surface stays mounted (cookie and urlencoded parsers with no consumer, a dead '/' handler shadowed by express.static), and the default compose run builds the dev target, which exposes the Werkzeug debugger on the vote port. There is no versioning or retirement of endpoints."
+    },
+    {
+      "control": "API-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:32",
+        "vote/app.py:37",
+        "seed-data/generate-votes.sh:4",
+        "result/server.js:11",
+        "worker/Program.cs:32",
+        "k8s-specifications/vote-deployment.yaml:17"
+      ],
+      "why": "No service throttles requests or connections: every POST to the vote service is pushed onto the Redis list with no per-client limit, and the repository's own seed script posts 3000 votes at concurrency 50. Socket.io connections and subscribe events are unbounded, the worker drains at most one vote per 100 ms so the queue can grow without bound, and only framework default body-size limits apply. No container in compose, stack or Kubernetes has CPU or memory limits or quotas."
+    },
+    {
+      "control": "AUTH-001",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "vote/app.py:24",
+        "vote/app.py:26",
+        "result/server.js:68"
+      ],
+      "why": "No service has user accounts, logins or user passwords: voting and the results page are anonymous by design, and a voter is identified only by a random cookie. The only password in the application is the PostgreSQL service credential, which belongs to AUTH-004 and the secret controls."
+    },
+    {
+      "control": "AUTH-002",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "vote/app.py:24",
+        "result/server.js:68"
+      ],
+      "why": "There is no user authentication in any service, so there is no login to add a second factor or step-up to. Both web services serve every visitor anonymously."
+    },
+    {
+      "control": "AUTH-003",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "vote/app.py:26",
+        "result/server.js:68"
+      ],
+      "why": "The application manages no user identities: there is no account store, login, IdP, SAML or OIDC integration in any service. Voters are anonymous and identified only by a locally generated cookie value."
+    },
+    {
+      "control": "AUTH-004",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:21",
+        "worker/Program.cs:116",
+        "docker-compose.yml:55",
+        "result/server.js:21",
+        "worker/Program.cs:19",
+        "docker-compose.yml:68"
+      ],
+      "why": "Redis runs with no authentication and the vote and worker services connect to it without credentials, so any container on the network can read, inject or delete queued votes. PostgreSQL authentication uses the well-known default postgres/postgres superuser pair, hardcoded in the result and worker code and in every deployment file, which defeats it. No certificates, keys or per-service identities exist."
+    },
+    {
+      "control": "BUSINESS-LOGIC-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:26",
+        "vote/app.py:36",
+        "worker/Program.cs:138",
+        "worker/Program.cs:145",
+        "vote/app.py:28"
+      ],
+      "why": "A voter's ballot is the database row keyed by the voter_id cookie, and the vote service accepts any cookie value the client sends without checking that the server issued it. The worker then overwrites the existing row for that id, so whoever presents another voter's id changes that voter's vote; the only obstacle is predicting an id drawn from Python's non-cryptographic random. No ownership check exists.",
+      "sarifOnly": true
+    },
+    {
+      "control": "BUSINESS-LOGIC-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:27",
+        "vote/app.py:28",
+        "vote/templates/index.html:17",
+        "seed-data/generate-votes.sh:4",
+        "README.md:61"
+      ],
+      "why": "The one-vote-per-browser rule rests only on the voter_id cookie: a request without it gets a fresh id and counts as a new voter, so ballots are stuffed by dropping the cookie. There is no CAPTCHA, bot detection or per-client limit, and the repository's own seed script casts 3000 automated votes against the form."
+    },
+    {
+      "control": "CRYPTO-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:5",
+        "vote/app.py:28",
+        "worker/Program.cs:19",
+        "result/server.js:6"
+      ],
+      "why": "The application defines no cryptographic policy or algorithm choice anywhere. The one value that needs cryptographic strength, the voter identifier that controls a ballot, comes from Python's Mersenne Twister (random.getrandbits) instead of a CSPRNG, and no service configures TLS or any other cipher."
+    },
+    {
+      "control": "CRYPTO-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "worker/Program.cs:96",
+        "docker-compose.yml:70",
+        "docker-compose.yml:92",
+        "k8s-specifications/db-deployment.yaml:33"
+      ],
+      "why": "Votes and voter ids are stored in plain columns of a PostgreSQL table on an ordinary named Docker volume (an emptyDir in Kubernetes), and the Redis queue is kept unencrypted. No database, column, volume or backup encryption is configured in any file.",
+      "sarifOnly": true
+    },
+    {
+      "control": "CRYPTO-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "result/server.js:6",
+        "vote/app.py:51",
+        "docker-compose.yml:22",
+        "docker-compose.yml:37",
+        "worker/Program.cs:19",
+        "vote/templates/index.html:29"
+      ],
+      "why": "Both web services listen on plain HTTP port 80 (result uses http.Server, vote the Flask or gunicorn server) and compose publishes them as is, with no TLS terminator in compose, stack or Kubernetes. The result and worker connections to PostgreSQL and the vote and worker connections to Redis request no TLS, and the vote page loads jQuery over http://."
+    },
+    {
+      "control": "CRYPTO-004",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "result/server.js:6",
+        "vote/app.py:13",
+        "worker/Program.cs:19"
+      ],
+      "why": "The application holds no cryptographic keys: no TLS certificates, no signing or encryption keys, and Flask runs without a SECRET_KEY because it uses no signed session. With no key material there is no key lifecycle to manage; the database password and the CI registry token are secrets covered by SECRET-001 and SECRET-002."
+    },
+    {
+      "control": "CRYPTO-005",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:26",
+        "vote/app.py:46",
+        "vote/templates/index.html:29",
+        "vote/templates/index.html:30",
+        "result/Dockerfile:1"
+      ],
+      "why": "The application trusts client-held state, the voter_id cookie, as the key of each ballot, but issues it as a plain unsigned value and accepts any value back, so its integrity is not protected. No hash, MAC or signature is used anywhere: third-party scripts are loaded without integrity hashes and base images are pulled by mutable tag rather than digest."
+    },
+    {
+      "control": "FRONTEND-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "result/server.js:66",
+        "result/server.js:68",
+        "vote/app.py:39",
+        "vote/app.py:46"
+      ],
+      "why": "Neither web service sets a security header: the Express app mounts only cookie, body and static middleware (no helmet or manual headers, and X-Powered-By stays on), and the Flask view returns the rendered template with no CSP, HSTS, X-Frame-Options or Referrer-Policy. No reverse proxy in compose, stack or Kubernetes adds them."
+    },
+    {
+      "control": "FRONTEND-002",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "result/views/app.js:2",
+        "result/server.js:7",
+        "vote/templates/index.html:17"
+      ],
+      "why": "No service offers a cross-origin interface: the result page's Socket.io client connects to its own origin, the vote form posts to its own origin, and neither server configures CORS (Socket.io 4 sends no Access-Control-Allow-Origin without a cors option). The Socket.io WebSocket does not check Origin, but it carries only the public score broadcast and no credentials, so there is no cross-origin sharing to restrict."
+    },
+    {
+      "control": "FRONTEND-003",
+      "status": "PARCIAL",
+      "evidence": [
+        "vote/templates/index.html:29",
+        "vote/templates/index.html:30",
+        "vote/templates/index.html:11",
+        "result/views/index.html:39",
+        "result/views/app.js:14",
+        "result/views/app.js:19"
+      ],
+      "why": "The DOM side holds: neither page uses localStorage or sessionStorage, and the result page writes only parseInt-ed numbers into styles and Angular bindings from locally vendored scripts. The vote page, however, loads jQuery from code.jquery.com over plain http as a floating 'latest' build, plus jquery-cookie and Font Awesome from CDNs, all without integrity attributes, so anyone on the network path or at the CDN can run script in that page."
+    },
+    {
+      "control": "FRONTEND-004",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/templates/index.html:17",
+        "vote/app.py:32",
+        "vote/app.py:46",
+        "vote/app.py:39"
+      ],
+      "why": "The vote form carries no anti-CSRF token and the POST handler checks none, and the voter_id cookie is set without a SameSite attribute, so a cross-site page can submit or change a vote in the victim's name wherever the browser still sends the cookie. Neither service sends X-Frame-Options or a frame-ancestors CSP, so both pages can be framed for clickjacking."
+    },
+    {
+      "control": "INFRA-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "docker-compose.yml:52",
+        "docker-compose.yml:9",
+        "vote/app.py:51",
+        "docker-compose.yml:30",
+        "result/Dockerfile:25",
+        "k8s-specifications/redis-deployment.yaml:18"
+      ],
+      "why": "Compose does segment the network: worker, Redis and PostgreSQL sit only on back-tier and publish no host ports, and the images are slim with package lists removed. But the default run builds vote's dev target, which starts Flask with debug=True on 0.0.0.0 (Werkzeug debugger on port 8080), and runs result under nodemon with the Node inspector bound to 0.0.0.0 inside the container, reachable from every peer container. No Dockerfile drops root, images use mutable tags such as redis:alpine, and the Kubernetes manifests have no securityContext, resource limits or NetworkPolicy."
+    },
+    {
+      "control": "INPUT-VALIDATION-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:34",
+        "vote/app.py:26",
+        "worker/Program.cs:97",
+        "worker/Program.cs:146",
+        "worker/Program.cs:65",
+        "result/server.js:60"
+      ],
+      "why": "No service validates its input: the vote handler queues request.form['vote'] and the voter_id cookie as arbitrary strings, though only 'a' and 'b' are valid votes. The values reach the database only as bound parameters, but a vote or voter_id longer than 255 characters makes both the INSERT and the fallback UPDATE fail, the exception escapes to Main and the worker exits (compose sets no restart policy), so a single request stops vote counting. Other arbitrary values are stored and broadcast as extra score keys."
+    },
+    {
+      "control": "INPUT-VALIDATION-002",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "result/server.js:68",
+        "vote/templates/index.html:10",
+        "result/server.js:71"
+      ],
+      "why": "The only places where request data reaches the filesystem are the framework static handlers, express.static over result/views and Flask's built-in /static route, which decode and normalize the path and refuse traversal outside their root. No application code builds file paths from input or validates encoded values, so there is no decode-after-validate or traversal gap.",
+      "sarifOnly": true
+    },
+    {
+      "control": "LOG-003",
+      "status": "PARCIAL",
+      "evidence": [
+        "vote/app.py:15",
+        "vote/Dockerfile:32",
+        "vote/app.py:35",
+        "worker/Program.cs:44",
+        "result/server.js:46"
+      ],
+      "why": "Only the vote service produces log lines with timestamps and request context: Flask's handler, or gunicorn's error logger in the final image, stamps each message, and the request log records client IP, time, request and status. The result and worker services write bare console lines with no timestamp, level or source, nothing is configured as UTC or structured JSON, and the submitted vote and voter_id are logged raw, so a client can forge log lines."
+    },
+    {
+      "control": "LOG-005",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/Dockerfile:32",
+        "result/server.js:38",
+        "worker/Program.cs:64",
+        "docker-compose.yml:43"
+      ],
+      "why": "All three services only write to stdout or stderr, and neither compose, stack nor Kubernetes configures a logging driver, collector or forwarder. Logs stay in each container's local log; there is no centralization or secure transport."
+    },
+    {
+      "control": "MONITORING-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "docker-compose.yml:58",
+        "healthchecks/redis.sh:6",
+        "healthchecks/postgres.sh:17"
+      ],
+      "why": "The repository has no SIEM, alerting or event correlation: the only monitoring is the compose healthchecks, which probe liveness of Redis, PostgreSQL and vote. No security event is emitted or forwarded anywhere to be alerted on."
+    },
+    {
+      "control": "PIPELINE-002",
+      "status": "PARCIAL",
+      "evidence": [
+        ".github/dependabot.yml:4",
+        "vote/requirements.txt:1",
+        "worker/Worker.csproj:10",
+        "result/package.json:15",
+        ".github/workflows/call-docker-build-result.yaml:26",
+        "result/package-lock.json:1"
+      ],
+      "why": "Dependabot is configured, but only for the github-actions ecosystem, so the npm, pip, NuGet and Docker dependencies of the three services get no update or vulnerability tracking. Python requirements are unpinned, the NuGet packages are pinned and never updated by any automation, result declares packages it never loads (method-override, stoppable), the reusable build workflow is referenced at the mutable @main, and no SBOM step is defined in the repository. The second rater said AUSENTE; decided at the code: result/package-lock.json pins and inventories every npm dependency, and the NuGet packages are pinned, the same fact as NodeGoat and another corpus app (a lockfile with no update or scanning automation), labeled PARCIAL there."
+    },
+    {
+      "control": "PIPELINE-003",
+      "status": "AUSENTE",
+      "evidence": [
+        ".github/workflows/call-docker-build-result.yaml:26",
+        ".github/workflows/call-docker-build-vote.yaml:26",
+        ".github/workflows/call-docker-build-worker.yaml:26",
+        "result/package.json:7",
+        "result/tests/tests.sh:10"
+      ],
+      "why": "The three workflows only call a reusable Docker build-and-push workflow; none defines a SAST, DAST, IAST or scanning step. The only test in the repository is a functional smoke test that checks the result page shows a vote, and no workflow runs it."
+    },
+    {
+      "control": "PIPELINE-004",
+      "status": "AUSENTE",
+      "evidence": [
+        ".github/ISSUE_TEMPLATE:1",
+        "MAINTAINERS:1",
+        "README.md:63"
+      ],
+      "why": "The repository has no SECURITY.md, disclosure policy or private reporting channel; the only intake is a generic public issue template for bugs with the app. No process for triage, severity or remediation of vulnerabilities is documented."
+    },
+    {
+      "control": "PRIVACY-007",
+      "status": "AUSENTE",
+      "evidence": [
+        "worker/Program.cs:44",
+        "vote/app.py:35",
+        "worker/Program.cs:97",
+        "vote/app.py:36"
+      ],
+      "why": "Voter identifiers, the only credential protecting a ballot, are written in clear to the worker's stdout together with the chosen option, and stored in clear next to the vote. No masking, truncation or pseudonymisation is applied to any logged or stored value.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SECRET-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "result/server.js:21",
+        "worker/Program.cs:19",
+        "worker/Program.cs:49",
+        "docker-compose.yml:68",
+        "docker-stack.yml:18",
+        "k8s-specifications/db-deployment.yaml:24"
+      ],
+      "why": "The database credential is the static default postgres/postgres, written into the result and worker source and into the compose, stack and Kubernetes files, so it can change only by editing code and redeploying every service. There is no policy, generation, rotation or revocation mechanism for it or for the CI registry token."
+    },
+    {
+      "control": "SECRET-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "result/server.js:21",
+        "worker/Program.cs:19",
+        "k8s-specifications/db-deployment.yaml:24",
+        "docker-stack.yml:18",
+        ".github/workflows/call-docker-build-result.yaml:39"
+      ],
+      "why": "The application's secrets are hardcoded in source, and the services read none from the environment or a vault. The manifests pass them as plain values: the Kubernetes Deployment uses value: rather than a Secret, and the stack uses no Docker secrets. Only the CI registry token comes from GitHub Actions secrets, and that does not cover any secret the application itself uses. The first rater said PARCIAL, for the Docker Hub token the CI takes from GitHub secrets; decided at the code: that token is the pipeline's, not the application's, and every credential the application uses is hardcoded, the same fact as NodeGoat and DVPWA, labeled AUSENTE there."
+    },
+    {
+      "control": "SECURE-CODING-001",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "vote/templates/index.html:34",
+        "vote/templates/index.html:18",
+        "result/views/index.html:24",
+        "result/views/app.js:14"
+      ],
+      "why": "Every dynamic value that reaches a page is encoded: Flask autoescapes the .html template, so the reflected vote inside the script block has its quotes and angle brackets escaped and cannot leave its JS string, and the option labels come from operator environment variables. The result page renders only parseInt-ed numbers through Angular bindings, and no service writes raw user data into HTML.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SECURE-CODING-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:51",
+        "docker-compose.yml:9",
+        "vote/app.py:34",
+        "result/server.js:67",
+        "worker/Program.cs:62",
+        "worker/Program.cs:146"
+      ],
+      "why": "In the default compose run vote starts with debug=True, so an unhandled error such as a POST without the vote field (a trapped BadRequestKeyError in debug mode) returns the Werkzeug debugger traceback with source. The result service never sets NODE_ENV, so Express's default handler returns stack traces for body-parser errors on any POST, in every deployment. The worker has no per-message handling: one failing vote escapes to Main, which logs it and exits the process."
+    },
+    {
+      "control": "SECURE-CODING-003",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "worker/Worker.csproj:5",
+        "worker/Program.cs:40",
+        "worker/Program.cs:138",
+        "worker/Program.cs:145",
+        "docker-stack.yml:46"
+      ],
+      "why": "All three services run on memory-safe managed runtimes (CPython, Node.js, .NET) with no unsafe or native code, so buffer overflows and use-after-free cannot occur, and no code does arithmetic on untrusted sizes. The worker consumes the queue with Redis's atomic LPOP and uses parameterized SQL. The one concurrency gap is the non-atomic INSERT-then-UPDATE across docker-stack's two worker replicas, and it can only reorder one voter's own near-simultaneous votes, which is not a reachable security gap. The first rater said PARCIAL for the INSERT-then-UPDATE race; decided at the code: it needs the two worker replicas of docker-stack.yml (the default compose runs one), and it can only reorder one voter's own near-simultaneous votes, never reach another voter's, the same criterion as the signup and alias races of NodeGoat and another corpus app, labeled IMPLEMENTADO there.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SESSION-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:26",
+        "vote/app.py:27",
+        "vote/app.py:46"
+      ],
+      "why": "The voter_id cookie is the application's only session identifier, and the server keeps no session state and never expires it: any id presented, however old, is accepted and still changes its ballot. The cookie is set without Max-Age or Expires and re-issued on every response, so its lifetime is left to the browser; there is no idle or absolute timeout."
+    },
+    {
+      "control": "SESSION-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:28",
+        "vote/app.py:26",
+        "vote/app.py:46",
+        "docker-compose.yml:22"
+      ],
+      "why": "The session identifier is generated with Python's non-cryptographic random (Mersenne Twister), and the [2:-1] slice also drops its last hex digit. The server adopts whatever voter_id the client sends without checking it was issued, which permits fixation, and sets the cookie unsigned and without HttpOnly, Secure or SameSite, over plain HTTP."
+    },
+    {
+      "control": "SESSION-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "vote/app.py:24",
+        "vote/app.py:46",
+        "worker/Program.cs:145"
+      ],
+      "why": "The vote service has a single route and offers no way to end a voter session: no logout or reset, no server-side invalidation of a voter_id, and the cookie is re-issued on every response. A voter_id stays able to change its ballot indefinitely."
+    },
+    {
+      "control": "TOKEN-001",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "vote/app.py:26",
+        "result/server.js:11"
+      ],
+      "why": "No service issues or accepts tokens: there is no JWT, API key, bearer or refresh token, and the only client identifier is the plain voter_id cookie, judged under the session controls. The Docker Hub token used by CI is a stored secret, not a token the application issues."
+    },
+    {
+      "control": "TOKEN-002",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "vote/app.py:26",
+        "result/server.js:11"
+      ],
+      "why": "There is no JWT or other token anywhere in the three services, so there is nothing to sign, encrypt or store as a token. The voter_id cookie is a plain session identifier and is judged under SESSION-002."
+    }
+  ],
+  "unlabeled": []
+}

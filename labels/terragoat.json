@@ -1,0 +1,392 @@
+{
+  "project": "TerraGoat",
+  "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+  "labeled_on": "2026-11-30",
+  "labeled_by": "Dois revisores independentes (Claude, sessão de 2026-11-30), cegos um ao outro e a qualquer scanner",
+  "reviewed_on": "2026-11-30",
+  "method": "Duplo-cego, antes de qualquer ferramenta rodar sobre o projeto (IAC_EVIDENCE_ADR.md). Dois revisores leram só os arquivos do escopo (terraform/aws), sem rodar scanner nem consultar catálogo de checks ou lista de vulnerabilidades do projeto, e rotularam os 15 controles do escopo da ADR-021: o estado de cada controle na infraestrutura que o código declara, não o que uma ferramenta detectaria. Sem rótulo quando o código do escopo não mostra o estado (configuração do cluster, serviço de conta). Concordaram em 14 de 15; as divergências foram decididas lendo o código, pela regra escrita para os dois e pelo precedente do corpus, e cada uma está explicada no rótulo. Os arquivos brutos estão em labels/raw/iac/. Evidências: a união das citadas pelos dois, todas conferidas no checkout fixado. Segunda curadoria (2026-11-30): os cinco controles que ela alcançou (AUTH-003, BACKUP-001, CRYPTO-004, SUPPLY-CHAIN-005, SUPPLY-CHAIN-006) foram rotulados por outros dois revisores duplo-cegos, sem acesso à saída do scanner; concordaram em 5 de 5, e as divergências foram a um árbitro cego. Brutos em labels/raw/iac-second-curation/. Curadoria do KICS (2026-11-30): os sete controles que ela alcançou e o corpus ainda não rotulava (ACCESS-CONTROL-004, AUTH-001, AUTH-002, INFRA-001, MONITORING-002, PIPELINE-002, PIPELINE-007) foram rotulados por outros dois revisores duplo-cegos, sem acesso à saída de nenhum scanner; as divergências foram a um árbitro cego. Brutos em labels/raw/iac-kics-curation/.",
+  "expect": [
+    {
+      "control": "ACCESS-CONTROL-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "terraform/aws/db-app.tf:216",
+        "terraform/aws/db-app.tf:221",
+        "terraform/aws/eks.tf:35",
+        "terraform/aws/es.tf:32",
+        "terraform/aws/es.tf:35",
+        "terraform/aws/iam.tf:27",
+        "terraform/aws/iam.tf:35",
+        "terraform/aws/iam.tf:41"
+      ],
+      "why": "Every custom IAM policy the module writes grants service-wide wildcards on Resource \"*\": the EC2 instance role (s3:*, ec2:*, rds:*), the IAM user's inline policy (ec2:*, s3:*, lambda:*, cloudwatch:*), and the Elasticsearch domain policy, which grants es:* to any principal (\"*\"). The user's policy is also attached directly to the user instead of a group or role. Only the EKS service role (AWS-managed EKS policies) and the Lambda role (no permissions attached) stay within least privilege, so the control is partial."
+    },
+    {
+      "control": "ACCESS-CONTROL-005",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/consts.tf:42",
+        "terraform/aws/db-app.tf:14",
+        "terraform/aws/db-app.tf:15",
+        "terraform/aws/db-app.tf:264",
+        "terraform/aws/db-app.tf:265",
+        "terraform/aws/iam.tf:21",
+        "terraform/aws/iam.tf:27",
+        "terraform/aws/neptune.tf:7",
+        "terraform/aws/providers.tf:10"
+      ],
+      "why": "The MySQL RDS master account is the default 'admin' with a static password from a hardcoded variable default. The same master credentials are written into the db_app EC2 user data for the web application, so nothing separates administrative access from application access. The broadly privileged IAM user gets a long-lived access key, and Neptune has IAM database authentication disabled. No MFA, credential rotation or managed master password is declared for any privileged account."
+    },
+    {
+      "control": "BACKUP-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/db-app.tf:18",
+        "terraform/aws/db-app.tf:20",
+        "terraform/aws/ec2.tf:37",
+        "terraform/aws/ec2.tf:53",
+        "terraform/aws/neptune.tf:41",
+        "terraform/aws/neptune.tf:6",
+        "terraform/aws/neptune.tf:9",
+        "terraform/aws/rds.tf:36",
+        "terraform/aws/rds.tf:4",
+        "terraform/aws/s3.tf:73"
+      ],
+      "why": "Backups exist: the EBS snapshot, the Neptune cluster snapshot plus 5-day automated backups, and the RDS cluster automated backups. None is protected: the EBS snapshot comes from an unencrypted volume, Neptune storage (and therefore its snapshots) is unencrypted, the RDS clusters don't set storage_encrypted, and there's no AWS Backup vault, vault lock, cross-account or cross-region copy, or S3 Object Lock. The RDS instance and app1 cluster keep 0 days of backups, final snapshots are skipped, and the versioned buckets have force_destroy = true with no Object Lock or MFA delete, so versioning isn't immutability."
+    },
+    {
+      "control": "CRYPTO-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "terraform/aws/db-app.tf:19",
+        "terraform/aws/ec2.tf:271",
+        "terraform/aws/ec2.tf:37",
+        "terraform/aws/eks.tf:122",
+        "terraform/aws/es.tf:1",
+        "terraform/aws/es.tf:14",
+        "terraform/aws/kms.tf:1",
+        "terraform/aws/kms.tf:2",
+        "terraform/aws/neptune.tf:9",
+        "terraform/aws/providers.tf:16",
+        "terraform/aws/rds.tf:1",
+        "terraform/aws/s3.tf:122",
+        "terraform/aws/s3.tf:42"
+      ],
+      "why": "Only the logs bucket (SSE-KMS with a customer key) and the S3 state backend (encrypt = true) declare encryption at rest. The RDS instance and the Neptune cluster set storage_encrypted = false, and the EBS volume and its snapshot, the Elasticsearch domain (no encrypt_at_rest), the nine RDS clusters and the data, financials, operations, data_science and flow-log buckets declare no encryption. The KMS key that protects the logs bucket has no rotation enabled."
+    },
+    {
+      "control": "CRYPTO-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/db-app.tf:65",
+        "terraform/aws/db-app.tf:71",
+        "terraform/aws/ec2.tf:84",
+        "terraform/aws/elb.tf:7",
+        "terraform/aws/elb.tf:9",
+        "terraform/aws/es.tf:1",
+        "terraform/aws/es.tf:3"
+      ],
+      "why": "No resource enforces encryption in transit. The classic ELB listens and forwards over plain HTTP, the web security group serves port 80, the Elasticsearch domain has no HTTPS enforcement or node-to-node encryption (and version 2.3 doesn't support them), and the RDS MySQL parameter group sets only character-set parameters, with no require_secure_transport. No S3 bucket policy denies non-TLS requests."
+    },
+    {
+      "control": "INFRA-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "terraform/aws/db-app.tf:141",
+        "terraform/aws/db-app.tf:22",
+        "terraform/aws/ec2.tf:1",
+        "terraform/aws/ec2.tf:102",
+        "terraform/aws/ec2.tf:139",
+        "terraform/aws/ec2.tf:88",
+        "terraform/aws/ec2.tf:91",
+        "terraform/aws/ec2.tf:95",
+        "terraform/aws/eks.tf:122",
+        "terraform/aws/eks.tf:123",
+        "terraform/aws/eks.tf:66"
+      ],
+      "why": "Security groups exist: the RDS group admits MySQL only from the VPC CIDR, and the EKS cluster enables its private endpoint. But the web-node group opens SSH (22) and HTTP to 0.0.0.0/0 with unrestricted egress, the RDS instance is publicly_accessible, both public subnets auto-assign public IPs, the EKS API endpoint stays public, and neither EC2 instance requires IMDSv2. The firewall baseline exists but is weak, so the control is partial."
+    },
+    {
+      "control": "INFRA-004",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/ec2.tf:102",
+        "terraform/aws/ec2.tf:120",
+        "terraform/aws/ec2.tf:222",
+        "terraform/aws/ec2.tf:223",
+        "terraform/aws/elb.tf:9"
+      ],
+      "why": "The web VPC's default route goes straight to the internet gateway, and the web-node security group allows all egress to 0.0.0.0/0. Hosts therefore reach the internet with no proxy, URL filter, Route 53 Resolver DNS firewall or network firewall in the declared path. The internet-facing ELB accepts plain HTTP with no WAF or other content filtering in front. No mail service is declared, so the gap is in web and DNS filtering. Divergência: A disse AUSENTE e B deixou sem rótulo, por achar que a filtragem é decidida fora deste código. Decidido AUSENTE pela regra escrita para os dois: o rótulo diz o que o código declara, e o módulo declara uma fronteira com a internet (ELB em HTTP em terraform/aws/elb.tf:9, rota 0.0.0.0/0 para o gateway em terraform/aws/ec2.tf:222) sem WAF, firewall de DNS nem proxy, como os dois fizeram em LOG-002."
+    },
+    {
+      "control": "INFRA-006",
+      "status": "PARCIAL",
+      "evidence": [
+        "terraform/aws/db-app.tf:11",
+        "terraform/aws/db-app.tf:22",
+        "terraform/aws/ec2.tf:1",
+        "terraform/aws/ecr.tf:3",
+        "terraform/aws/elb.tf:2",
+        "terraform/aws/es.tf:3",
+        "terraform/aws/lambda.tf:41",
+        "terraform/aws/resources/Dockerfile:1"
+      ],
+      "why": "Some choices are current: RDS MySQL is pinned to 8.0, and the S3 backend enables encryption. But the module keeps legacy and end-of-life components: Elasticsearch 2.3, Lambda on nodejs12.x, a classic ELB serving HTTP only, a python:3.7 base image, and EC2 instances that leave IMDSv1 enabled. Secure defaults are also explicitly overridden (RDS publicly_accessible = true, map_public_ip_on_launch = true, a mutable ECR tag policy)."
+    },
+    {
+      "control": "INFRA-007",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/db-app.tf:13",
+        "terraform/aws/db-app.tf:17",
+        "terraform/aws/db-app.tf:21",
+        "terraform/aws/ec2.tf:4",
+        "terraform/aws/es.tf:16",
+        "terraform/aws/es.tf:7",
+        "terraform/aws/lambda.tf:32",
+        "terraform/aws/neptune.tf:23"
+      ],
+      "why": "Every compute and storage resource has fixed capacity, and nothing monitors or adjusts it. The EC2 hosts are single t2.nano instances with no autoscaling group; the RDS instance has 20 GB with no max_allocated_storage and enhanced monitoring off (monitoring_interval = 0); and the Elasticsearch domain is a single node with a 30 GB volume. No CloudWatch alarm or autoscaling policy is declared anywhere."
+    },
+    {
+      "control": "LOG-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "terraform/aws/db-app.tf:1",
+        "terraform/aws/ec2.tf:250",
+        "terraform/aws/ec2.tf:253",
+        "terraform/aws/eks.tf:118",
+        "terraform/aws/eks.tf:44",
+        "terraform/aws/elb.tf:2",
+        "terraform/aws/es.tf:1",
+        "terraform/aws/neptune.tf:1",
+        "terraform/aws/s3.tf:1",
+        "terraform/aws/s3.tf:46",
+        "terraform/aws/s3.tf:6",
+        "terraform/aws/s3.tf:68",
+        "terraform/aws/s3.tf:96"
+      ],
+      "why": "Some audit sources are on: VPC flow logs capture ALL traffic for the web VPC, and the data_science bucket writes access logs to the logs bucket. Coverage stops there: no CloudTrail trail is declared, the EKS cluster enables no control-plane log types, and the ELB has no access_logs. Elasticsearch publishes no logs, RDS and Neptune export no audit logs, the EKS VPC has no flow logs, and the data, financials and operations buckets have no access logging."
+    },
+    {
+      "control": "LOG-006",
+      "status": "PARCIAL",
+      "evidence": [
+        "terraform/aws/ec2.tf:271",
+        "terraform/aws/ec2.tf:273",
+        "terraform/aws/kms.tf:1",
+        "terraform/aws/kms.tf:2",
+        "terraform/aws/s3.tf:116",
+        "terraform/aws/s3.tf:117",
+        "terraform/aws/s3.tf:122",
+        "terraform/aws/s3.tf:127"
+      ],
+      "why": "The logs bucket that receives S3 access logs is encrypted with a customer-managed KMS key and versioned. But it has force_destroy = true and no Object Lock, its KMS key has no rotation, and no bucket policy restricts who can read or delete the logs. The VPC flow-log bucket has no encryption, no versioning and also force_destroy = true."
+    },
+    {
+      "control": "LOG-007",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/ec2.tf:271",
+        "terraform/aws/ec2.tf:273",
+        "terraform/aws/s3.tf:113",
+        "terraform/aws/s3.tf:127"
+      ],
+      "why": "Neither log destination (the logs bucket or the VPC flow-log bucket) defines a retention period: there's no lifecycle rule, no Object Lock retention and no replication or backup copy. Both buckets set force_destroy = true, so the logs can be deleted along with the bucket at any time, and no storage or capacity alert is declared."
+    },
+    {
+      "control": "MONITORING-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/db-app.tf:243",
+        "terraform/aws/db-app.tf:256",
+        "terraform/aws/ec2.tf:1",
+        "terraform/aws/ec2.tf:117",
+        "terraform/aws/ec2.tf:12",
+        "terraform/aws/ec2.tf:222",
+        "terraform/aws/ec2.tf:250",
+        "terraform/aws/eks.tf:44"
+      ],
+      "why": "No intrusion detection or prevention is declared. There's no GuardDuty detector, no Network Firewall or IPS in the web VPC's direct route to the internet gateway, and the EC2 user data installs only Apache/PHP, with no host agent. VPC flow logs go to S3 for one VPC but nothing analyzes them, and the EKS VPC has no flow logs, so traffic is recorded but not monitored for intrusions."
+    },
+    {
+      "control": "PIPELINE-006",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/ecr.tf:1",
+        "terraform/aws/ecr.tf:3",
+        "terraform/aws/ecr.tf:30",
+        "terraform/aws/ecr.tf:32"
+      ],
+      "why": "The ECR repository, the module's only image registry, has no image_scanning_configuration (scan_on_push). The null_resource builds and pushes the image from a local docker build with no scan step. No Amazon Inspector or other scanning resource covers the EC2 instances, the Lambda function or the image."
+    },
+    {
+      "control": "SECRET-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/consts.tf:42",
+        "terraform/aws/db-app.tf:265",
+        "terraform/aws/ec2.tf:15",
+        "terraform/aws/ec2.tf:16",
+        "terraform/aws/iam.tf:21",
+        "terraform/aws/lambda.tf:45",
+        "terraform/aws/lambda.tf:46",
+        "terraform/aws/providers.tf:10",
+        "terraform/aws/providers.tf:11"
+      ],
+      "why": "Secrets are hardcoded throughout, and none comes from a vault. The RDS password is a variable default; AWS access keys sit in plain text in the aliased provider, in the web_host EC2 user data and in the Lambda environment variables; and the DB password is written into the db_app user data. No Secrets Manager, SSM Parameter Store or KMS-encrypted retrieval is used."
+    },
+    {
+      "control": "AUTH-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/db-app.tf:14",
+        "terraform/aws/db-app.tf:15",
+        "terraform/aws/iam.tf:1",
+        "terraform/aws/iam.tf:21",
+        "terraform/aws/neptune.tf:7"
+      ],
+      "why": "The only user identity declared is a local IAM user (aws_iam_user.user) with a long-lived static access key (aws_iam_access_key.user) and an inline policy, not a federated identity. The databases use local accounts: aws_db_instance.default logs in with a master username and password and does not turn on IAM database authentication, and aws_neptune_cluster.default sets iam_database_authentication_enabled = false. No SAML or OIDC identity provider and no SSO configuration is declared anywhere in scope."
+    },
+    {
+      "control": "BACKUP-001",
+      "status": "PARCIAL",
+      "evidence": [
+        "terraform/aws/db-app.tf:18",
+        "terraform/aws/db-app.tf:20",
+        "terraform/aws/neptune.tf:4",
+        "terraform/aws/neptune.tf:5",
+        "terraform/aws/rds.tf:100",
+        "terraform/aws/rds.tf:20",
+        "terraform/aws/rds.tf:36",
+        "terraform/aws/rds.tf:4",
+        "terraform/aws/s3.tf:1",
+        "terraform/aws/s3.tf:45",
+        "terraform/aws/s3.tf:5",
+        "terraform/aws/s3.tf:70"
+      ],
+      "why": "Automated backups are off for aws_db_instance.default and aws_rds_cluster.app1-rds-cluster (backup_retention_period = 0), and app2-rds-cluster keeps only one day. Other stores do have backups: the app3 to app9 RDS clusters keep 15 to 25 days and aws_neptune_cluster.default keeps 5 days with a backup window. The data and financials S3 buckets have no versioning, while operations, data_science and logs do, and no backup plan covers the stack as a whole."
+    },
+    {
+      "control": "CRYPTO-004",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/iam.tf:21",
+        "terraform/aws/kms.tf:1",
+        "terraform/aws/kms.tf:2",
+        "terraform/aws/kms.tf:5",
+        "terraform/aws/lambda.tf:46",
+        "terraform/aws/providers.tf:11"
+      ],
+      "why": "The only customer-managed key, aws_kms_key.logs_key, is declared without enable_key_rotation (default false), so it is never rotated, and its deletion window is the 7-day minimum. AWS secret keys get no lifecycle either: aws_iam_access_key.user is created with no rotation, and secret keys are hardcoded in plain text in the aliased provider block, the Lambda environment and the EC2 user data."
+    },
+    {
+      "control": "SUPPLY-CHAIN-005",
+      "status": "PARCIAL",
+      "evidence": [
+        "terraform/aws/consts.tf:30",
+        "terraform/aws/db-app.tf:228",
+        "terraform/aws/db-app.tf:230",
+        "terraform/aws/ec2.tf:3",
+        "terraform/aws/ecr.tf:1",
+        "terraform/aws/ecr.tf:3",
+        "terraform/aws/lambda.tf:32",
+        "terraform/aws/resources/Dockerfile:1"
+      ],
+      "why": "aws_ecr_repository.repository sets image_tag_mutability = MUTABLE and has no image scanning, so pushed tags can be overwritten, and the image pushed into it is built FROM python:3.7-slim by tag rather than digest. aws_lambda_function.analysis_lambda deploys a local zip with no code signing configuration, and aws_instance.web_host boots a hardcoded AMI ID with no publisher check. Only aws_instance.db_app checks provenance, picking its AMI through data.aws_ami restricted to owners = [\"amazon\"]."
+    },
+    {
+      "control": "SUPPLY-CHAIN-006",
+      "status": "PARCIAL",
+      "evidence": [
+        "terraform/aws/db-app.tf:19",
+        "terraform/aws/ec2.tf:34",
+        "terraform/aws/eks.tf:118",
+        "terraform/aws/es.tf:1",
+        "terraform/aws/es.tf:35",
+        "terraform/aws/lambda.tf:43",
+        "terraform/aws/neptune.tf:9",
+        "terraform/aws/providers.tf:4",
+        "terraform/aws/s3.tf:122",
+        "terraform/aws/s3.tf:123"
+      ],
+      "why": "Only aws_s3_bucket.logs encrypts with an organization-controlled key (aws_kms_key.logs_key). aws_db_instance.default and aws_neptune_cluster.default set storage_encrypted = false, aws_ebs_volume.web_host_storage, the Elasticsearch domain and the Lambda environment use no customer key, and the other S3 buckets have no encryption configuration. The managed Elasticsearch domain policy grants es:* to principal \"*\", leaving that cloud service open. The provider does pin a region (us-west-2 by default), so data location is defined, but the customer side of the shared-responsibility model is mostly unmet."
+    },
+    {
+      "control": "AUTH-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/consts.tf:42",
+        "terraform/aws/db-app.tf:15",
+        "terraform/aws/db-app.tf:265",
+        "terraform/aws/db-app.tf:40",
+        "terraform/aws/es.tf:35",
+        "terraform/aws/neptune.tf:7"
+      ],
+      "why": "The RDS MySQL instance aws_db_instance.default authenticates the fixed user admin with var.password, whose default is the hardcoded literal Aa1234321Bb, and password changes are excluded from the plan by ignore_changes. The Neptune cluster explicitly sets iam_database_authentication_enabled = false and the RDS instance never enables IAM database authentication. No aws_iam_account_password_policy or other authentication policy is declared anywhere in terraform/aws."
+    },
+    {
+      "control": "AUTH-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/iam.tf:1",
+        "terraform/aws/iam.tf:21",
+        "terraform/aws/iam.tf:25",
+        "terraform/aws/iam.tf:40",
+        "terraform/aws/iam.tf:41",
+        "terraform/aws/s3.tf:116",
+        "terraform/aws/s3.tf:70",
+        "terraform/aws/s3.tf:93"
+      ],
+      "why": "The code creates the IAM user aws_iam_user.user with a long-lived aws_iam_access_key and an inline policy that allows ec2:*, s3:*, lambda:* and cloudwatch:* on every resource. The policy has no aws:MultiFactorAuthPresent condition and no MFA device is declared, so the key works without a second factor."
+    },
+    {
+      "control": "MONITORING-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/ec2.tf:250",
+        "terraform/aws/s3.tf:96",
+        "terraform/aws/eks.tf:118",
+        "terraform/aws/es.tf:1",
+        "terraform/aws/db-app.tf:21",
+        "terraform/aws/neptune.tf:1"
+      ],
+      "why": "The control asks for centralized alerting and correlation of security events, and nothing in terraform/aws does either: there is no CloudTrail, CloudWatch alarm, SNS topic, GuardDuty, Security Hub or log forwarding to an analysis tool. The VPC flow log and the data_science access logs only land in S3 buckets that nothing reads, which is collection, not alerting. The EKS cluster, the Elasticsearch domain (named monitoring-framework but fed by nothing), the RDS instance and the Neptune cluster export no logs at all. Collection is not partial alerting, so the protection is missing."
+    },
+    {
+      "control": "PIPELINE-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "terraform/aws/ecr.tf:1",
+        "terraform/aws/es.tf:3",
+        "terraform/aws/lambda.tf:41",
+        "terraform/aws/resources/Dockerfile:1"
+      ],
+      "why": "The ECR repository has no image_scanning_configuration, so pushed images are never checked for vulnerable components. The image is built from python:3.7-slim (end of life), the Lambda runs on the deprecated nodejs12.x runtime, and the Elasticsearch domain uses version 2.3. Nothing in scope inventories, assesses or updates these third-party components."
+    },
+    {
+      "control": "PIPELINE-007",
+      "status": "PARCIAL",
+      "evidence": [
+        "terraform/aws/ecr.tf:3",
+        "terraform/aws/ecr.tf:25",
+        "terraform/aws/ecr.tf:32",
+        "terraform/aws/resources/Dockerfile:1",
+        "terraform/aws/lambda.tf:32",
+        "terraform/aws/lambda.tf:39",
+        "terraform/aws/ecr.tf:9"
+      ],
+      "why": "The container artifact has no integrity protection: the ECR repository is MUTABLE, and null_resource.push_image builds and pushes the image from the operator's machine with no signing or digest, on top of a base image with a mutable tag. The Lambda function has no code_signing_config_arn, but source_code_hash ties the deployed package to the SHA-256 of a known zip, which gives weak integrity. Every resource also carries git_commit, git_file and git_last_modified tags that trace it back to version control, and the control names change traceability. Some of the control is present but weak, so this is partial rather than absent."
+    }
+  ],
+  "unlabeled": [
+    {
+      "control": "ACCESS-CONTROL-004",
+      "why": "Periodic access review and recertification is a process, and the account-level tool that could support it (IAM Access Analyzer) is a service this code does not manage. The code grants access (an IAM user, roles and wildcard policies) but cannot show whether those grants are reviewed."
+    },
+    {
+      "control": "INFRA-001",
+      "why": "Asset inventory and discovery (AWS Config recorder, SSM Inventory, a CMDB) are account-level services this code does not declare or manage. The resources carry Name/Environment/git/yor_trace tags, which help identify them but do not show whether an inventory exists."
+    }
+  ]
+}

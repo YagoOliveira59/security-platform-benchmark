@@ -1,0 +1,273 @@
+{
+  "project": "DVPWA (Damn Vulnerable Python Web Application)",
+  "commit": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+  "labeled_on": "2026-11-29",
+  "labeled_by": "Two independent blind Claude raters; the one disagreement decided at the cited code",
+  "reviewed_on": "2026-11-29",
+  "method": "Blind and double: two independent raters labeled the application from its source, before CodeQL, Semgrep, osv-scanner or the SAE had ever run on it, seeing neither each other, nor any other corpus label, nor any tool output, and without looking up vulnerability databases. One label per control that ruleset-sarif grades (21), stating the control's real state in the application as shipped (code, Dockerfile.app, docker-compose.yml, config, requirements.txt), not what a tool could detect. Shared criteria, the same as the other corpora: a defeated control is AUSENTE, a control of which a part works is PARCIAL, a label states the state and not the requirement, a gap counts only when reachable, the same fact gets the same label in every corpus. The raters agreed on 20 of 21; the one disagreement was decided at the cited code and the why says so. sarifOnly marks the controls no static rule grades (the SAE reads no Python, and BUSINESS-LOGIC-002 is only graded dynamically in the Node corpora): the code benchmark lists them apart. The other controls with a static rule are not labeled here: for a stack the SAE does not parse, those rules only see the Dockerfile, the manifests and the CI. Addendum 2026-11-29: FRONTEND-002 corrected from IMPLEMENTADO to NAO_APLICAVEL, found while comparing the Example Voting App labels with this corpus; neither status is a gap, so no benchmark count moves.",
+  "expect": [
+    {
+      "control": "ACCESS-CONTROL-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "sqli/utils/auth.py:19",
+        "sqli/views.py:156",
+        "sqli/views.py:89",
+        "sqli/views.py:151",
+        "sqli/templates/courses.jinja2:25",
+        "config/dev.yaml:2"
+      ],
+      "why": "An is_admin role and an authorize(ensure_admin) decorator exist, but the decorator is applied only to logout and never with ensure_admin. Creating students, courses, marks and reviews has no server-side role or authentication check, so actions meant for admins are hidden only in templates and work anonymously. The app also connects to PostgreSQL as the postgres superuser."
+    },
+    {
+      "control": "API-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "sqli/app.py:25",
+        "sqli/views.py:41",
+        "sqli/views.py:57",
+        "sqli/views.py:59",
+        "sqli/dao/student.py:27"
+      ],
+      "why": "No rate limiting, throttling or quota exists on any route, login included. Listing endpoints return every row unpaginated, and anonymous POSTs can create unlimited records. The only bound is aiohttp's default 1 MiB request-body cap, which the app does not configure and which limits neither request volume nor stored data."
+    },
+    {
+      "control": "AUTH-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "sqli/views.py:41",
+        "sqli/views.py:45",
+        "migrations/001-fixtures.sql:10",
+        "migrations/001-fixtures.sql:11",
+        "migrations/000-init-schema.sql:7"
+      ],
+      "why": "Login checks the submitted password with no lockout, failure counter, delay or throttling, and the app has no password complexity, history, expiry or change mechanism. The shipped accounts use trivial passwords (superadmin/superadmin, 'password'). The only piece of authentication guidance followed is the generic failure message."
+    },
+    {
+      "control": "BUSINESS-LOGIC-002",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "migrations/000-init-schema.sql:12",
+        "migrations/000-init-schema.sql:27",
+        "migrations/000-init-schema.sql:38",
+        "sqli/utils/auth.py:29",
+        "sqli/templates/course.jinja2:44"
+      ],
+      "why": "No resource is owned by or scoped to a principal: the students, courses, marks and course_reviews tables have no user or owner column, and students are not users. The only per-user record (users) is loaded from the session user_id, never from a client-supplied ID. The intended policy lets any admin evaluate any student, so the missing checks are at the role level (ACCESS-CONTROL-002), not the object level.",
+      "sarifOnly": true
+    },
+    {
+      "control": "CRYPTO-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "sqli/dao/user.py:1",
+        "sqli/dao/user.py:41",
+        "migrations/000-init-schema.sql:7",
+        "migrations/001-fixtures.sql:10"
+      ],
+      "why": "The only cryptographic primitive the app uses is MD5, hardcoded for password hashing in both code and fixtures. There is no cryptographic policy, no configuration of approved algorithms, and no algorithm identifier stored with the hashes that would allow a migration."
+    },
+    {
+      "control": "CRYPTO-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "docker-compose.yml:5",
+        "docker-compose.yml:15",
+        "migrations/000-init-schema.sql:32",
+        "sqli/dao/student.py:43",
+        "sqli/middlewares.py:20"
+      ],
+      "why": "The shipped stack keeps all data (password hashes, student names, grades) in a stock PostgreSQL container and session data in a stock Valkey container. No column, database or volume encryption is configured, and the application writes values in clear.",
+      "sarifOnly": true
+    },
+    {
+      "control": "CRYPTO-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "run.py:18",
+        "config/dev.yaml:14",
+        "docker-compose.yml:25",
+        "sqli/services/db.py:16",
+        "sqli/services/redis.py:13",
+        "sqli/middlewares.py:20"
+      ],
+      "why": "The app is served over plain HTTP by run_app with no SSL context and is published on port 8080, with no TLS proxy in docker-compose. The PostgreSQL DSN sets no sslmode, Redis is reached over redis:// rather than rediss://, and the session cookie has no Secure flag."
+    },
+    {
+      "control": "CRYPTO-005",
+      "status": "AUSENTE",
+      "evidence": [
+        "sqli/dao/user.py:41",
+        "migrations/001-fixtures.sql:10",
+        "migrations/001-fixtures.sql:11",
+        "migrations/000-init-schema.sql:7"
+      ],
+      "why": "Passwords are stored as unsalted MD5 hex digests: the fixtures use md5(), and check_password compares md5(password) with ==. MD5 is a fast, broken hash, used here with no salt or work factor, and the app uses no signatures or other integrity mechanisms."
+    },
+    {
+      "control": "FRONTEND-002",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "sqli/app.py:25",
+        "sqli/app.py:28",
+        "requirements.txt:9",
+        "sqli/routes.py:9"
+      ],
+      "why": "No CORS middleware, CORS library or Access-Control-* header exists anywhere; the app sets no response headers at all. Browsers therefore apply the same-origin policy, and no origin (wildcard or reflected) gets cross-origin read access. Cross-site form POSTs are a CSRF issue, covered under FRONTEND-004. Corrected 2026-11-29 from IMPLEMENTADO, by the rule that the same fact gets the same label in every corpus: no cross-origin interface at all is labeled NAO_APLICAVEL in NodeGoat and, by both blind raters, in the Example Voting App, and ADR-017 makes the SAE itself say NAO_APLICAVEL for it."
+    },
+    {
+      "control": "FRONTEND-004",
+      "status": "AUSENTE",
+      "evidence": [
+        "sqli/app.py:27",
+        "sqli/middlewares.py:26",
+        "sqli/utils/jinja2.py:13",
+        "sqli/middlewares.py:20",
+        "sqli/views.py:54"
+      ],
+      "why": "CSRF tokens are generated and embedded in forms, but csrf_middleware is commented out of the middleware list, so no POST ever validates them. The session cookie sets no SameSite attribute, and no X-Frame-Options or CSP frame-ancestors header is sent."
+    },
+    {
+      "control": "INFRA-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "Dockerfile.app:1",
+        "Dockerfile.app:4",
+        "Dockerfile.app:20",
+        "docker-compose.yml:7",
+        "docker-compose.yml:12",
+        "sqli/app.py:24"
+      ],
+      "why": "The image runs as root (there is no USER instruction), pulls the wait-for script from a mutable master branch without a checksum, and starts the app with debug=True. docker-compose publishes PostgreSQL on port 5432 with the default postgres superuser password. Removing the build packages after pip install is the only hardening step, and it does not offset these defaults."
+    },
+    {
+      "control": "INPUT-VALIDATION-001",
+      "status": "PARCIAL",
+      "evidence": [
+        "sqli/views.py:146",
+        "sqli/schema/forms.py:5",
+        "sqli/routes.py:15",
+        "sqli/schema/forms.py:13",
+        "sqli/views.py:57",
+        "sqli/dao/student.py:43"
+      ],
+      "why": "Path IDs are constrained by \\d+ route patterns and int(), and the evaluate handler validates points with EVALUATE_SCHEMA (0 to 5). But STUDENT_SCHEMA, COURSE_SCHEMA and REVIEW_SCHEMA are never applied. As a result, the student name reaches a string-formatted INSERT unvalidated (SQL injection), and missing fields raise KeyError instead of being rejected."
+    },
+    {
+      "control": "INPUT-VALIDATION-002",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "sqli/routes.py:33",
+        "sqli/routes.py:6",
+        "sqli/routes.py:15",
+        "sqli/views.py:66"
+      ],
+      "why": "The only place where request input selects a filesystem path is aiohttp's add_static handler. It resolves the requested path and refuses anything outside the static directory, and it does not follow symlinks by default. No app code builds paths or URLs from input, and the framework finishes all form and URL decoding before the app validates anything.",
+      "sarifOnly": true
+    },
+    {
+      "control": "LOG-003",
+      "status": "PARCIAL",
+      "evidence": [
+        "run.py:11",
+        "run.py:18",
+        "sqli/views.py:19",
+        "sqli/views.py:42",
+        "sqli/views.py:45"
+      ],
+      "why": "run_app's default aiohttp access log records, for every request, the source IP, a local-time timestamp with UTC offset, the request line, the status and the user agent. The app's own logging uses basicConfig's default format, which has no timestamp and no structure. No application event, such as a login success or failure or a record creation, is logged with the user's identity."
+    },
+    {
+      "control": "PIPELINE-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "requirements.txt:2",
+        "requirements.txt:9",
+        "requirements.in:3",
+        "Dockerfile.app:4",
+        "sqli/static/js/jquery-3.2.1.min.js:1",
+        "sqli/static/js/materialize.min.js:2"
+      ],
+      "why": "A pip-compile lockfile pins exact versions of all direct and transitive Python dependencies, which serves as a component inventory. There is no SCA scanning, hash pinning, SBOM or update automation. The Dockerfile fetches an unpinned script from a master branch without a checksum, and the vendored 2017-era frontend libraries (jQuery 3.2.1, Materialize 0.100.1) are outside any manifest."
+    },
+    {
+      "control": "PRIVACY-007",
+      "status": "AUSENTE",
+      "evidence": [
+        "sqli/views.py:68",
+        "sqli/views.py:71",
+        "sqli/templates/student.jinja2:14",
+        "sqli/templates/student.jinja2:35",
+        "sqli/templates/students.jinja2:16"
+      ],
+      "why": "The app has no masking, pseudonymization or DLP mechanism. Student names and all of each student's grades are rendered in full on public pages that anonymous visitors can open, and nothing filters personal data out of responses or error output.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SECRET-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "config/dev.yaml:3",
+        "docker-compose.yml:7",
+        "Dockerfile.app:20",
+        "sqli/app.py:18",
+        "sqli/services/db.py:16"
+      ],
+      "why": "The database credentials (postgres/postgres) are hardcoded in config/dev.yaml, which is copied into the image, loaded as the default config, and repeated in docker-compose. There is no vault, no injection through environment variables and no runtime retrieval of secrets, and Redis has no credential at all."
+    },
+    {
+      "control": "SECURE-CODING-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "sqli/app.py:35",
+        "sqli/templates/students.jinja2:16",
+        "sqli/templates/courses.jinja2:17",
+        "sqli/templates/course.jinja2:22",
+        "sqli/templates/student.jinja2:19",
+        "sqli/templates/student.jinja2:14"
+      ],
+      "why": "Jinja2 autoescaping is disabled globally. Every user-controlled field is rendered raw in at least one template (student name, course title and description, review text), which gives stored XSS that anonymous users can write. The few explicit | e filters on student names do not protect those same values where they appear elsewhere. The second rater said PARCIAL for the few |e filters; decided at the code: student.name is escaped in student.jinja2 but raw in students.jinja2:16 and course.jinja2:49, and course titles and review texts are raw everywhere, so every user-controlled field reaches an unescaped sink, the same fact as NodeGoat (autoescape off, one isolated encode), labeled AUSENTE there.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SECURE-CODING-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "sqli/app.py:24",
+        "sqli/middlewares.py:51",
+        "sqli/views.py:37",
+        "sqli/views.py:57",
+        "sqli/templates/errors/50x.jinja2:6"
+      ],
+      "why": "The application is created with debug=True. Unhandled exceptions, such as a KeyError on a missing form field or a database error from the SQL injection, therefore return aiohttp's 500 page with the full traceback to any browser that accepts HTML. error_middleware only intercepts HTTPException, and the 5xx template would also dump error.__dict__."
+    },
+    {
+      "control": "SECURE-CODING-003",
+      "status": "PARCIAL",
+      "evidence": [
+        "sqli/views.py:29",
+        "sqli/views.py:159",
+        "sqli/middlewares.py:21",
+        "migrations/000-init-schema.sql:35",
+        "migrations/000-init-schema.sql:24",
+        "sqli/schema/forms.py:5"
+      ],
+      "why": "The app is pure Python, so memory-corruption classes do not arise; integers are arbitrary-precision with points bounded, and races on records are backed by database foreign-key and unique constraints. However, aiohttp-session saves the whole session (the last write wins), and GET / rewrites the session on every request. A concurrent request that loaded the session before logout can therefore write user_id back after logout pops it, undoing the logout for anyone who holds the session cookie.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SESSION-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "sqli/middlewares.py:20",
+        "sqli/middlewares.py:7",
+        "sqli/views.py:29",
+        "sqli/views.py:42",
+        "sqli/views.py:159",
+        "requirements.txt:16"
+      ],
+      "why": "aiohttp-session stores session state server-side in Redis under random keys, so clients cannot read or forge user_id. But login only adds user_id to the existing pre-login session without rotating it (session fixation), and logout only pops user_id. The cookie is issued with HttpOnly explicitly disabled and with no Secure, SameSite or max_age."
+    }
+  ],
+  "unlabeled": []
+}

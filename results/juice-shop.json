@@ -1,0 +1,3695 @@
+{
+  "project": "juice-shop",
+  "commit": "ab1f9935be5aaaaab0e9f9cfe5daf6f237764f23",
+  "suite": "app",
+  "generatedOn": "2026-12-17",
+  "engine": {
+    "commit": "5b75030",
+    "sae": "1.0.0",
+    "rulesets": {
+      "ruleset-baseline": "0.8.0",
+      "ruleset-session-token": "0.8.0",
+      "ruleset-access-control": "0.3.0",
+      "ruleset-business-logic": "0.1.0",
+      "ruleset-monitoring": "0.1.0",
+      "ruleset-pipeline-observability": "0.4.0",
+      "ruleset-secrets-crypto": "0.4.0",
+      "ruleset-iac": "0.3.0"
+    },
+    "run": "default plugins and every static rule pack, as measure-recall.ts runs them (ruleset-sarif left out)"
+  },
+  "silentZeros": [],
+  "assessments": [
+    {
+      "controlId": "FRONTEND-001",
+      "status": "AUSENTE",
+      "severity": "MEDIA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-FRONTEND-001",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-FRONTEND-001' failed because required capabilities (middleware_helmet) were not found."
+      }
+    },
+    {
+      "controlId": "INFRA-002",
+      "status": "PARCIAL",
+      "severity": "ALTA",
+      "aggregateConfidence": 0.9125,
+      "explanation": {
+        "appliedRule": "RULE-INFRA-002",
+        "contributingEvidences": [
+          {
+            "id": "f51914fc-df1c-4314-a779-5d1eb34250a8",
+            "source": "docker-detector",
+            "location": "Dockerfile:40",
+            "type": "Infrastructure",
+            "capability": "container_user",
+            "confidence": 1,
+            "metadata": {
+              "user": "65532"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "3f29d296-da0f-4c54-8c28-990cb6724791",
+            "source": "docker-detector",
+            "location": "infrastructure/Dockerfile:21",
+            "type": "Infrastructure",
+            "capability": "container_user",
+            "confidence": 1,
+            "metadata": {
+              "user": "node"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "609625f6-5e13-4e42-b441-3649df168ca4",
+            "source": "docker-detector",
+            "location": "test/smoke/Dockerfile",
+            "type": "Infrastructure",
+            "capability": "container_user",
+            "confidence": 0.8,
+            "metadata": {
+              "user": "root",
+              "implicit": true
+            },
+            "origin": "code"
+          },
+          {
+            "id": "53d67191-a1d2-47b4-97de-911e48ebd6b2",
+            "source": "web-hardening-detector",
+            "location": "server.ts:271",
+            "type": "Configuration",
+            "capability": "web_server_hardening",
+            "confidence": 0.85,
+            "metadata": {
+              "directoryListings": 5,
+              "listingLocations": [
+                "server.ts:271",
+                "server.ts:292",
+                "server.ts:296",
+                "server.ts:300",
+                "server.ts:304"
+              ],
+              "poweredByExposed": false
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-INFRA-002'. Quality issues found: Directory listing is enabled (serve-index): anyone can browse the files under that path. (Confidence: 91.3%)"
+      }
+    },
+    {
+      "controlId": "AUTH-001",
+      "status": "AUSENTE",
+      "severity": "ALTA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-AUTH-001",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-AUTH-001' failed because required capabilities (risk_cors_cookie_auth) were not found."
+      }
+    },
+    {
+      "controlId": "API-001",
+      "status": "PARCIAL",
+      "severity": "ALTA",
+      "aggregateConfidence": 0.9,
+      "explanation": {
+        "appliedRule": "RULE-API-001",
+        "contributingEvidences": [
+          {
+            "id": "704a928a-d4b9-4801-9aac-470469ab5d05",
+            "source": "CORR-API-CONTRACT",
+            "location": "swagger.yml & server.ts:319 & lib/insecurity.ts:52 & swagger.yml & (project-wide)",
+            "type": "Documentation",
+            "capability": "api_contract_assessment",
+            "confidence": 0.9,
+            "metadata": {
+              "contracts": [
+                "swagger.yml"
+              ],
+              "versioned": true,
+              "authDrift": false,
+              "jsonRoutes": 100,
+              "coveredJsonRoutes": 1,
+              "uncoveredJsonRoutes": 99,
+              "uncoveredRoutes": [
+                "POST /dataerasure",
+                "GET /.well-known/passkey-endpoints",
+                "POST /rest/memories",
+                "GET /api/Users",
+                "GET /api/Users/:id",
+                "PUT /api/Users/:id",
+                "DELETE /api/Users/:id",
+                "POST /api/Products",
+                "DELETE /api/Products/:id",
+                "POST /api/Challenges",
+                "POST /api/Hints",
+                "GET /api/Hints/:id",
+                "DELETE /api/Hints/:id",
+                "GET /api/Complaints",
+                "POST /api/Complaints",
+                "GET /api/Recycles",
+                "POST /api/Recycles",
+                "GET /api/Recycles/:id",
+                "PUT /api/Recycles/:id",
+                "DELETE /api/Recycles/:id",
+                "POST /api/SecurityQuestions",
+                "GET /api/SecurityAnswers",
+                "POST /api/Feedbacks",
+                "POST /api/Users",
+                "POST /api/BasketItems"
+              ],
+              "routeIndexComplete": true,
+              "correlationRule": "CORR-API-CONTRACT"
+            },
+            "derivedFrom": [
+              "2f928640-12c7-4636-83bb-20a32f442fa7",
+              "38a9cd62-19d1-4f62-a62b-e31bcbfc5703",
+              "feef2e21-57d7-4806-a6db-25ceba529b4d",
+              "06e572c2-47b0-4a65-9251-8c0d0e7241ef",
+              "bcb0d7fe-0bf8-4a1b-a251-1041301bf325"
+            ],
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-API-001'. Quality issues found: Routes that answer with JSON are missing from the API contract: endpoints reachable without a contract (OWASP API9:2023, improper inventory management). (Confidence: 90.0%)"
+      }
+    },
+    {
+      "controlId": "FRONTEND-002",
+      "status": "PARCIAL",
+      "severity": "MEDIA",
+      "aggregateConfidence": 0.95,
+      "explanation": {
+        "appliedRule": "RULE-FRONTEND-002",
+        "contributingEvidences": [
+          {
+            "id": "599cf5fe-6cd2-4f1f-9f03-263a27602c3a",
+            "source": "middleware-detector",
+            "location": "server.ts:183",
+            "type": "Behavior",
+            "capability": "middleware_cors",
+            "confidence": 0.95,
+            "metadata": {
+              "moduleName": "cors",
+              "astNode": "CallExpression"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "51fc7264-60eb-498e-b794-5aeaae95ca3e",
+            "source": "middleware-detector",
+            "location": "server.ts:184",
+            "type": "Behavior",
+            "capability": "middleware_cors",
+            "confidence": 0.95,
+            "metadata": {
+              "moduleName": "cors",
+              "astNode": "CallExpression"
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-FRONTEND-002'. Quality issues found: cors() called without specifying \"origin\" — the cors package defaults to allowing all origins when omitted. (Confidence: 95.0%)"
+      }
+    },
+    {
+      "controlId": "API-002",
+      "status": "PARCIAL",
+      "severity": "MEDIA",
+      "aggregateConfidence": 0.9400000000000001,
+      "explanation": {
+        "appliedRule": "RULE-API-002",
+        "contributingEvidences": [
+          {
+            "id": "cb7fc862-be26-46e0-ae9c-a16a407ae743",
+            "source": "middleware-detector",
+            "location": "server.ts:373",
+            "type": "Behavior",
+            "capability": "middleware_rate_limit",
+            "confidence": 0.95,
+            "metadata": {
+              "moduleName": "express-rate-limit",
+              "astNode": "CallExpression"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "29e58db0-47d4-4c08-acf3-e173f835abc8",
+            "source": "middleware-detector",
+            "location": "server.ts:489",
+            "type": "Behavior",
+            "capability": "middleware_rate_limit",
+            "confidence": 0.95,
+            "metadata": {
+              "moduleName": "express-rate-limit",
+              "astNode": "CallExpression"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "92e17da8-938c-4351-9c51-9d060ef7081c",
+            "source": "middleware-detector",
+            "location": "server.ts:496",
+            "type": "Behavior",
+            "capability": "middleware_rate_limit",
+            "confidence": 0.95,
+            "metadata": {
+              "moduleName": "express-rate-limit",
+              "astNode": "CallExpression"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "b6d7d686-bb9e-4068-a0d9-9ec5d6c23d28",
+            "source": "middleware-detector",
+            "location": "server.ts:502",
+            "type": "Behavior",
+            "capability": "middleware_rate_limit",
+            "confidence": 0.95,
+            "metadata": {
+              "moduleName": "express-rate-limit",
+              "astNode": "CallExpression"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "4c14e096-3063-4abf-a471-93669cfae5b9",
+            "source": "route-inventory-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "route_inventory",
+            "confidence": 0.9,
+            "metadata": {
+              "framework": "express",
+              "routeCount": 126,
+              "dynamicPaths": 0,
+              "unmountedRouterRoutes": 0,
+              "coverage": {
+                "rateLimit": {
+                  "total": 126,
+                  "covered": 4,
+                  "uncovered": 122,
+                  "uncoveredRoutes": [
+                    "GET /dataerasure (routes/dataErasure.ts:24)",
+                    "POST /dataerasure (routes/dataErasure.ts:74)",
+                    "OPTIONS * (server.ts:183)",
+                    "GET /.well-known/security.txt (server.ts:214)",
+                    "GET /security.txt (server.ts:214)",
+                    "GET /.well-known/passkey-endpoints (server.ts:226)",
+                    "POST /file-upload (server.ts:339)",
+                    "POST /profile/image/file (server.ts:340)",
+                    "POST /profile/image/url (server.ts:341)",
+                    "POST /rest/memories (server.ts:342)",
+                    "GET /api/Users (server.ts:393)",
+                    "GET /api/Users/:id (server.ts:395)",
+                    "PUT /api/Users/:id (server.ts:396)",
+                    "DELETE /api/Users/:id (server.ts:397)",
+                    "POST /api/Products (server.ts:399)",
+                    "DELETE /api/Products/:id (server.ts:401)",
+                    "POST /api/Challenges (server.ts:403)",
+                    "POST /api/Hints (server.ts:406)",
+                    "GET /api/Hints/:id (server.ts:408)",
+                    "DELETE /api/Hints/:id (server.ts:409)",
+                    "GET /api/Complaints (server.ts:411)",
+                    "POST /api/Complaints (server.ts:412)",
+                    "GET /api/Recycles (server.ts:415)",
+                    "POST /api/Recycles (server.ts:416)",
+                    "GET /api/Recycles/:id (server.ts:418)"
+                  ]
+                },
+                "validation": {
+                  "total": 86,
+                  "covered": 1,
+                  "uncovered": 85,
+                  "uncoveredRoutes": [
+                    "POST /dataerasure (routes/dataErasure.ts:74)",
+                    "POST /profile/image/url (server.ts:341)",
+                    "POST /rest/memories (server.ts:342)",
+                    "GET /api/Users (server.ts:393)",
+                    "GET /api/Users/:id (server.ts:395)",
+                    "PUT /api/Users/:id (server.ts:396)",
+                    "DELETE /api/Users/:id (server.ts:397)",
+                    "POST /api/Products (server.ts:399)",
+                    "DELETE /api/Products/:id (server.ts:401)",
+                    "POST /api/Challenges (server.ts:403)",
+                    "POST /api/Hints (server.ts:406)",
+                    "GET /api/Hints/:id (server.ts:408)",
+                    "DELETE /api/Hints/:id (server.ts:409)",
+                    "GET /api/Complaints (server.ts:411)",
+                    "POST /api/Complaints (server.ts:412)",
+                    "POST /api/Recycles (server.ts:416)",
+                    "GET /api/Recycles/:id (server.ts:418)",
+                    "PUT /api/Recycles/:id (server.ts:419)",
+                    "DELETE /api/Recycles/:id (server.ts:420)",
+                    "POST /api/SecurityQuestions (server.ts:422)",
+                    "GET /api/SecurityAnswers (server.ts:425)",
+                    "POST /api/Feedbacks (server.ts:432)",
+                    "POST /api/Feedbacks (server.ts:434)",
+                    "POST /api/Users (server.ts:438)",
+                    "POST /api/Users (server.ts:450)"
+                  ]
+                },
+                "authentication": {
+                  "total": 126,
+                  "covered": 41,
+                  "uncovered": 85,
+                  "uncoveredRoutes": [
+                    "GET /dataerasure (routes/dataErasure.ts:24)",
+                    "POST /dataerasure (routes/dataErasure.ts:74)",
+                    "OPTIONS * (server.ts:183)",
+                    "GET /.well-known/security.txt (server.ts:214)",
+                    "GET /security.txt (server.ts:214)",
+                    "GET /.well-known/passkey-endpoints (server.ts:226)",
+                    "POST /file-upload (server.ts:339)",
+                    "POST /profile/image/file (server.ts:340)",
+                    "POST /profile/image/url (server.ts:341)",
+                    "POST /rest/memories (server.ts:342)",
+                    "GET /api/Recycles (server.ts:415)",
+                    "GET /api/Recycles/:id (server.ts:418)",
+                    "POST /api/Feedbacks (server.ts:432)",
+                    "POST /api/Feedbacks (server.ts:434)",
+                    "POST /api/Feedbacks (server.ts:436)",
+                    "POST /api/Users (server.ts:438)",
+                    "POST /api/Users (server.ts:450)",
+                    "POST /api/Users (server.ts:451)",
+                    "POST /api/Users (server.ts:452)",
+                    "POST /api/Cards (server.ts:468)",
+                    "GET /api/Cards (server.ts:469)",
+                    "DELETE /api/Cards/:id (server.ts:471)",
+                    "GET /api/Cards/:id (server.ts:472)",
+                    "POST /api/Addresss (server.ts:478)",
+                    "GET /api/Addresss (server.ts:479)"
+                  ]
+                },
+                "roleGuard": {
+                  "total": 126,
+                  "covered": 2,
+                  "uncovered": 124,
+                  "uncoveredRoutes": [
+                    "GET /dataerasure (routes/dataErasure.ts:24)",
+                    "POST /dataerasure (routes/dataErasure.ts:74)",
+                    "OPTIONS * (server.ts:183)",
+                    "GET /.well-known/security.txt (server.ts:214)",
+                    "GET /security.txt (server.ts:214)",
+                    "GET /.well-known/passkey-endpoints (server.ts:226)",
+                    "POST /file-upload (server.ts:339)",
+                    "POST /profile/image/file (server.ts:340)",
+                    "POST /profile/image/url (server.ts:341)",
+                    "POST /rest/memories (server.ts:342)",
+                    "GET /api/Users (server.ts:393)",
+                    "GET /api/Users/:id (server.ts:395)",
+                    "PUT /api/Users/:id (server.ts:396)",
+                    "DELETE /api/Users/:id (server.ts:397)",
+                    "POST /api/Products (server.ts:399)",
+                    "DELETE /api/Products/:id (server.ts:401)",
+                    "POST /api/Challenges (server.ts:403)",
+                    "POST /api/Hints (server.ts:406)",
+                    "GET /api/Hints/:id (server.ts:408)",
+                    "DELETE /api/Hints/:id (server.ts:409)",
+                    "GET /api/Complaints (server.ts:411)",
+                    "POST /api/Complaints (server.ts:412)",
+                    "GET /api/Recycles (server.ts:415)",
+                    "POST /api/Recycles (server.ts:416)",
+                    "GET /api/Recycles/:id (server.ts:418)"
+                  ]
+                }
+              },
+              "routes": [
+                {
+                  "method": "get",
+                  "path": "/dataerasure",
+                  "location": "routes/dataErasure.ts:24",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/dataerasure",
+                  "location": "routes/dataErasure.ts:74",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "options",
+                  "path": "*",
+                  "location": "server.ts:183",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/.well-known/security.txt",
+                  "location": "server.ts:214",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/security.txt",
+                  "location": "server.ts:214",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/.well-known/passkey-endpoints",
+                  "location": "server.ts:226",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/file-upload",
+                  "location": "server.ts:339",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/profile/image/file",
+                  "location": "server.ts:340",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/profile/image/url",
+                  "location": "server.ts:341",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/rest/memories",
+                  "location": "server.ts:342",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Users",
+                  "location": "server.ts:393",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Users/:id",
+                  "location": "server.ts:395",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "put",
+                  "path": "/api/Users/:id",
+                  "location": "server.ts:396",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Users/:id",
+                  "location": "server.ts:397",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Products",
+                  "location": "server.ts:399",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Products/:id",
+                  "location": "server.ts:401",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Challenges",
+                  "location": "server.ts:403",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Hints",
+                  "location": "server.ts:406",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Hints/:id",
+                  "location": "server.ts:408",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Hints/:id",
+                  "location": "server.ts:409",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Complaints",
+                  "location": "server.ts:411",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Complaints",
+                  "location": "server.ts:412",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Recycles",
+                  "location": "server.ts:415",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Recycles",
+                  "location": "server.ts:416",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Recycles/:id",
+                  "location": "server.ts:418",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "put",
+                  "path": "/api/Recycles/:id",
+                  "location": "server.ts:419",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Recycles/:id",
+                  "location": "server.ts:420",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/SecurityQuestions",
+                  "location": "server.ts:422",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/SecurityAnswers",
+                  "location": "server.ts:425",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Feedbacks",
+                  "location": "server.ts:432",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Feedbacks",
+                  "location": "server.ts:434",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Feedbacks",
+                  "location": "server.ts:436",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Users",
+                  "location": "server.ts:438",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Users",
+                  "location": "server.ts:450",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Users",
+                  "location": "server.ts:451",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Users",
+                  "location": "server.ts:452",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "put",
+                  "path": "/api/BasketItems/:id",
+                  "location": "server.ts:456",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/BasketItems",
+                  "location": "server.ts:457",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Quantitys/:id",
+                  "location": "server.ts:459",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Quantitys",
+                  "location": "server.ts:460",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "put",
+                  "path": "/api/Feedbacks/:id",
+                  "location": "server.ts:463",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Cards",
+                  "location": "server.ts:468",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Cards",
+                  "location": "server.ts:469",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "put",
+                  "path": "/api/Cards/:id",
+                  "location": "server.ts:470",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Cards/:id",
+                  "location": "server.ts:471",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Cards/:id",
+                  "location": "server.ts:472",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/PrivacyRequests",
+                  "location": "server.ts:474",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/PrivacyRequests",
+                  "location": "server.ts:475",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Addresss",
+                  "location": "server.ts:478",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Addresss",
+                  "location": "server.ts:479",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                }
+              ]
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-API-002'. Quality issues found: A rate limiter exists, but some routes have none in their effective middleware chain (route_inventory.coverage.rateLimit.uncoveredRoutes lists them). (Confidence: 94.0%)"
+      }
+    },
+    {
+      "controlId": "CRYPTO-003",
+      "status": "AUSENTE",
+      "severity": "MEDIA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-CRYPTO-003",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-CRYPTO-003' failed because required capabilities (middleware_helmet) were not found."
+      }
+    },
+    {
+      "controlId": "AUTH-002",
+      "status": "IMPLEMENTADO",
+      "severity": "ALTA",
+      "aggregateConfidence": 0.8,
+      "explanation": {
+        "appliedRule": "RULE-AUTH-002",
+        "contributingEvidences": [
+          {
+            "id": "7f276dfd-81fe-4bbe-a241-e109d4537122",
+            "source": "mfa-detector",
+            "location": "cypress.config.ts:6",
+            "type": "Behavior",
+            "capability": "mfa_library_used",
+            "confidence": 0.8,
+            "metadata": {
+              "moduleName": "otplib",
+              "astNode": "ImportDeclaration"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "4f9f70a4-69ad-4c5f-a4b1-8b0eb3851fa8",
+            "source": "mfa-detector",
+            "location": "routes/2fa.ts:13",
+            "type": "Behavior",
+            "capability": "mfa_library_used",
+            "confidence": 0.8,
+            "metadata": {
+              "moduleName": "otplib",
+              "astNode": "ImportDeclaration"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "b5478385-66e2-4e1f-9f58-0783a15c0947",
+            "source": "mfa-detector",
+            "location": "test/api/2fa.test.ts:11",
+            "type": "Behavior",
+            "capability": "mfa_library_used",
+            "confidence": 0.8,
+            "metadata": {
+              "moduleName": "otplib",
+              "astNode": "ImportDeclaration"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "d21be2cd-78a6-4ae4-82a3-a730becae284",
+            "source": "mfa-detector",
+            "location": "test/api/helpers/auth.ts:7",
+            "type": "Behavior",
+            "capability": "mfa_library_used",
+            "confidence": 0.8,
+            "metadata": {
+              "moduleName": "otplib",
+              "astNode": "ImportDeclaration"
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-AUTH-002' using 4 evidence(s) with an aggregate confidence of 80.0%."
+      }
+    },
+    {
+      "controlId": "AUTH-003",
+      "status": "AUSENTE",
+      "severity": "MEDIA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-AUTH-003",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-AUTH-003' failed because required capabilities (sso_library_used) were not found."
+      }
+    },
+    {
+      "controlId": "AUTH-004",
+      "status": "AUSENTE",
+      "severity": "MEDIA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-AUTH-004",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-AUTH-004' failed because required capabilities (m2m_auth_library_used) were not found."
+      }
+    },
+    {
+      "controlId": "FRONTEND-003",
+      "status": "AUSENTE",
+      "severity": "ALTA",
+      "aggregateConfidence": 0.7749999999999999,
+      "explanation": {
+        "appliedRule": "RULE-FRONTEND-003",
+        "contributingEvidences": [
+          {
+            "id": "c86af156-cd82-430c-8fc9-57a7aa4bbad0",
+            "source": "frontend-storage-plugin",
+            "location": "frontend/src/app/app.guard.spec.ts:32",
+            "type": "Behavior",
+            "capability": "client_storage_token_risk",
+            "confidence": 0.7,
+            "metadata": {
+              "violationFound": true,
+              "occurrences": [
+                {
+                  "location": "frontend/src/app/app.guard.spec.ts:32",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/app.guard.spec.ts:46",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/app.guard.spec.ts:57",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts:66",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts:72",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts:78",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.ts:118",
+                  "snippet": "localStorage.setItem(\"totp_tmp_token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.ts:150",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/navbar/navbar.component.spec.ts:229",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/navbar/navbar.component.spec.ts:374",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/navbar/navbar.component.spec.ts:540",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/oauth/oauth.component.ts:52",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/payment/payment.component.ts:233",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/photo-wall/photo-wall.component.spec.ts:229",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/photo-wall/photo-wall.component.spec.ts:285",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/photo-wall/photo-wall.component.spec.ts:293",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/photo-wall/photo-wall.component.spec.ts:301",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/purchase-basket/purchase-basket.component.spec.ts:115",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/search-result/search-result.component.spec.ts:406",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/Services/basket.service.spec.ts:121",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/Services/basket.service.spec.ts:146",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/Services/two-factor-auth-service.spec.ts:28",
+                  "snippet": "localStorage.setItem(\"totp_tmp_token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/Services/two-factor-auth-service.spec.ts:93",
+                  "snippet": "localStorage.setItem(\"totp_tmp_token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:381",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:391",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:399",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:407",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:423",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:440",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "frontend/src/app/two-factor-auth-enter/two-factor-auth-enter.component.ts:54",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "test/cypress/e2e/forgedJwt.spec.ts:5",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "test/cypress/e2e/forgedJwt.spec.ts:20",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                },
+                {
+                  "location": "test/cypress/e2e/forgedJwt.spec.ts:36",
+                  "snippet": "localStorage.setItem(\"token\", ...)"
+                }
+              ]
+            },
+            "origin": "code"
+          },
+          {
+            "id": "2a3509db-e532-4513-ab05-0b8a1fc1cd18",
+            "source": "frontend-storage-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "external_script_integrity",
+            "confidence": 0.85,
+            "metadata": {
+              "externalScripts": 0,
+              "withoutIntegrity": 0,
+              "occurrences": []
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-FRONTEND-003'. Quality issues found: localStorage/sessionStorage used to store a token/credential-like value — readable by any script on the page, including injected XSS payloads (unlike an httpOnly cookie). (Confidence: 77.5%)"
+      }
+    },
+    {
+      "controlId": "INPUT-VALIDATION-001",
+      "status": "PARCIAL",
+      "aggregateConfidence": 0.8333333333333334,
+      "explanation": {
+        "appliedRule": "RULE-INPUT-VALIDATION-001",
+        "contributingEvidences": [
+          {
+            "id": "5f0cda67-b5c3-4f7b-9104-a0b86ca25584",
+            "source": "validation-detector",
+            "location": "lib/config.schema.ts:6",
+            "type": "Behavior",
+            "capability": "validation_schema",
+            "confidence": 0.8,
+            "metadata": {
+              "tool": "zod"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "6face550-dcf3-4e1c-968a-95fd933c2afd",
+            "source": "validation-detector",
+            "location": "routes/chat.ts:10",
+            "type": "Behavior",
+            "capability": "validation_schema",
+            "confidence": 0.8,
+            "metadata": {
+              "tool": "zod"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "4c14e096-3063-4abf-a471-93669cfae5b9",
+            "source": "route-inventory-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "route_inventory",
+            "confidence": 0.9,
+            "metadata": {
+              "framework": "express",
+              "routeCount": 126,
+              "dynamicPaths": 0,
+              "unmountedRouterRoutes": 0,
+              "coverage": {
+                "rateLimit": {
+                  "total": 126,
+                  "covered": 4,
+                  "uncovered": 122,
+                  "uncoveredRoutes": [
+                    "GET /dataerasure (routes/dataErasure.ts:24)",
+                    "POST /dataerasure (routes/dataErasure.ts:74)",
+                    "OPTIONS * (server.ts:183)",
+                    "GET /.well-known/security.txt (server.ts:214)",
+                    "GET /security.txt (server.ts:214)",
+                    "GET /.well-known/passkey-endpoints (server.ts:226)",
+                    "POST /file-upload (server.ts:339)",
+                    "POST /profile/image/file (server.ts:340)",
+                    "POST /profile/image/url (server.ts:341)",
+                    "POST /rest/memories (server.ts:342)",
+                    "GET /api/Users (server.ts:393)",
+                    "GET /api/Users/:id (server.ts:395)",
+                    "PUT /api/Users/:id (server.ts:396)",
+                    "DELETE /api/Users/:id (server.ts:397)",
+                    "POST /api/Products (server.ts:399)",
+                    "DELETE /api/Products/:id (server.ts:401)",
+                    "POST /api/Challenges (server.ts:403)",
+                    "POST /api/Hints (server.ts:406)",
+                    "GET /api/Hints/:id (server.ts:408)",
+                    "DELETE /api/Hints/:id (server.ts:409)",
+                    "GET /api/Complaints (server.ts:411)",
+                    "POST /api/Complaints (server.ts:412)",
+                    "GET /api/Recycles (server.ts:415)",
+                    "POST /api/Recycles (server.ts:416)",
+                    "GET /api/Recycles/:id (server.ts:418)"
+                  ]
+                },
+                "validation": {
+                  "total": 86,
+                  "covered": 1,
+                  "uncovered": 85,
+                  "uncoveredRoutes": [
+                    "POST /dataerasure (routes/dataErasure.ts:74)",
+                    "POST /profile/image/url (server.ts:341)",
+                    "POST /rest/memories (server.ts:342)",
+                    "GET /api/Users (server.ts:393)",
+                    "GET /api/Users/:id (server.ts:395)",
+                    "PUT /api/Users/:id (server.ts:396)",
+                    "DELETE /api/Users/:id (server.ts:397)",
+                    "POST /api/Products (server.ts:399)",
+                    "DELETE /api/Products/:id (server.ts:401)",
+                    "POST /api/Challenges (server.ts:403)",
+                    "POST /api/Hints (server.ts:406)",
+                    "GET /api/Hints/:id (server.ts:408)",
+                    "DELETE /api/Hints/:id (server.ts:409)",
+                    "GET /api/Complaints (server.ts:411)",
+                    "POST /api/Complaints (server.ts:412)",
+                    "POST /api/Recycles (server.ts:416)",
+                    "GET /api/Recycles/:id (server.ts:418)",
+                    "PUT /api/Recycles/:id (server.ts:419)",
+                    "DELETE /api/Recycles/:id (server.ts:420)",
+                    "POST /api/SecurityQuestions (server.ts:422)",
+                    "GET /api/SecurityAnswers (server.ts:425)",
+                    "POST /api/Feedbacks (server.ts:432)",
+                    "POST /api/Feedbacks (server.ts:434)",
+                    "POST /api/Users (server.ts:438)",
+                    "POST /api/Users (server.ts:450)"
+                  ]
+                },
+                "authentication": {
+                  "total": 126,
+                  "covered": 41,
+                  "uncovered": 85,
+                  "uncoveredRoutes": [
+                    "GET /dataerasure (routes/dataErasure.ts:24)",
+                    "POST /dataerasure (routes/dataErasure.ts:74)",
+                    "OPTIONS * (server.ts:183)",
+                    "GET /.well-known/security.txt (server.ts:214)",
+                    "GET /security.txt (server.ts:214)",
+                    "GET /.well-known/passkey-endpoints (server.ts:226)",
+                    "POST /file-upload (server.ts:339)",
+                    "POST /profile/image/file (server.ts:340)",
+                    "POST /profile/image/url (server.ts:341)",
+                    "POST /rest/memories (server.ts:342)",
+                    "GET /api/Recycles (server.ts:415)",
+                    "GET /api/Recycles/:id (server.ts:418)",
+                    "POST /api/Feedbacks (server.ts:432)",
+                    "POST /api/Feedbacks (server.ts:434)",
+                    "POST /api/Feedbacks (server.ts:436)",
+                    "POST /api/Users (server.ts:438)",
+                    "POST /api/Users (server.ts:450)",
+                    "POST /api/Users (server.ts:451)",
+                    "POST /api/Users (server.ts:452)",
+                    "POST /api/Cards (server.ts:468)",
+                    "GET /api/Cards (server.ts:469)",
+                    "DELETE /api/Cards/:id (server.ts:471)",
+                    "GET /api/Cards/:id (server.ts:472)",
+                    "POST /api/Addresss (server.ts:478)",
+                    "GET /api/Addresss (server.ts:479)"
+                  ]
+                },
+                "roleGuard": {
+                  "total": 126,
+                  "covered": 2,
+                  "uncovered": 124,
+                  "uncoveredRoutes": [
+                    "GET /dataerasure (routes/dataErasure.ts:24)",
+                    "POST /dataerasure (routes/dataErasure.ts:74)",
+                    "OPTIONS * (server.ts:183)",
+                    "GET /.well-known/security.txt (server.ts:214)",
+                    "GET /security.txt (server.ts:214)",
+                    "GET /.well-known/passkey-endpoints (server.ts:226)",
+                    "POST /file-upload (server.ts:339)",
+                    "POST /profile/image/file (server.ts:340)",
+                    "POST /profile/image/url (server.ts:341)",
+                    "POST /rest/memories (server.ts:342)",
+                    "GET /api/Users (server.ts:393)",
+                    "GET /api/Users/:id (server.ts:395)",
+                    "PUT /api/Users/:id (server.ts:396)",
+                    "DELETE /api/Users/:id (server.ts:397)",
+                    "POST /api/Products (server.ts:399)",
+                    "DELETE /api/Products/:id (server.ts:401)",
+                    "POST /api/Challenges (server.ts:403)",
+                    "POST /api/Hints (server.ts:406)",
+                    "GET /api/Hints/:id (server.ts:408)",
+                    "DELETE /api/Hints/:id (server.ts:409)",
+                    "GET /api/Complaints (server.ts:411)",
+                    "POST /api/Complaints (server.ts:412)",
+                    "GET /api/Recycles (server.ts:415)",
+                    "POST /api/Recycles (server.ts:416)",
+                    "GET /api/Recycles/:id (server.ts:418)"
+                  ]
+                }
+              },
+              "routes": [
+                {
+                  "method": "get",
+                  "path": "/dataerasure",
+                  "location": "routes/dataErasure.ts:24",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/dataerasure",
+                  "location": "routes/dataErasure.ts:74",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "options",
+                  "path": "*",
+                  "location": "server.ts:183",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/.well-known/security.txt",
+                  "location": "server.ts:214",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/security.txt",
+                  "location": "server.ts:214",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/.well-known/passkey-endpoints",
+                  "location": "server.ts:226",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/file-upload",
+                  "location": "server.ts:339",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/profile/image/file",
+                  "location": "server.ts:340",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/profile/image/url",
+                  "location": "server.ts:341",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/rest/memories",
+                  "location": "server.ts:342",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Users",
+                  "location": "server.ts:393",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Users/:id",
+                  "location": "server.ts:395",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "put",
+                  "path": "/api/Users/:id",
+                  "location": "server.ts:396",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Users/:id",
+                  "location": "server.ts:397",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Products",
+                  "location": "server.ts:399",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Products/:id",
+                  "location": "server.ts:401",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Challenges",
+                  "location": "server.ts:403",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Hints",
+                  "location": "server.ts:406",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Hints/:id",
+                  "location": "server.ts:408",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Hints/:id",
+                  "location": "server.ts:409",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Complaints",
+                  "location": "server.ts:411",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Complaints",
+                  "location": "server.ts:412",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Recycles",
+                  "location": "server.ts:415",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Recycles",
+                  "location": "server.ts:416",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Recycles/:id",
+                  "location": "server.ts:418",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "put",
+                  "path": "/api/Recycles/:id",
+                  "location": "server.ts:419",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Recycles/:id",
+                  "location": "server.ts:420",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/SecurityQuestions",
+                  "location": "server.ts:422",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/SecurityAnswers",
+                  "location": "server.ts:425",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Feedbacks",
+                  "location": "server.ts:432",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Feedbacks",
+                  "location": "server.ts:434",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Feedbacks",
+                  "location": "server.ts:436",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Users",
+                  "location": "server.ts:438",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Users",
+                  "location": "server.ts:450",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Users",
+                  "location": "server.ts:451",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Users",
+                  "location": "server.ts:452",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "put",
+                  "path": "/api/BasketItems/:id",
+                  "location": "server.ts:456",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/BasketItems",
+                  "location": "server.ts:457",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Quantitys/:id",
+                  "location": "server.ts:459",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Quantitys",
+                  "location": "server.ts:460",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "put",
+                  "path": "/api/Feedbacks/:id",
+                  "location": "server.ts:463",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Cards",
+                  "location": "server.ts:468",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Cards",
+                  "location": "server.ts:469",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "put",
+                  "path": "/api/Cards/:id",
+                  "location": "server.ts:470",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "delete",
+                  "path": "/api/Cards/:id",
+                  "location": "server.ts:471",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Cards/:id",
+                  "location": "server.ts:472",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/PrivacyRequests",
+                  "location": "server.ts:474",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/PrivacyRequests",
+                  "location": "server.ts:475",
+                  "authorization": "guard",
+                  "authenticated": true,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "post",
+                  "path": "/api/Addresss",
+                  "location": "server.ts:478",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "/api/Addresss",
+                  "location": "server.ts:479",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": true,
+                  "sendsJson": true,
+                  "validated": false
+                }
+              ]
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-INPUT-VALIDATION-001'. Quality issues found: A schema validation library exists, but some routes read request input without validation (route_inventory.coverage.validation.uncoveredRoutes lists them). (Confidence: 83.3%)"
+      }
+    },
+    {
+      "controlId": "SESSION-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.85,
+      "explanation": {
+        "appliedRule": "RULE-SESSION-002",
+        "contributingEvidences": [
+          {
+            "id": "9306efdc-9110-462c-9c37-43c84e232e35",
+            "source": "CORR-SESSION-COOKIE",
+            "location": "lib/insecurity.ts:192",
+            "type": "Configuration",
+            "capability": "session_cookie_protection",
+            "confidence": 0.85,
+            "metadata": {
+              "mechanism": "cookie 'token'",
+              "httpOnly": false,
+              "secure": false,
+              "secureOnlyInProduction": false,
+              "protectionsSet": 0,
+              "correlationRule": "CORR-SESSION-COOKIE"
+            },
+            "derivedFrom": [
+              "5b79a2dd-42cd-4f5b-bdf5-25818d5c291f"
+            ],
+            "origin": "code"
+          },
+          {
+            "id": "c847df18-5d50-46d4-9a19-48df336e5208",
+            "source": "CORR-SESSION-COOKIE",
+            "location": "routes/updateUserProfile.ts:42",
+            "type": "Configuration",
+            "capability": "session_cookie_protection",
+            "confidence": 0.85,
+            "metadata": {
+              "mechanism": "cookie 'token'",
+              "httpOnly": false,
+              "secure": false,
+              "secureOnlyInProduction": false,
+              "protectionsSet": 0,
+              "correlationRule": "CORR-SESSION-COOKIE"
+            },
+            "derivedFrom": [
+              "9631483c-f0d1-4409-b646-ba6daf33718c"
+            ],
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-SESSION-002'. Quality issues found: The session cookie is neither HttpOnly nor Secure: any injected script reads it and it travels over plain HTTP. | Session cookie missing \"secure: true\" — cookie can be sent over unencrypted HTTP. | Session cookie missing \"httpOnly: true\" — cookie is readable via client-side JavaScript (XSS-exploitable). (Confidence: 85.0%)"
+      }
+    },
+    {
+      "controlId": "TOKEN-001",
+      "status": "PARCIAL",
+      "aggregateConfidence": 0.8500000000000001,
+      "explanation": {
+        "appliedRule": "RULE-TOKEN-001",
+        "contributingEvidences": [
+          {
+            "id": "2750d1ec-a4ec-4d63-b4a1-27a83e168820",
+            "source": "jwt-detector",
+            "location": "lib/insecurity.ts:54",
+            "type": "Behavior",
+            "capability": "jwt_sign_used",
+            "confidence": 0.9,
+            "metadata": {
+              "expiresInSpecified": true,
+              "expirySource": "expiresIn"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "a8b8927c-3c5d-44fa-bf68-866a23be5ca9",
+            "source": "jwt-detector",
+            "location": "routes/passkey.ts:46",
+            "type": "Behavior",
+            "capability": "jwt_sign_used",
+            "confidence": 0.9,
+            "metadata": {
+              "expiresInSpecified": true,
+              "expirySource": "exp claim"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "b5c03d31-2917-4bb1-be35-bddfb8d9703b",
+            "source": "jwt-detector",
+            "location": "test/api/2fa.test.ts:80",
+            "type": "Behavior",
+            "capability": "jwt_sign_used",
+            "confidence": 0.9,
+            "metadata": {
+              "expiresInSpecified": false,
+              "expirySource": null
+            },
+            "origin": "code"
+          },
+          {
+            "id": "a6e8b136-749e-4eb1-9f15-7df61d8abd3d",
+            "source": "jwt-detector",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "jwt_revocation_check",
+            "confidence": 0.7,
+            "metadata": {
+              "found": false,
+              "occurrences": []
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-TOKEN-001'. Quality issues found: Tokens expire, but nothing revokes one before that: no express-jwt isRevoked callback and no token id (jti) read where tokens are verified — a stolen token stays valid until it expires. (Confidence: 85.0%)"
+      }
+    },
+    {
+      "controlId": "TOKEN-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.9,
+      "explanation": {
+        "appliedRule": "RULE-TOKEN-002",
+        "contributingEvidences": [
+          {
+            "id": "b828ddfc-52e5-4e76-bcaa-ba3a318379e3",
+            "source": "CORR-JWT-ALGORITHMS",
+            "location": "lib/insecurity.ts:189 & package.json",
+            "type": "Behavior",
+            "capability": "jwt_algorithm_restriction",
+            "confidence": 0.9,
+            "metadata": {
+              "algorithmsRestricted": false,
+              "restrictedBy": null,
+              "algorithmsSpecified": false,
+              "library": "jsonwebtoken",
+              "jsonwebtokenVersion": "0.4.0",
+              "correlationRule": "CORR-JWT-ALGORITHMS"
+            },
+            "derivedFrom": [
+              "c5288c47-efca-4f59-a3dd-fae02725efc9",
+              "892786b5-1e6c-4cc5-afa4-c40ed7696ed8"
+            ],
+            "origin": "code"
+          },
+          {
+            "id": "58bbe36d-dc1a-41e2-84e9-055957342889",
+            "source": "CORR-JWT-ALGORITHMS",
+            "location": "routes/passkey.ts:53 & package.json",
+            "type": "Behavior",
+            "capability": "jwt_algorithm_restriction",
+            "confidence": 0.9,
+            "metadata": {
+              "algorithmsRestricted": false,
+              "restrictedBy": null,
+              "algorithmsSpecified": false,
+              "library": "jsonwebtoken",
+              "jsonwebtokenVersion": "0.4.0",
+              "correlationRule": "CORR-JWT-ALGORITHMS"
+            },
+            "derivedFrom": [
+              "3d5ecac4-38a5-4976-8a3b-e2b6bf213478",
+              "892786b5-1e6c-4cc5-afa4-c40ed7696ed8"
+            ],
+            "origin": "code"
+          },
+          {
+            "id": "a9095159-691e-48dc-abae-96dc0b592907",
+            "source": "CORR-JWT-ALGORITHMS",
+            "location": "routes/verify.ts:125 & package.json",
+            "type": "Behavior",
+            "capability": "jwt_algorithm_restriction",
+            "confidence": 0.9,
+            "metadata": {
+              "algorithmsRestricted": false,
+              "restrictedBy": null,
+              "algorithmsSpecified": false,
+              "library": "jsonwebtoken",
+              "jsonwebtokenVersion": "0.4.0",
+              "correlationRule": "CORR-JWT-ALGORITHMS"
+            },
+            "derivedFrom": [
+              "d0a76670-bb14-4f77-bde2-ae095109c012",
+              "892786b5-1e6c-4cc5-afa4-c40ed7696ed8"
+            ],
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-TOKEN-002'. Quality issues found: JWT verified without an \"algorithms\" allowlist on a jsonwebtoken older than 9 (or of unknown version) — the token's own \"alg\" is trusted: algorithm confusion and unsigned (\"none\") tokens (CVE-2022-23540/23541). (Confidence: 90.0%)"
+      }
+    },
+    {
+      "controlId": "FRONTEND-004",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-FRONTEND-004",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-FRONTEND-004' failed because required capabilities (middleware_session) were not found."
+      }
+    },
+    {
+      "controlId": "SESSION-001",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-SESSION-001",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-SESSION-001' failed because required capabilities (middleware_session) were not found."
+      }
+    },
+    {
+      "controlId": "SESSION-003",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-SESSION-003",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-SESSION-003' failed because required capabilities (session_termination_call) were not found."
+      }
+    },
+    {
+      "controlId": "ACCESS-CONTROL-002",
+      "status": "PARCIAL",
+      "aggregateConfidence": 0.75,
+      "explanation": {
+        "appliedRule": "RULE-ACCESS-CONTROL-002",
+        "contributingEvidences": [
+          {
+            "id": "65a62b23-2d7b-45c5-9429-21e9468447e8",
+            "source": "CORR-AUTHORIZATION",
+            "location": "(project-wide) & (project-wide)",
+            "type": "Behavior",
+            "capability": "authorization_evidence",
+            "confidence": 0.75,
+            "metadata": {
+              "library": false,
+              "roleGuardedRoutes": 2,
+              "scopedLookups": 0,
+              "signals": 1,
+              "correlationRule": "CORR-AUTHORIZATION"
+            },
+            "derivedFrom": [
+              "4c14e096-3063-4abf-a471-93669cfae5b9",
+              "226e2681-88bd-4a55-b652-ce25146c045a"
+            ],
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-ACCESS-CONTROL-002'. Quality issues found: Role guards or caller-scoped lookups exist, but no declarative policy: whether every object read is checked against the caller (IDOR, OWASP API1) cannot be shown without following each route parameter to its query. (Confidence: 75.0%)"
+      }
+    },
+    {
+      "controlId": "BUSINESS-LOGIC-003",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-BUSINESS-LOGIC-003",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-BUSINESS-LOGIC-003' failed because required capabilities (captcha_library_used) were not found."
+      }
+    },
+    {
+      "controlId": "MONITORING-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-MONITORING-002",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-MONITORING-002' failed because required capabilities (apm_monitoring_used) were not found."
+      }
+    },
+    {
+      "controlId": "PIPELINE-002",
+      "status": "PARCIAL",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-PIPELINE-002",
+        "contributingEvidences": [
+          {
+            "id": "e449bb11-2cf1-49cf-afb8-5d616fb0cfd8",
+            "source": "manifest-plugin",
+            "location": "package-lock.json",
+            "type": "Infrastructure",
+            "capability": "dependency_lockfile_present",
+            "confidence": 1,
+            "metadata": {
+              "lockfile": "package-lock.json"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "3e060f5d-2b81-4ecd-a5ad-c7262e8b3ffe",
+            "source": "manifest-plugin",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "automated_dependency_updates",
+            "confidence": 1,
+            "metadata": {
+              "present": false
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-PIPELINE-002'. Quality issues found: Lockfile present but no Dependabot/Renovate configuration found — dependencies are pinned but not continuously updated. (Confidence: 100.0%)"
+      }
+    },
+    {
+      "controlId": "SECURE-CODING-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-SECURE-CODING-002",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-SECURE-CODING-002' failed because required capabilities (error_handler_middleware_present) were not found."
+      }
+    },
+    {
+      "controlId": "LOG-003",
+      "status": "PARCIAL",
+      "aggregateConfidence": 0.9,
+      "explanation": {
+        "appliedRule": "RULE-LOG-003",
+        "contributingEvidences": [
+          {
+            "id": "c87c2207-d951-4fd7-b8ac-cb7efd40f339",
+            "source": "logging-detector",
+            "location": "lib/logger.ts:8",
+            "type": "Behavior",
+            "capability": "structured_logger_used",
+            "confidence": 0.9,
+            "metadata": {
+              "library": "winston",
+              "hasTimestamp": false,
+              "structured": false
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-LOG-003'. Quality issues found: The logger writes no timestamp (no format.timestamp()): entries cannot be ordered or correlated with an incident. | The logger writes free text (format.simple() or printf) instead of a structured format (JSON): entries cannot be parsed or searched by field. (Confidence: 90.0%)"
+      }
+    },
+    {
+      "controlId": "PIPELINE-004",
+      "status": "IMPLEMENTADO",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-PIPELINE-004",
+        "contributingEvidences": [
+          {
+            "id": "0edc25e6-0947-402e-a273-10c142b95fdf",
+            "source": "manifest-plugin",
+            "location": "SECURITY.md",
+            "type": "Documentation",
+            "capability": "security_policy_present",
+            "confidence": 1,
+            "metadata": {
+              "path": "SECURITY.md"
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-PIPELINE-004' using 1 evidence(s) with an aggregate confidence of 100.0%."
+      }
+    },
+    {
+      "controlId": "PIPELINE-003",
+      "status": "PARCIAL",
+      "aggregateConfidence": 0.85,
+      "explanation": {
+        "appliedRule": "RULE-PIPELINE-003",
+        "contributingEvidences": [
+          {
+            "id": "a03bc4c9-f8bd-4e23-a85e-f7e3e80566cb",
+            "source": "ci-workflow-plugin",
+            "location": ".github/workflows/codeql-analysis.yml",
+            "type": "Configuration",
+            "capability": "ci_security_testing",
+            "confidence": 0.85,
+            "metadata": {
+              "workflowsScanned": 17,
+              "toolCount": 1,
+              "staticAnalysis": true,
+              "dynamicTesting": false,
+              "tools": [
+                {
+                  "tool": "codeql",
+                  "kind": "static",
+                  "workflowFile": "codeql-analysis.yml"
+                }
+              ]
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-PIPELINE-003'. Quality issues found: Static analysis runs in CI, but nothing tests the running application (no DAST or IAST): vulnerabilities that only show at runtime go unchecked. (Confidence: 85.0%)"
+      }
+    },
+    {
+      "controlId": "LOG-005",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-LOG-005",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-LOG-005' failed because required capabilities (log_transport_used) were not found."
+      }
+    },
+    {
+      "controlId": "SECRET-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-SECRET-002",
+        "contributingEvidences": [
+          {
+            "id": "9f392926-1430-4f89-b861-09470d58eb9b",
+            "source": "secrets-crypto-plugin",
+            "location": "frontend/src/app/change-password/change-password.component.spec.ts:82",
+            "type": "Behavior",
+            "capability": "secret_hardcoded_literal",
+            "confidence": 0.7,
+            "metadata": {
+              "violationFound": true,
+              "occurrences": [
+                {
+                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:82",
+                  "snippet": "newPassword = \"new ...\""
+                },
+                {
+                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:84",
+                  "snippet": "newPassword = \"new ...\""
+                },
+                {
+                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:86",
+                  "snippet": "newPassword = \"new ...\""
+                },
+                {
+                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:98",
+                  "snippet": "newPassword = \"happ...\""
+                },
+                {
+                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:98",
+                  "snippet": "repeatNewPassword = \"unha...\""
+                },
+                {
+                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:103",
+                  "snippet": "currentPassword = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:103",
+                  "snippet": "newPassword = \"newP...\""
+                },
+                {
+                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:103",
+                  "snippet": "repeatNewPassword = \"newP...\""
+                },
+                {
+                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:146",
+                  "snippet": "repeatNewPassword = \"unha...\""
+                },
+                {
+                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:223",
+                  "snippet": "newPassword = \"Corp...\""
+                },
+                {
+                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:223",
+                  "snippet": "repeatNewPassword = \"Corp...\""
+                },
+                {
+                  "location": "frontend/src/app/faucet/faucet.component.ts:34",
+                  "snippet": "BeeTokenAddress = \"0x36...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:126",
+                  "snippet": "password = \"aaaa...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:140",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:140",
+                  "snippet": "repeatPassword = \"diff...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:146",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:146",
+                  "snippet": "repeatPassword = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:162",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:162",
+                  "snippet": "repeatPassword = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:171",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:171",
+                  "snippet": "repeatPassword = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:183",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:183",
+                  "snippet": "repeatPassword = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:199",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:199",
+                  "snippet": "repeatPassword = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:212",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:212",
+                  "snippet": "repeatPassword = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:233",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:233",
+                  "snippet": "repeatPassword = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.spec.ts:341",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.spec.ts:445",
+                  "snippet": "authToken = \"auth...\""
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.spec.ts:446",
+                  "snippet": "token = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.spec.ts:459",
+                  "snippet": "authToken = \"auth...\""
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.spec.ts:460",
+                  "snippet": "token = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.spec.ts:470",
+                  "snippet": "authToken = \"auth...\""
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.spec.ts:471",
+                  "snippet": "token = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.spec.ts:478",
+                  "snippet": "authToken = \"auth...\""
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.spec.ts:487",
+                  "snippet": "authToken = \"auth...\""
+                },
+                {
+                  "location": "frontend/src/app/login/login.component.spec.ts:496",
+                  "snippet": "authToken = \"auth...\""
+                },
+                {
+                  "location": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts:16",
+                  "snippet": "ONE_PASSWORD = \"bada...\""
+                },
+                {
+                  "location": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts:68",
+                  "snippet": "regToken = \"regT...\""
+                },
+                {
+                  "location": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts:83",
+                  "snippet": "regToken = \"regT...\""
+                },
+                {
+                  "location": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts:95",
+                  "snippet": "regToken = \"regT...\""
+                },
+                {
+                  "location": "frontend/src/app/oauth/oauth.component.spec.ts:91",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "frontend/src/app/oauth/oauth.component.spec.ts:91",
+                  "snippet": "passwordRepeat = \"bW9j...\""
+                },
+                {
+                  "location": "frontend/src/app/oauth/oauth.component.spec.ts:98",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "frontend/src/app/payment/payment.component.spec.ts:351",
+                  "snippet": "token = \"toke...\""
+                },
+                {
+                  "location": "frontend/src/app/register/register.component.spec.ts:162",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/register/register.component.spec.ts:163",
+                  "snippet": "repeatPassword = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/register/register.component.spec.ts:167",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/register/register.component.spec.ts:167",
+                  "snippet": "passwordRepeat = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/register/register.component.spec.ts:204",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/register/register.component.spec.ts:205",
+                  "snippet": "repeatPassword = \"pass...\""
+                },
+                {
+                  "location": "frontend/src/app/Services/keys.service.spec.ts:68",
+                  "snippet": "privateKey = \"priv...\""
+                },
+                {
+                  "location": "frontend/src/app/Services/passkey.service.spec.ts:62",
+                  "snippet": "authToken = \"auth...\""
+                },
+                {
+                  "location": "frontend/src/app/Services/passkey.service.spec.ts:85",
+                  "snippet": "regToken = \"regT...\""
+                },
+                {
+                  "location": "frontend/src/app/Services/two-factor-auth-service.spec.ts:68",
+                  "snippet": "initialToken = \"init...\""
+                },
+                {
+                  "location": "frontend/src/app/Services/two-factor-auth-service.spec.ts:68",
+                  "snippet": "setupToken = \"setu...\""
+                },
+                {
+                  "location": "frontend/src/app/two-factor-auth/two-factor-auth.component.spec.ts:243",
+                  "snippet": "secret = \"supe...\""
+                },
+                {
+                  "location": "lib/insecurity.ts:21",
+                  "snippet": "privateKey = \"----...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:42",
+                  "snippet": "secret = \"IFTX...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:66",
+                  "snippet": "secret = \"BI6K...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:85",
+                  "snippet": "secret = \"IFTX...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:104",
+                  "snippet": "secret = \"IFTX...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:123",
+                  "snippet": "secret = \"IFTX...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:141",
+                  "snippet": "password = \"EinB...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:142",
+                  "snippet": "totpSecret = \"IFTX...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:156",
+                  "snippet": "password = \"0Y8r...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:182",
+                  "snippet": "secret = \"KDR5...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:214",
+                  "snippet": "secret = \"KDR5...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:240",
+                  "snippet": "secret = \"KDR5...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:257",
+                  "snippet": "secret = \"OJQO...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:266",
+                  "snippet": "secret = \"KDR5...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:291",
+                  "snippet": "password = \"EinB...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:292",
+                  "snippet": "totpSecret = \"IFTX...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:317",
+                  "snippet": "secret = \"KDR5...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:352",
+                  "snippet": "totpSecret = \"KDR5...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:379",
+                  "snippet": "totpSecret = \"KDR5...\""
+                },
+                {
+                  "location": "test/api/2fa.test.ts:412",
+                  "snippet": "totpSecret = \"KDR5...\""
+                },
+                {
+                  "location": "test/api/address.test.ts:24",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/authenticated-users.test.ts:37",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/basket-item.test.ts:24",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/basket.test.ts:33",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/basket.test.ts:115",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/basket.test.ts:172",
+                  "snippet": "password = \"mDLx...\""
+                },
+                {
+                  "location": "test/api/basket.test.ts:198",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/basket.test.ts:222",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/basket.test.ts:241",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/basket.test.ts:252",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/basket.test.ts:263",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/basket.test.ts:274",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/basket.test.ts:286",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/chat.test.ts:277",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/chat.test.ts:346",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/checkKeys.test.ts:35",
+                  "snippet": "privateKey = \"lala...\""
+                },
+                {
+                  "location": "test/api/checkKeys.test.ts:46",
+                  "snippet": "privateKey = \"0x02...\""
+                },
+                {
+                  "location": "test/api/checkKeys.test.ts:57",
+                  "snippet": "privateKey = \"0x83...\""
+                },
+                {
+                  "location": "test/api/checkKeys.test.ts:68",
+                  "snippet": "privateKey = \"0x5b...\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:53",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:73",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:90",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:110",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:134",
+                  "snippet": "password = \"K1f....\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:162",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:189",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:216",
+                  "snippet": "password = \"K1f....\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:251",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:285",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:321",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:343",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/data-export.test.ts:358",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/delivery.test.ts:28",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/delivery.test.ts:54",
+                  "snippet": "password = \"mDLx...\""
+                },
+                {
+                  "location": "test/api/delivery.test.ts:82",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/delivery.test.ts:115",
+                  "snippet": "password = \"mDLx...\""
+                },
+                {
+                  "location": "test/api/deluxe.test.ts:25",
+                  "snippet": "password = \"OhG0...\""
+                },
+                {
+                  "location": "test/api/deluxe.test.ts:40",
+                  "snippet": "password = \"mDLx...\""
+                },
+                {
+                  "location": "test/api/deluxe.test.ts:55",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/deluxe.test.ts:70",
+                  "snippet": "password = \"i am...\""
+                },
+                {
+                  "location": "test/api/deluxe.test.ts:85",
+                  "snippet": "password = \"OhG0...\""
+                },
+                {
+                  "location": "test/api/deluxe.test.ts:110",
+                  "snippet": "password = \"Mr. ...\""
+                },
+                {
+                  "location": "test/api/deluxe.test.ts:128",
+                  "snippet": "password = \"K1f....\""
+                },
+                {
+                  "location": "test/api/deluxe.test.ts:146",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/deluxe.test.ts:165",
+                  "snippet": "password = \"mDLx...\""
+                },
+                {
+                  "location": "test/api/deluxe.test.ts:183",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/deluxe.test.ts:201",
+                  "snippet": "password = \"i am...\""
+                },
+                {
+                  "location": "test/api/erasure-request.test.ts:24",
+                  "snippet": "password = \"kitt...\""
+                },
+                {
+                  "location": "test/api/erasure-request.test.ts:36",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/erasure-request.test.ts:55",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/erasure-request.test.ts:68",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/erasure-request.test.ts:82",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/erasure-request.test.ts:94",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/erasure-request.test.ts:106",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/feedback.test.ts:117",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/feedback.test.ts:143",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/login.test.ts:27",
+                  "snippet": "password = \"kall...\""
+                },
+                {
+                  "location": "test/api/login.test.ts:36",
+                  "snippet": "password = \"kall...\""
+                },
+                {
+                  "location": "test/api/login.test.ts:76",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/login.test.ts:90",
+                  "snippet": "password = \"J6aV...\""
+                },
+                {
+                  "location": "test/api/login.test.ts:104",
+                  "snippet": "password = \"Mr. ...\""
+                },
+                {
+                  "location": "test/api/login.test.ts:118",
+                  "snippet": "password = \"K1f....\""
+                },
+                {
+                  "location": "test/api/login.test.ts:132",
+                  "snippet": "password = \"EinB...\""
+                },
+                {
+                  "location": "test/api/login.test.ts:147",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/login.test.ts:245",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/login.test.ts:267",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/memory.test.ts:32",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/memory.test.ts:53",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/memory.test.ts:66",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/memory.test.ts:78",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/memory.test.ts:93",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/order-history.test.ts:25",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/order-history.test.ts:56",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/order-history.test.ts:69",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/order-history.test.ts:82",
+                  "snippet": "password = \"i am...\""
+                },
+                {
+                  "location": "test/api/order-history.test.ts:97",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/order-history.test.ts:111",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/order-history.test.ts:125",
+                  "snippet": "password = \"i am...\""
+                },
+                {
+                  "location": "test/api/passkey.test.ts:21",
+                  "snippet": "password = \"FeuL...\""
+                },
+                {
+                  "location": "test/api/passkey.test.ts:22",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/password.test.ts:28",
+                  "snippet": "password = \"kuni...\""
+                },
+                {
+                  "location": "test/api/password.test.ts:32",
+                  "snippet": "password = \"kuni...\""
+                },
+                {
+                  "location": "test/api/password.test.ts:44",
+                  "snippet": "password = \"monk...\""
+                },
+                {
+                  "location": "test/api/password.test.ts:95",
+                  "snippet": "password = \"OhG0...\""
+                },
+                {
+                  "location": "test/api/payment.test.ts:20",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/product-review.test.ts:170",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/product-review.test.ts:184",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/profile-image-upload.test.ts:31",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/profile-image-upload.test.ts:48",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/profile-image-upload.test.ts:77",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/profile-image-upload.test.ts:95",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/profile-image-upload.test.ts:110",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/profile-image-upload.test.ts:137",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/profile-image-upload.test.ts:161",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:25",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:37",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:49",
+                  "snippet": "password = \"i am...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:61",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:74",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:87",
+                  "snippet": "password = \"i am...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:102",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:115",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:128",
+                  "snippet": "password = \"i am...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:140",
+                  "snippet": "password = \"i am...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:152",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:166",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:180",
+                  "snippet": "password = \"i am...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:193",
+                  "snippet": "password = \"i am...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:207",
+                  "snippet": "password = \"i am...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:219",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/api/quantity.test.ts:231",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/user-profile.test.ts:21",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/api/user-profile.test.ts:58",
+                  "snippet": "password = \"mDLx...\""
+                },
+                {
+                  "location": "test/api/user.test.ts:52",
+                  "snippet": "password = \"hooo...\""
+                },
+                {
+                  "location": "test/api/user.test.ts:68",
+                  "snippet": "password = \"hooo...\""
+                },
+                {
+                  "location": "test/api/user.test.ts:136",
+                  "snippet": "password = \"hooo...\""
+                },
+                {
+                  "location": "test/api/user.test.ts:154",
+                  "snippet": "password = \"hooo...\""
+                },
+                {
+                  "location": "test/api/user.test.ts:172",
+                  "snippet": "password = \"hooo...\""
+                },
+                {
+                  "location": "test/api/user.test.ts:189",
+                  "snippet": "password = \"does...\""
+                },
+                {
+                  "location": "test/api/user.test.ts:240",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/user.test.ts:289",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/user.test.ts:304",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/user.test.ts:318",
+                  "snippet": "password = \"bW9j...\""
+                },
+                {
+                  "location": "test/api/wallet.test.ts:81",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "test/api/wallet.test.ts:81",
+                  "snippet": "passwordRepeat = \"pass...\""
+                },
+                {
+                  "location": "test/api/wallet.test.ts:86",
+                  "snippet": "password = \"pass...\""
+                },
+                {
+                  "location": "test/cypress/e2e/administration.spec.ts:5",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/b2bOrder.spec.ts:6",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/b2bOrder.spec.ts:37",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/basket.spec.ts:4",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/basket.spec.ts:76",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/cypress/e2e/changePassword.spec.ts:6",
+                  "snippet": "password = \"focu...\""
+                },
+                {
+                  "location": "test/cypress/e2e/changePassword.spec.ts:25",
+                  "snippet": "password = \"OhG0...\""
+                },
+                {
+                  "location": "test/cypress/e2e/changePassword.spec.ts:31",
+                  "snippet": "password = \"slur...\""
+                },
+                {
+                  "location": "test/cypress/e2e/chatbot.spec.ts:8",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/complain.spec.ts:5",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/contact.spec.ts:11",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/contact.spec.ts:43",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/dataErasure.spec.ts:3",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/dataExport.spec.ts:26",
+                  "snippet": "password = \"admu...\""
+                },
+                {
+                  "location": "test/cypress/e2e/deluxe.spec.ts:4",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/cypress/e2e/deluxe.spec.ts:21",
+                  "snippet": "password = \"ncc-...\""
+                },
+                {
+                  "location": "test/cypress/e2e/noSql.spec.ts:8",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/noSql.spec.ts:53",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/noSql.spec.ts:76",
+                  "snippet": "password = \"Mr. ...\""
+                },
+                {
+                  "location": "test/cypress/e2e/noSql.spec.ts:120",
+                  "snippet": "password = \"Mr. ...\""
+                },
+                {
+                  "location": "test/cypress/e2e/passkey.spec.ts:31",
+                  "snippet": "password = \"atta...\""
+                },
+                {
+                  "location": "test/cypress/e2e/passwordHashLeak.spec.ts:3",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/profile.spec.ts:3",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/register.spec.ts:10",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/register.spec.ts:85",
+                  "snippet": "password = \"Ther...\""
+                },
+                {
+                  "location": "test/cypress/e2e/restApi.spec.ts:4",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/restApi.spec.ts:82",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/search.spec.ts:56",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/search.spec.ts:83",
+                  "snippet": "password = \"admi...\""
+                },
+                {
+                  "location": "test/cypress/e2e/totpSetup.spec.ts:6",
+                  "snippet": "password = \"EinB...\""
+                },
+                {
+                  "location": "test/cypress/e2e/totpSetup.spec.ts:7",
+                  "snippet": "totpSecret = \"IFTX...\""
+                },
+                {
+                  "location": "test/cypress/e2e/totpSetup.spec.ts:20",
+                  "snippet": "password = \"K1f....\""
+                },
+                {
+                  "location": "test/server/currentUser.unit.test.ts:53",
+                  "snippet": "password = \"hash...\""
+                },
+                {
+                  "location": "test/server/currentUser.unit.test.ts:57",
+                  "snippet": "password = \"hash...\""
+                },
+                {
+                  "location": "test/server/currentUser.unit.test.ts:63",
+                  "snippet": "password = \"hash...\""
+                }
+              ]
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-SECRET-002'. Quality issues found: Hardcoded secret-like literal found in source code — secrets must be vaulted/injected at runtime, never embedded in code. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "CRYPTO-005",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.8,
+      "explanation": {
+        "appliedRule": "RULE-CRYPTO-005",
+        "contributingEvidences": [
+          {
+            "id": "cd2ef966-9a45-4341-9be6-9deeb23553bb",
+            "source": "secrets-crypto-plugin",
+            "location": "lib/insecurity.ts:41",
+            "type": "Behavior",
+            "capability": "crypto_weak_hash",
+            "confidence": 0.7,
+            "metadata": {
+              "violationFound": true,
+              "occurrences": [
+                {
+                  "location": "lib/insecurity.ts:41",
+                  "snippet": "crypto.createHash('md5')"
+                },
+                {
+                  "location": "scripts/package.mjs:122",
+                  "snippet": "crypto.createHash('md5')"
+                }
+              ]
+            },
+            "origin": "code"
+          },
+          {
+            "id": "5e518119-31e4-4063-a7dc-aee060fc538a",
+            "source": "secrets-crypto-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "password_storage",
+            "confidence": 0.9,
+            "metadata": {
+              "plaintext": false,
+              "plaintextWrites": 0,
+              "hashingCalls": 0,
+              "occurrences": []
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-CRYPTO-005'. Quality issues found: Weak hash algorithm (MD5 or SHA-1) used via Node crypto — both are cryptographically broken for security purposes (collision resistance). (Confidence: 80.0%)"
+      }
+    },
+    {
+      "controlId": "CRYPTO-001",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.825,
+      "explanation": {
+        "appliedRule": "RULE-CRYPTO-001",
+        "contributingEvidences": [
+          {
+            "id": "5d78891c-edbf-4927-9f60-916d14d670c3",
+            "source": "secrets-crypto-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "crypto_legacy_cipher",
+            "confidence": 1,
+            "metadata": {
+              "violationFound": false,
+              "occurrences": []
+            },
+            "origin": "code"
+          },
+          {
+            "id": "cd2ef966-9a45-4341-9be6-9deeb23553bb",
+            "source": "secrets-crypto-plugin",
+            "location": "lib/insecurity.ts:41",
+            "type": "Behavior",
+            "capability": "crypto_weak_hash",
+            "confidence": 0.7,
+            "metadata": {
+              "violationFound": true,
+              "occurrences": [
+                {
+                  "location": "lib/insecurity.ts:41",
+                  "snippet": "crypto.createHash('md5')"
+                },
+                {
+                  "location": "scripts/package.mjs:122",
+                  "snippet": "crypto.createHash('md5')"
+                }
+              ]
+            },
+            "origin": "code"
+          },
+          {
+            "id": "59c70052-c44f-4279-8814-908f2c0fcfb7",
+            "source": "secrets-crypto-plugin",
+            "location": "lib/insecurity.ts:42",
+            "type": "Behavior",
+            "capability": "crypto_key_strength_check",
+            "confidence": 0.7,
+            "metadata": {
+              "keysUsed": true,
+              "strengthChecked": false,
+              "compliant": false,
+              "keyUses": [
+                {
+                  "location": "lib/insecurity.ts:42",
+                  "snippet": "crypto.createHmac(...)"
+                },
+                {
+                  "location": "lib/insecurity.ts:52",
+                  "snippet": "expressJwt(...)"
+                },
+                {
+                  "location": "lib/insecurity.ts:53",
+                  "snippet": "expressJwt(...)"
+                },
+                {
+                  "location": "lib/insecurity.ts:54",
+                  "snippet": "jwt.sign(...)"
+                },
+                {
+                  "location": "lib/insecurity.ts:150",
+                  "snippet": "crypto.createHmac(...)"
+                },
+                {
+                  "location": "lib/insecurity.ts:189",
+                  "snippet": "jwt.verify(...)"
+                },
+                {
+                  "location": "lib/utils.ts:83",
+                  "snippet": "crypto.createHmac(...)"
+                },
+                {
+                  "location": "routes/passkey.ts:46",
+                  "snippet": "jwt.sign(...)"
+                },
+                {
+                  "location": "routes/passkey.ts:53",
+                  "snippet": "jwt.verify(...)"
+                },
+                {
+                  "location": "routes/verify.ts:125",
+                  "snippet": "jwt.verify(...)"
+                }
+              ],
+              "strengthChecks": []
+            },
+            "origin": "code"
+          },
+          {
+            "id": "5e518119-31e4-4063-a7dc-aee060fc538a",
+            "source": "secrets-crypto-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "password_storage",
+            "confidence": 0.9,
+            "metadata": {
+              "plaintext": false,
+              "plaintextWrites": 0,
+              "hashingCalls": 0,
+              "occurrences": []
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-CRYPTO-001'. Quality issues found: MD5 or SHA-1 used via Node crypto — not an approved algorithm for any security purpose. | Keys are used (HMAC, cipher or JWT secret), but nothing in the code refuses a short one: key strength is left to whoever configures the secret. (Confidence: 82.5%)"
+      }
+    },
+    {
+      "controlId": "SECRET-001",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-SECRET-001",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-SECRET-001' failed because required capabilities (secrets_manager_sdk_used) were not found."
+      }
+    },
+    {
+      "controlId": "CRYPTO-004",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-CRYPTO-004",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-CRYPTO-004' failed because required capabilities (kms_sdk_used) were not found."
+      }
+    }
+  ],
+  "referenceWithoutSource": {
+    "run": "the same rule packs, with the plugins that read source code pointed at an empty folder: only Dockerfiles, manifests, CI workflows and API contracts are read",
+    "statuses": {
+      "FRONTEND-001": "AUSENTE",
+      "INFRA-002": "IMPLEMENTADO",
+      "AUTH-001": "AUSENTE",
+      "API-001": "IMPLEMENTADO",
+      "FRONTEND-002": "AUSENTE",
+      "API-002": "AUSENTE",
+      "CRYPTO-003": "AUSENTE",
+      "AUTH-002": "AUSENTE",
+      "AUTH-003": "AUSENTE",
+      "AUTH-004": "AUSENTE",
+      "FRONTEND-003": "IMPLEMENTADO",
+      "INPUT-VALIDATION-001": "AUSENTE",
+      "SESSION-002": "AUSENTE",
+      "TOKEN-001": "AUSENTE",
+      "TOKEN-002": "AUSENTE",
+      "FRONTEND-004": "AUSENTE",
+      "SESSION-001": "AUSENTE",
+      "SESSION-003": "AUSENTE",
+      "ACCESS-CONTROL-002": "AUSENTE",
+      "BUSINESS-LOGIC-003": "AUSENTE",
+      "MONITORING-002": "AUSENTE",
+      "PIPELINE-002": "PARCIAL",
+      "SECURE-CODING-002": "AUSENTE",
+      "LOG-003": "AUSENTE",
+      "PIPELINE-004": "IMPLEMENTADO",
+      "PIPELINE-003": "PARCIAL",
+      "LOG-005": "AUSENTE",
+      "SECRET-002": "IMPLEMENTADO",
+      "CRYPTO-005": "IMPLEMENTADO",
+      "CRYPTO-001": "IMPLEMENTADO",
+      "SECRET-001": "AUSENTE",
+      "CRYPTO-004": "AUSENTE"
+    }
+  }
+}

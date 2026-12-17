@@ -1,0 +1,21 @@
+name: score
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Recompute every number and check the floors
+        run: node score.mjs --check
+      - name: Check every cited file:line at the pinned commits
+        run: node verify-evidence.mjs

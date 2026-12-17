@@ -1,0 +1,1943 @@
+{
+  "project": "terragoat",
+  "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+  "suite": "iac",
+  "generatedOn": "2026-12-17",
+  "engine": {
+    "commit": "5b75030",
+    "sae": "1.0.0",
+    "rulesets": {
+      "ruleset-baseline": "0.8.0",
+      "ruleset-session-token": "0.8.0",
+      "ruleset-access-control": "0.3.0",
+      "ruleset-business-logic": "0.1.0",
+      "ruleset-monitoring": "0.1.0",
+      "ruleset-pipeline-observability": "0.4.0",
+      "ruleset-secrets-crypto": "0.4.0",
+      "ruleset-iac": "0.3.0"
+    },
+    "run": "SARIF plugin and ruleset-iac only, over the scanner output in scanner-output/terragoat/",
+    "scanners": {
+      "trivy": "0.76.2",
+      "kics": "2.2.1"
+    }
+  },
+  "assessments": [
+    {
+      "controlId": "ACCESS-CONTROL-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-002",
+        "contributingEvidences": [
+          {
+            "id": "94d68f0f-99ea-4b95-a5ad-60910f561cc1",
+            "source": "CORR-IAC-ACCESS-CONTROL-002",
+            "location": "terraform/aws/es.tf:30 & terraform/aws/kms.tf:1 & terraform/aws/resources/Dockerfile:1 & terraform/aws/es.tf:43 & terraform/aws/iam.tf:27 & terraform/aws/db-app.tf:210 & terraform/aws/ecr.tf:1 & terraform/aws/iam.tf:29 & db-app.tf:210 & ec2.tf:271 & ec2.tf:271 & ec2.tf:271 & ec2.tf:271 & ec2.tf:271 & iam.tf:1 & resources/Dockerfile:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "ACCESS-CONTROL-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 39,
+              "firingChecks": [
+                "kics:575a2155-6af1-4026-b1af-d5bc8fe2a904",
+                "kics:7ebc9038-0bde-479a-acc4-6ed7b6758899",
+                "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                "kics:16c4216a-50d3-4785-bfb2-4adb5144a8ba",
+                "kics:b4378389-a9aa-44ee-91e7-ef183f11079e",
+                "kics:ba2ed23b-52d3-45ca-be25-f6c358d45abd",
+                "kics:69e7c320-b65d-41bb-be02-d63ecc0bcc9d",
+                "kics:0ca1017d-3b80-423e-bb9c-6cd5898d34bd",
+                "trivy:AWS-0345",
+                "trivy:AWS-0086",
+                "trivy:AWS-0087",
+                "trivy:AWS-0091",
+                "trivy:AWS-0093",
+                "trivy:AWS-0094",
+                "trivy:AWS-0143",
+                "trivy:DS-0002"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:575a2155-6af1-4026-b1af-d5bc8fe2a904",
+                  "location": "terraform/aws/es.tf:30",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:7ebc9038-0bde-479a-acc4-6ed7b6758899",
+                  "location": "terraform/aws/kms.tf:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "terraform/aws/resources/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:16c4216a-50d3-4785-bfb2-4adb5144a8ba",
+                  "location": "terraform/aws/es.tf:43",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:b4378389-a9aa-44ee-91e7-ef183f11079e",
+                  "location": "terraform/aws/iam.tf:27",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:ba2ed23b-52d3-45ca-be25-f6c358d45abd",
+                  "location": "terraform/aws/db-app.tf:210",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:ba2ed23b-52d3-45ca-be25-f6c358d45abd",
+                  "location": "terraform/aws/iam.tf:29",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:69e7c320-b65d-41bb-be02-d63ecc0bcc9d",
+                  "location": "terraform/aws/ecr.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:0ca1017d-3b80-423e-bb9c-6cd5898d34bd",
+                  "location": "terraform/aws/iam.tf:29",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0345",
+                  "location": "db-app.tf:210",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0086",
+                  "location": "ec2.tf:271",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0086",
+                  "location": "s3.tf:1",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0086",
+                  "location": "s3.tf:89",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0086",
+                  "location": "s3.tf:42",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0086",
+                  "location": "s3.tf:113",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0086",
+                  "location": "s3.tf:65",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0087",
+                  "location": "ec2.tf:271",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0087",
+                  "location": "s3.tf:1",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0087",
+                  "location": "s3.tf:89",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0087",
+                  "location": "s3.tf:42",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0087",
+                  "location": "s3.tf:113",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0087",
+                  "location": "s3.tf:65",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0091",
+                  "location": "ec2.tf:271",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0091",
+                  "location": "s3.tf:1",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0091",
+                  "location": "s3.tf:89",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-002"
+            },
+            "derivedFrom": [
+              "4ba17016-b93d-43df-beab-56118d5f812f",
+              "9d7381d0-216b-4db7-ad4c-661049053704",
+              "fd544746-0e3e-4513-8f29-a072ebfbc1be",
+              "e7089a07-9929-44de-941a-940e68125ee9",
+              "b3d257ac-4342-4cb3-a1d4-b758cf109a07",
+              "063ef7c9-13f5-4afe-abd5-b9190200a1a1",
+              "7fa939cd-6e4a-4631-b8a6-31b71e483c79",
+              "e632c5b8-5cf0-4ea1-9369-7824dbbac948",
+              "4c9f95e2-4372-45b6-9c98-3375fcb0732b",
+              "4a3bb2c4-10c0-4225-85c3-a802e74598f0",
+              "0be903b7-c12f-4ffe-a98d-1afdf4f6735e",
+              "9e8888fd-053e-47f1-979f-617da6445212",
+              "19d50763-133c-4477-90fd-215c0b656dd8",
+              "cdb845e6-9ffc-4099-be94-859b7965ae9a",
+              "6e427346-961f-42ea-a613-30e5101a037c",
+              "3e6fec85-a14d-4a9a-b561-8afb8375614f"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is ACCESS-CONTROL-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "ACCESS-CONTROL-004",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-004",
+        "contributingEvidences": [
+          {
+            "id": "cbb9995e-3276-445f-94da-7145108ed0e4",
+            "source": "CORR-IAC-ACCESS-CONTROL-004",
+            "location": "terraform/aws/neptune.tf:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_004",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "ACCESS-CONTROL-004",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 1,
+              "firingChecks": [
+                "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370"
+              ],
+              "coveredTools": [
+                "kics"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/neptune.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/lambda.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/iam.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/s3.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/eks.tf:19",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/ec2.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/elb.tf:2",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/es.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/ecr.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/rds.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/kms.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "terraform/aws/db-app.tf:1",
+                  "level": "note"
+                }
+              ],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-004"
+            },
+            "derivedFrom": [
+              "a293620a-d9bf-47a0-886d-48534aceb108"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-004'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is ACCESS-CONTROL-004; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "ACCESS-CONTROL-005",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-005",
+        "contributingEvidences": [
+          {
+            "id": "fa486e54-e552-469f-8ab4-6d1268bd3316",
+            "source": "CORR-IAC-ACCESS-CONTROL-005",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_005",
+            "confidence": 0,
+            "metadata": {
+              "control": "ACCESS-CONTROL-005",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-005"
+            },
+            "derivedFrom": [
+              "4504150a-49fc-4c1f-954b-ba104e02de10"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-005' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "AUTH-001",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-001",
+        "contributingEvidences": [
+          {
+            "id": "038feeee-0f9f-4703-984a-1dc045f75044",
+            "source": "CORR-IAC-AUTH-001",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_001",
+            "confidence": 0,
+            "metadata": {
+              "control": "AUTH-001",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-AUTH-001"
+            },
+            "derivedFrom": [
+              "4504150a-49fc-4c1f-954b-ba104e02de10"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-001' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "AUTH-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-002",
+        "contributingEvidences": [
+          {
+            "id": "39a86658-b0d2-4926-b234-47edf337a6f4",
+            "source": "CORR-IAC-AUTH-002",
+            "location": "terraform/aws/iam.tf:29 & terraform/aws/s3.tf:93",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "AUTH-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 2,
+              "firingChecks": [
+                "kics:3ddfa124-6407-4845-a501-179f90c65097",
+                "kics:c5b31ab9-0f26-4a49-b8aa-4cc064392f4d"
+              ],
+              "coveredTools": [
+                "kics"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:3ddfa124-6407-4845-a501-179f90c65097",
+                  "location": "terraform/aws/iam.tf:29",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:c5b31ab9-0f26-4a49-b8aa-4cc064392f4d",
+                  "location": "terraform/aws/s3.tf:93",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:c5b31ab9-0f26-4a49-b8aa-4cc064392f4d",
+                  "location": "terraform/aws/s3.tf:70",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:c5b31ab9-0f26-4a49-b8aa-4cc064392f4d",
+                  "location": "terraform/aws/s3.tf:116",
+                  "level": "note"
+                }
+              ],
+              "correlationRule": "CORR-IAC-AUTH-002"
+            },
+            "derivedFrom": [
+              "f1ac4fd0-cb5f-4d71-b95b-d0e2bb71dcdf",
+              "37bd10de-5c39-442e-8df1-59e0154df678"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is AUTH-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "AUTH-003",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-003",
+        "contributingEvidences": [
+          {
+            "id": "141077e8-acac-407c-b2b0-31511ca95425",
+            "source": "CORR-IAC-AUTH-003",
+            "location": "terraform/aws/neptune.tf:7 & terraform/aws/db-app.tf:1 & db-app.tf:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_003",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "AUTH-003",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 3,
+              "firingChecks": [
+                "kics:c91d7ea0-d4d1-403b-8fe1-c9961ac082c5",
+                "kics:88fd05e0-ac0e-43d2-ba6d-fc0ba60ae1a6",
+                "trivy:AWS-0176"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:c91d7ea0-d4d1-403b-8fe1-c9961ac082c5",
+                  "location": "terraform/aws/neptune.tf:7",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:88fd05e0-ac0e-43d2-ba6d-fc0ba60ae1a6",
+                  "location": "terraform/aws/db-app.tf:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0176",
+                  "location": "db-app.tf:1",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-AUTH-003"
+            },
+            "derivedFrom": [
+              "f7dd5643-8273-4d56-a875-149cd85bbd7b",
+              "2d78911a-5b07-4f64-b917-c1370fd69140",
+              "c5d23e23-db71-4f37-b0b7-17f187225955"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-003'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is AUTH-003; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "BACKUP-001",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-BACKUP-001",
+        "contributingEvidences": [
+          {
+            "id": "f347add5-67fc-4f43-856c-b5755cae9bba",
+            "source": "CORR-IAC-BACKUP-001",
+            "location": "terraform/aws/db-app.tf:18 & terraform/aws/s3.tf:1 & db-app.tf:18 & ec2.tf:271",
+            "type": "Infrastructure",
+            "capability": "iac_control_backup_001",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "BACKUP-001",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 4,
+              "firingChecks": [
+                "kics:1dc73fb4-5b51-430c-8c5f-25dcf9090b02",
+                "kics:568a4d22-3517-44a6-a7ad-6a7eed88722c",
+                "trivy:AWS-0077",
+                "trivy:AWS-0090"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:1dc73fb4-5b51-430c-8c5f-25dcf9090b02",
+                  "location": "terraform/aws/db-app.tf:18",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:568a4d22-3517-44a6-a7ad-6a7eed88722c",
+                  "location": "terraform/aws/s3.tf:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:568a4d22-3517-44a6-a7ad-6a7eed88722c",
+                  "location": "terraform/aws/s3.tf:42",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:568a4d22-3517-44a6-a7ad-6a7eed88722c",
+                  "location": "terraform/aws/ec2.tf:271",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0077",
+                  "location": "db-app.tf:18",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0077",
+                  "location": "rds.tf:4",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0077",
+                  "location": "rds.tf:20",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0090",
+                  "location": "ec2.tf:271",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0090",
+                  "location": "s3.tf:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0090",
+                  "location": "s3.tf:42",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-BACKUP-001"
+            },
+            "derivedFrom": [
+              "2dd01117-2f65-47f6-b2aa-c0bb42836808",
+              "93b55098-4c9a-47bf-bf04-5c4353680da1",
+              "8c98923d-404b-40fe-a13c-5e5b2b2859ca",
+              "e9be2eaa-819a-470c-bb70-68b8bc2734c1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-BACKUP-001'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is BACKUP-001; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "CRYPTO-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-002",
+        "contributingEvidences": [
+          {
+            "id": "6948ff76-bfd5-45f2-8405-16631fedf1df",
+            "source": "CORR-IAC-CRYPTO-002",
+            "location": "terraform/aws/rds.tf:49 & terraform/aws/db-app.tf:19 & terraform/aws/ec2.tf:34 & terraform/aws/ec2.tf:53 & terraform/aws/eks.tf:118 & terraform/aws/es.tf:1 & terraform/aws/neptune.tf:9 & terraform/aws/rds.tf:81 & terraform/aws/s3.tf:23 & db-app.tf:19 & db-app.tf:243 & ec2.tf:34 & eks.tf:118 & es.tf:1 & neptune.tf:9 & rds.tf:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "CRYPTO-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 16,
+              "firingChecks": [
+                "kics:1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+                "kics:08bd0760-8752-44e1-9779-7bb369b2b4e4",
+                "kics:cc997676-481b-4e93-aa81-d19f8c5e9b12",
+                "kics:e6b4b943-6883-47a9-9739-7ada9568f8ca",
+                "kics:63ebcb19-2739-4d3f-aa5c-e8bbb9b85281",
+                "kics:24e16922-4330-4e9d-be8a-caa90299466a",
+                "kics:98d59056-f745-4ef5-8613-32bca8d40b7e",
+                "kics:3199c26c-7871-4cb3-99c2-10a59244ce7f",
+                "kics:5fb49a69-8d46-4495-a2f8-9c8c622b2b6e",
+                "trivy:AWS-0080",
+                "trivy:AWS-0131",
+                "trivy:AWS-0026",
+                "trivy:AWS-0039",
+                "trivy:AWS-0048",
+                "trivy:AWS-0076",
+                "trivy:AWS-0079"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+                  "location": "terraform/aws/rds.tf:49",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+                  "location": "terraform/aws/rds.tf:65",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+                  "location": "terraform/aws/rds.tf:97",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+                  "location": "terraform/aws/rds.tf:113",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+                  "location": "terraform/aws/rds.tf:81",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+                  "location": "terraform/aws/rds.tf:33",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+                  "location": "terraform/aws/rds.tf:17",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+                  "location": "terraform/aws/rds.tf:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+                  "location": "terraform/aws/rds.tf:130",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:08bd0760-8752-44e1-9779-7bb369b2b4e4",
+                  "location": "terraform/aws/db-app.tf:19",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:cc997676-481b-4e93-aa81-d19f8c5e9b12",
+                  "location": "terraform/aws/ec2.tf:34",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:e6b4b943-6883-47a9-9739-7ada9568f8ca",
+                  "location": "terraform/aws/ec2.tf:53",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:63ebcb19-2739-4d3f-aa5c-e8bbb9b85281",
+                  "location": "terraform/aws/eks.tf:118",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:24e16922-4330-4e9d-be8a-caa90299466a",
+                  "location": "terraform/aws/es.tf:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:98d59056-f745-4ef5-8613-32bca8d40b7e",
+                  "location": "terraform/aws/neptune.tf:9",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3199c26c-7871-4cb3-99c2-10a59244ce7f",
+                  "location": "terraform/aws/rds.tf:81",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3199c26c-7871-4cb3-99c2-10a59244ce7f",
+                  "location": "terraform/aws/rds.tf:65",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3199c26c-7871-4cb3-99c2-10a59244ce7f",
+                  "location": "terraform/aws/rds.tf:17",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3199c26c-7871-4cb3-99c2-10a59244ce7f",
+                  "location": "terraform/aws/rds.tf:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3199c26c-7871-4cb3-99c2-10a59244ce7f",
+                  "location": "terraform/aws/rds.tf:33",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3199c26c-7871-4cb3-99c2-10a59244ce7f",
+                  "location": "terraform/aws/rds.tf:97",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3199c26c-7871-4cb3-99c2-10a59244ce7f",
+                  "location": "terraform/aws/rds.tf:130",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3199c26c-7871-4cb3-99c2-10a59244ce7f",
+                  "location": "terraform/aws/rds.tf:113",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3199c26c-7871-4cb3-99c2-10a59244ce7f",
+                  "location": "terraform/aws/rds.tf:49",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:5fb49a69-8d46-4495-a2f8-9c8c622b2b6e",
+                  "location": "terraform/aws/s3.tf:23",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-CRYPTO-002"
+            },
+            "derivedFrom": [
+              "ad848692-2a91-43bb-8fb8-031d9d3f3605",
+              "12b0c095-4742-4c73-bd6c-689cebfe6d54",
+              "51164959-baeb-4c3d-bd0c-78a7e2bfedda",
+              "21ac4be2-99d9-4238-a8c5-d99c378dc1fe",
+              "12bf3e0b-c23e-4836-8695-fd152730a276",
+              "7d2c0622-8f65-4325-9037-2955f6ca2d5e",
+              "60a5e2ff-49ec-483a-b08a-7348e5cdbe72",
+              "89de75cc-50c2-4c19-904e-65d07d42cf5d",
+              "a9fc1b5f-cf63-4fbe-a72e-8a0053989afe",
+              "a3a28e58-1440-4ecb-bcf1-706549d5f200",
+              "51545631-8e38-4885-9cc7-84fc63a4700c",
+              "1d08d0a5-9f77-40e3-94e2-52956c796913",
+              "d38e9599-8808-4c5c-bb5d-1cb8216d9b02",
+              "02e32d67-dd83-48db-b631-c530e647585f",
+              "fb30e8c6-e1d9-4223-85c8-7122139780c8",
+              "d35aa177-431d-4a76-b1b1-53259cd79f06"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is CRYPTO-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "CRYPTO-003",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-003",
+        "contributingEvidences": [
+          {
+            "id": "c2f10c23-081c-4ffa-ab6e-6381635d8158",
+            "source": "CORR-IAC-CRYPTO-003",
+            "location": "terraform/aws/es.tf:1 & es.tf:1 & es.tf:1 & es.tf:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_003",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "CRYPTO-003",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 4,
+              "firingChecks": [
+                "kics:967eb3e6-26fc-497d-8895-6428beb6e8e2",
+                "trivy:AWS-0043",
+                "trivy:AWS-0046",
+                "trivy:AWS-0126"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:967eb3e6-26fc-497d-8895-6428beb6e8e2",
+                  "location": "terraform/aws/es.tf:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0043",
+                  "location": "es.tf:1",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0046",
+                  "location": "es.tf:1",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0126",
+                  "location": "es.tf:1",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-CRYPTO-003"
+            },
+            "derivedFrom": [
+              "b2d2f237-ab56-4a61-a58d-c50d7a39caec",
+              "4f886a8d-f87e-4b18-be5a-227f9efb628b",
+              "8c695e6b-2fb5-47fe-ac27-361cacc7507e",
+              "86d4d3d7-eec9-49e2-879d-43fc2ecb5ca5"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-003'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is CRYPTO-003; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "CRYPTO-004",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-004",
+        "contributingEvidences": [
+          {
+            "id": "15b10929-2550-4994-a85b-378e4d324f49",
+            "source": "CORR-IAC-CRYPTO-004",
+            "location": "terraform/aws/kms.tf:1 & kms.tf:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_004",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "CRYPTO-004",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 2,
+              "firingChecks": [
+                "kics:22fbfeac-7b5a-421a-8a27-7a2178bb910b",
+                "trivy:AWS-0065"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:22fbfeac-7b5a-421a-8a27-7a2178bb910b",
+                  "location": "terraform/aws/kms.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0065",
+                  "location": "kms.tf:1",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-CRYPTO-004"
+            },
+            "derivedFrom": [
+              "2196f2d9-154a-4193-b13c-9cf74d7f9c53",
+              "fb7c95ce-7bce-4019-a148-7e07b4dd3da3"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-004'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is CRYPTO-004; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "INFRA-001",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-001",
+        "contributingEvidences": [
+          {
+            "id": "c7305da9-70f8-4cbe-aae5-12f45d2dfcb3",
+            "source": "CORR-IAC-INFRA-001",
+            "location": "terraform/aws/rds.tf:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_001",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "INFRA-001",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 2,
+              "firingChecks": [
+                "kics:6d3dead4-c6b2-4db7-81bd-3a83eae8f255"
+              ],
+              "coveredTools": [
+                "kics"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+                  "location": "terraform/aws/rds.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+                  "location": "terraform/aws/rds.tf:81",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+                  "location": "terraform/aws/db-app.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+                  "location": "terraform/aws/rds.tf:130",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+                  "location": "terraform/aws/rds.tf:65",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+                  "location": "terraform/aws/rds.tf:49",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+                  "location": "terraform/aws/rds.tf:33",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+                  "location": "terraform/aws/rds.tf:17",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+                  "location": "terraform/aws/rds.tf:97",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+                  "location": "terraform/aws/rds.tf:113",
+                  "level": "note"
+                }
+              ],
+              "correlationRule": "CORR-IAC-INFRA-001"
+            },
+            "derivedFrom": [
+              "abed4906-e94d-4917-b56a-c5bca19fd2a4"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-001'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is INFRA-001; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "INFRA-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-002",
+        "contributingEvidences": [
+          {
+            "id": "a6426104-b22f-4d93-b9ff-501d83fab17e",
+            "source": "CORR-IAC-INFRA-002",
+            "location": "terraform/aws/db-app.tf:22 & terraform/aws/ec2.tf:90 & terraform/aws/ec2.tf:94 & terraform/aws/ec2.tf:1 & terraform/aws/ec2.tf:83 & terraform/aws/ec2.tf:90 & terraform/aws/eks.tf:94 & terraform/aws/ec2.tf:117 & db-app.tf:117 & db-app.tf:150 & db-app.tf:145 & db-app.tf:1 & db-app.tf:22 & ec2.tf:94 & ec2.tf:139 & ecr.tf:3 & eks.tf:122 & eks.tf:122 & elb.tf:2 & rds.tf:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "INFRA-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 51,
+              "firingChecks": [
+                "kics:35113e6f-2c6b-414d-beec-7a9482d3b2d1",
+                "kics:381c3f2a-ef6f-4eff-99f7-b169cda3422c",
+                "kics:4728cd65-a20c-49da-8b31-9c08b423e4db",
+                "kics:5a2486aa-facf-477d-a5c1-b010789459ce",
+                "kics:ffac8a12-322e-42c1-b9b9-81ff85c39ef7",
+                "kics:65905cec-d691-4320-b320-2000436cb696",
+                "kics:52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+                "kics:fd632aaf-b8a1-424d-a4d1-0de22fd3247a",
+                "trivy:AWS-0099",
+                "trivy:AWS-0104",
+                "trivy:AWS-0124",
+                "trivy:AWS-0177",
+                "trivy:AWS-0180",
+                "trivy:AWS-0107",
+                "trivy:AWS-0164",
+                "trivy:AWS-0031",
+                "trivy:AWS-0040",
+                "trivy:AWS-0041",
+                "trivy:AWS-0053",
+                "trivy:AWS-0343"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:35113e6f-2c6b-414d-beec-7a9482d3b2d1",
+                  "location": "terraform/aws/db-app.tf:22",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:381c3f2a-ef6f-4eff-99f7-b169cda3422c",
+                  "location": "terraform/aws/ec2.tf:90",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:381c3f2a-ef6f-4eff-99f7-b169cda3422c",
+                  "location": "terraform/aws/ec2.tf:83",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:4728cd65-a20c-49da-8b31-9c08b423e4db",
+                  "location": "terraform/aws/ec2.tf:94",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:4728cd65-a20c-49da-8b31-9c08b423e4db",
+                  "location": "terraform/aws/ec2.tf:87",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:5a2486aa-facf-477d-a5c1-b010789459ce",
+                  "location": "terraform/aws/ec2.tf:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:5a2486aa-facf-477d-a5c1-b010789459ce",
+                  "location": "terraform/aws/db-app.tf:243",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:ffac8a12-322e-42c1-b9b9-81ff85c39ef7",
+                  "location": "terraform/aws/ec2.tf:83",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:65905cec-d691-4320-b320-2000436cb696",
+                  "location": "terraform/aws/ec2.tf:90",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+                  "location": "terraform/aws/eks.tf:94",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+                  "location": "terraform/aws/ec2.tf:159",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+                  "location": "terraform/aws/eks.tf:66",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+                  "location": "terraform/aws/ec2.tf:139",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:fd632aaf-b8a1-424d-a4d1-0de22fd3247a",
+                  "location": "terraform/aws/ec2.tf:117",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:fd632aaf-b8a1-424d-a4d1-0de22fd3247a",
+                  "location": "terraform/aws/eks.tf:44",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0099",
+                  "location": "db-app.tf:117",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0104",
+                  "location": "db-app.tf:150",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0104",
+                  "location": "ec2.tf:101",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0124",
+                  "location": "db-app.tf:145",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0124",
+                  "location": "db-app.tf:136",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0124",
+                  "location": "ec2.tf:83",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0124",
+                  "location": "ec2.tf:90",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0124",
+                  "location": "ec2.tf:97",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0177",
+                  "location": "db-app.tf:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0180",
+                  "location": "db-app.tf:22",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-INFRA-002"
+            },
+            "derivedFrom": [
+              "70f2c356-f9c9-4d35-a29a-16fc0d7e9103",
+              "3fa0c0a7-ed0f-4438-9d5d-08320f7e1ca4",
+              "3a10d266-607c-4dfd-85e5-5984aa7acdbe",
+              "d6b1a68c-0824-44e0-a73e-c5b4789a1cc1",
+              "2da2221b-0742-4bb2-9d97-f57c3411a86f",
+              "49905163-3d56-49f7-80e5-2bf2efd1b2b3",
+              "b118fac4-7c32-4c11-866d-60b16a842ce7",
+              "10148b49-d61c-4cf2-a2b5-70e4d5a86538",
+              "85ce1e35-06fb-447b-8691-11e921fc488c",
+              "5f182f0a-6fa3-41b7-b1ef-0b41659bef73",
+              "c39fcaf4-567a-4c88-927e-c417262ff7b5",
+              "88710d13-c1b6-4763-9055-94c8b7d573c7",
+              "df1fb7da-5dea-4800-bfa8-3d499764ab63",
+              "b71d102d-1ad0-4394-87dc-a7dcc12584bf",
+              "94ce94b2-43a9-4a6f-b79f-19c09a2df840",
+              "b668fe63-473a-4b99-a298-965fcae903e2",
+              "e63a0efc-3981-4469-ac3f-a045f0bc2906",
+              "ee217204-f0ea-4f4c-9919-2a364b049e78",
+              "0e47b165-7936-4944-9ef5-5fa0e095aec1",
+              "45208b39-4f57-4a6b-be75-8db56d9930f4"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is INFRA-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "INFRA-006",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-006",
+        "contributingEvidences": [
+          {
+            "id": "c0801e5e-6c66-4742-b222-95702640197e",
+            "source": "CORR-IAC-INFRA-006",
+            "location": "terraform/aws/ec2.tf:1 & db-app.tf:243",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_006",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "INFRA-006",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 2,
+              "firingChecks": [
+                "kics:c306ac53-ee5b-41d3-86a9-0fd2722b4e67",
+                "trivy:AWS-0028"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:c306ac53-ee5b-41d3-86a9-0fd2722b4e67",
+                  "location": "terraform/aws/ec2.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:c306ac53-ee5b-41d3-86a9-0fd2722b4e67",
+                  "location": "terraform/aws/db-app.tf:243",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0028",
+                  "location": "db-app.tf:243",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0028",
+                  "location": "ec2.tf:1",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-INFRA-006"
+            },
+            "derivedFrom": [
+              "b3189fb7-42db-491a-831a-61423aa0489a",
+              "c836ef6b-0961-4a1d-ae42-661bd574d924"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-006'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is INFRA-006; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "INFRA-007",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-007",
+        "contributingEvidences": [
+          {
+            "id": "5d04c9e2-e9f7-47a8-9a13-442f78066bed",
+            "source": "CORR-IAC-INFRA-007",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_007",
+            "confidence": 0,
+            "metadata": {
+              "control": "INFRA-007",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 10,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-INFRA-007"
+            },
+            "derivedFrom": [
+              "4504150a-49fc-4c1f-954b-ba104e02de10"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-007' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "LOG-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-LOG-002",
+        "contributingEvidences": [
+          {
+            "id": "9a5d5878-1fb9-4712-b7fc-d6637528da1d",
+            "source": "CORR-IAC-LOG-002",
+            "location": "terraform/aws/eks.tf:118 & terraform/aws/elb.tf:2 & terraform/aws/es.tf:1 & terraform/aws/neptune.tf:1 & terraform/aws/db-app.tf:1 & terraform/aws/s3.tf:1 & terraform/aws/eks.tf:44 & terraform/aws/db-app.tf:65 & ec2.tf:271 & eks.tf:118 & es.tf:1 & neptune.tf:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_log_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "LOG-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 12,
+              "firingChecks": [
+                "kics:37304d3f-f852-40b8-ae3f-725e87a7cedf",
+                "kics:20018359-6fd7-4d05-ab26-d4dffccbdf79",
+                "kics:acb6b4e2-a086-4f35-aefd-4db6ea51ada2",
+                "kics:45cff7b6-3b80-40c1-ba7b-2cf480678bb8",
+                "kics:8d7f7b8c-6c7c-40f8-baa6-62006c6c7b56",
+                "kics:f861041c-8c9f-4156-acfc-5e6e524f5884",
+                "kics:f83121ea-03da-434f-9277-9cd247ab3047",
+                "kics:820882c4-0c07-4686-b1ca-c69241c57470",
+                "trivy:AWS-0089",
+                "trivy:AWS-0038",
+                "trivy:AWS-0042",
+                "trivy:AWS-0075"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:37304d3f-f852-40b8-ae3f-725e87a7cedf",
+                  "location": "terraform/aws/eks.tf:118",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:20018359-6fd7-4d05-ab26-d4dffccbdf79",
+                  "location": "terraform/aws/elb.tf:2",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:acb6b4e2-a086-4f35-aefd-4db6ea51ada2",
+                  "location": "terraform/aws/es.tf:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:45cff7b6-3b80-40c1-ba7b-2cf480678bb8",
+                  "location": "terraform/aws/neptune.tf:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:8d7f7b8c-6c7c-40f8-baa6-62006c6c7b56",
+                  "location": "terraform/aws/db-app.tf:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f861041c-8c9f-4156-acfc-5e6e524f5884",
+                  "location": "terraform/aws/s3.tf:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f861041c-8c9f-4156-acfc-5e6e524f5884",
+                  "location": "terraform/aws/ec2.tf:271",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f861041c-8c9f-4156-acfc-5e6e524f5884",
+                  "location": "terraform/aws/s3.tf:113",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f861041c-8c9f-4156-acfc-5e6e524f5884",
+                  "location": "terraform/aws/s3.tf:42",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f861041c-8c9f-4156-acfc-5e6e524f5884",
+                  "location": "terraform/aws/s3.tf:65",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f83121ea-03da-434f-9277-9cd247ab3047",
+                  "location": "terraform/aws/eks.tf:44",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:820882c4-0c07-4686-b1ca-c69241c57470",
+                  "location": "terraform/aws/db-app.tf:65",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0089",
+                  "location": "ec2.tf:271",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0089",
+                  "location": "s3.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0089",
+                  "location": "s3.tf:42",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0089",
+                  "location": "s3.tf:65",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0038",
+                  "location": "eks.tf:118",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0042",
+                  "location": "es.tf:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0075",
+                  "location": "neptune.tf:1",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-LOG-002"
+            },
+            "derivedFrom": [
+              "f58af58d-0ecc-4615-a1a7-20b4ec0d82f5",
+              "9ac1add2-b079-492b-b991-8e8570e06c08",
+              "00e4e1aa-f21e-4a1b-a6fc-b7912035539a",
+              "858115aa-5a3f-4de3-bf14-69dd46d81358",
+              "33365ff3-eaf1-463d-8d04-c77122c46211",
+              "64ce60f0-08ef-4083-8260-a253ff6893c1",
+              "6b3f3c26-fc3c-4cf9-9623-ef7da3c577d6",
+              "8a368ac8-7822-4bb3-9ebd-aabe15929cd9",
+              "aeee3306-231d-477b-868b-0612e8e9c3ff",
+              "c0b4278b-dd83-4b6a-be50-fe4a282c70f6",
+              "a452a867-1bb2-4c17-a078-9d1329ba1b11",
+              "987880c8-1ae9-4039-869c-69f7667fdc5c"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-LOG-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is LOG-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "LOG-007",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-LOG-007",
+        "contributingEvidences": [
+          {
+            "id": "b5987331-836f-45b9-b4bd-81e8ba621545",
+            "source": "CORR-IAC-LOG-007",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_log_007",
+            "confidence": 0,
+            "metadata": {
+              "control": "LOG-007",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-LOG-007"
+            },
+            "derivedFrom": [
+              "4504150a-49fc-4c1f-954b-ba104e02de10"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-LOG-007' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "MONITORING-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-MONITORING-002",
+        "contributingEvidences": [
+          {
+            "id": "526f0e4b-11b8-4db9-8140-2787211636b6",
+            "source": "CORR-IAC-MONITORING-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_monitoring_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "MONITORING-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-MONITORING-002"
+            },
+            "derivedFrom": [
+              "4504150a-49fc-4c1f-954b-ba104e02de10"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-MONITORING-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "MONITORING-003",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.9,
+      "explanation": {
+        "appliedRule": "RULE-IAC-MONITORING-003",
+        "contributingEvidences": [
+          {
+            "id": "4f31b7cc-4fc2-45c9-ad8a-e1c782c5219f",
+            "source": "CORR-IAC-MONITORING-003",
+            "location": "eks.tf:44",
+            "type": "Infrastructure",
+            "capability": "iac_control_monitoring_003",
+            "confidence": 0.9,
+            "metadata": {
+              "control": "MONITORING-003",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 1,
+              "firingChecks": [
+                "trivy:AWS-0178"
+              ],
+              "coveredTools": [
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "trivy:AWS-0178",
+                  "location": "eks.tf:44",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-MONITORING-003"
+            },
+            "derivedFrom": [
+              "db46a28c-3068-4355-94db-83d6e10daeac"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-MONITORING-003'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is MONITORING-003; the contributing evidence lists the check, tool and location. (Confidence: 90.0%)"
+      }
+    },
+    {
+      "controlId": "PIPELINE-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-002",
+        "contributingEvidences": [
+          {
+            "id": "c268e160-74f3-4c52-b3d3-5fb3b7bc02cc",
+            "source": "CORR-IAC-PIPELINE-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "PIPELINE-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 8,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-PIPELINE-002"
+            },
+            "derivedFrom": [
+              "4504150a-49fc-4c1f-954b-ba104e02de10"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "PIPELINE-006",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-006",
+        "contributingEvidences": [
+          {
+            "id": "8d558b02-5c23-42f7-8803-d9ec69b59c5d",
+            "source": "CORR-IAC-PIPELINE-006",
+            "location": "terraform/aws/ecr.tf:1 & ecr.tf:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_006",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "PIPELINE-006",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 3,
+              "firingChecks": [
+                "kics:9630336b-3fed-4096-8173-b9afdfe346a7",
+                "trivy:AWS-0030"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:9630336b-3fed-4096-8173-b9afdfe346a7",
+                  "location": "terraform/aws/ecr.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0030",
+                  "location": "ecr.tf:1",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-PIPELINE-006"
+            },
+            "derivedFrom": [
+              "3a415fb4-192a-4f5f-a65a-00a6d5a0c34c",
+              "305bf9f6-bb5a-45b7-8d03-b160c4f5a73d"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-006'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is PIPELINE-006; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "PIPELINE-007",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-007",
+        "contributingEvidences": [
+          {
+            "id": "bceae3af-de09-48f8-a9fb-a767e41fbc49",
+            "source": "CORR-IAC-PIPELINE-007",
+            "location": "terraform/aws/ecr.tf:3",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_007",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "PIPELINE-007",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 1,
+              "firingChecks": [
+                "kics:d1846b12-20c5-4d45-8798-fc35b79268eb"
+              ],
+              "coveredTools": [
+                "kics"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:d1846b12-20c5-4d45-8798-fc35b79268eb",
+                  "location": "terraform/aws/ecr.tf:3",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-PIPELINE-007"
+            },
+            "derivedFrom": [
+              "7a694938-af18-481e-8735-ca1d35b6bbba"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-007'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is PIPELINE-007; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "SECRET-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SECRET-002",
+        "contributingEvidences": [
+          {
+            "id": "0f933ad5-a9c7-4734-b4b9-1cf0138b237c",
+            "source": "CORR-IAC-SECRET-002",
+            "location": "terraform/aws/ec2.tf:9 & terraform/aws/lambda.tf:45 & terraform/aws/providers.tf:10 & terraform/aws/ec2.tf:16 & terraform/aws/lambda.tf:45 & terraform/aws/lambda.tf:46 & terraform/aws/ec2.tf:9 & ec2.tf:9",
+            "type": "Infrastructure",
+            "capability": "iac_control_secret_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "SECRET-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 12,
+              "firingChecks": [
+                "kics:d7b9d850-3e06-4a75-852f-c46c2e92240b",
+                "kics:1402afd8-a95c-4e84-8b0b-6fb43758e6ce",
+                "kics:76c0bcde-903d-456e-ac13-e58c34987852",
+                "kics:83ab47ff-381d-48cd-bac5-fb32222f54af",
+                "kics:7f370dd5-eea3-4e5f-8354-3cb2506f9f13",
+                "kics:3e2d3b2f-c22a-4df1-9cc6-a7a0aebb0c99",
+                "kics:0b93729a-d882-4803-bdc3-ac429a21f158",
+                "trivy:AWS-0029"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:d7b9d850-3e06-4a75-852f-c46c2e92240b",
+                  "location": "terraform/aws/ec2.tf:9",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:1402afd8-a95c-4e84-8b0b-6fb43758e6ce",
+                  "location": "terraform/aws/lambda.tf:45",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:76c0bcde-903d-456e-ac13-e58c34987852",
+                  "location": "terraform/aws/providers.tf:10",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:76c0bcde-903d-456e-ac13-e58c34987852",
+                  "location": "terraform/aws/lambda.tf:45",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:76c0bcde-903d-456e-ac13-e58c34987852",
+                  "location": "terraform/aws/ec2.tf:15",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:83ab47ff-381d-48cd-bac5-fb32222f54af",
+                  "location": "terraform/aws/ec2.tf:16",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:7f370dd5-eea3-4e5f-8354-3cb2506f9f13",
+                  "location": "terraform/aws/lambda.tf:45",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:7f370dd5-eea3-4e5f-8354-3cb2506f9f13",
+                  "location": "terraform/aws/providers.tf:10",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3e2d3b2f-c22a-4df1-9cc6-a7a0aebb0c99",
+                  "location": "terraform/aws/lambda.tf:46",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3e2d3b2f-c22a-4df1-9cc6-a7a0aebb0c99",
+                  "location": "terraform/aws/providers.tf:11",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:0b93729a-d882-4803-bdc3-ac429a21f158",
+                  "location": "terraform/aws/ec2.tf:9",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0029",
+                  "location": "ec2.tf:9",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-SECRET-002"
+            },
+            "derivedFrom": [
+              "164908cf-5e00-406c-a305-ed8edc4f2176",
+              "1b1d6481-781b-424e-ab05-2659b282bf63",
+              "66499407-6943-4b20-8f9e-4653e41b6dca",
+              "ce1c216f-6e77-40cb-b67d-219f75f19392",
+              "48327ed5-42fe-4416-8ed4-512bed5c7910",
+              "dd88ef68-ff49-46eb-8f6d-1f4778f36e8b",
+              "3a2fd51c-8479-4b84-aa48-43e7d678a139",
+              "149136d8-0aff-4d7d-927b-2b5e6e0b8294"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SECRET-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is SECRET-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "SUPPLY-CHAIN-005",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SUPPLY-CHAIN-005",
+        "contributingEvidences": [
+          {
+            "id": "3ccf3c23-ad61-4b35-b01a-ddb51efec49b",
+            "source": "CORR-IAC-SUPPLY-CHAIN-005",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_supply_chain_005",
+            "confidence": 0,
+            "metadata": {
+              "control": "SUPPLY-CHAIN-005",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 3,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-SUPPLY-CHAIN-005"
+            },
+            "derivedFrom": [
+              "4504150a-49fc-4c1f-954b-ba104e02de10"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SUPPLY-CHAIN-005' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "SUPPLY-CHAIN-006",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SUPPLY-CHAIN-006",
+        "contributingEvidences": [
+          {
+            "id": "21e9b2b9-c33f-4b85-9625-efdf02658537",
+            "source": "CORR-IAC-SUPPLY-CHAIN-006",
+            "location": "terraform/aws/ecr.tf:1 & ec2.tf:34 & ec2.tf:271 & ecr.tf:1 & neptune.tf:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_supply_chain_006",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "SUPPLY-CHAIN-006",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 7,
+              "firingChecks": [
+                "kics:0e32d561-4b5a-4664-a6e3-a3fa85649157",
+                "trivy:AWS-0027",
+                "trivy:AWS-0132",
+                "trivy:AWS-0033",
+                "trivy:AWS-0128"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:0e32d561-4b5a-4664-a6e3-a3fa85649157",
+                  "location": "terraform/aws/ecr.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0027",
+                  "location": "ec2.tf:34",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0132",
+                  "location": "ec2.tf:271",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0132",
+                  "location": "s3.tf:1",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0132",
+                  "location": "s3.tf:89",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0132",
+                  "location": "s3.tf:42",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0132",
+                  "location": "s3.tf:65",
+                  "level": "error"
+                },
+                {
+                  "check": "trivy:AWS-0033",
+                  "location": "ecr.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0128",
+                  "location": "neptune.tf:1",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-SUPPLY-CHAIN-006"
+            },
+            "derivedFrom": [
+              "04838d84-46ff-48d0-9866-6905dc78bff2",
+              "169e08a5-03be-4115-aa68-9a9abf885160",
+              "95de20cc-5273-4d57-a628-a0659dc0981b",
+              "869cc174-195e-4e79-b7e7-bc0316fc31fd",
+              "fb341bab-fa25-4483-8777-077eeb657969"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SUPPLY-CHAIN-006'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is SUPPLY-CHAIN-006; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    }
+  ]
+}

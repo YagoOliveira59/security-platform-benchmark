@@ -1,0 +1,398 @@
+{
+  "project": "nodegoat",
+  "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+  "labeled_on": "2026-11-29",
+  "labeled_by": "Claude (claude-opus-5-5), blind; second blind rating by an independent Claude rater; approved by the project owner on 2026-11-29",
+  "reviewed_on": "2026-11-29",
+  "method": "Blind: every label was written from the NodeGoat source before the SAE was ever run on it, so no label was adjusted to what the SAE reports (the only SAE-side look at NodeGoat before this file was which files the source walk reads, never an evidence or assessment). One label per canonical control that has an SAE rule (32), stating the control's real state in the application as it runs by default — not what a rule could detect. NodeGoat ships each fix commented out next to the vulnerable code; a commented-out fix does not count. Status vocabulary as the SAE's: AUSENTE (control missing or defeated), PARCIAL (present but incomplete or bypassable), IMPLEMENTADO, NAO_APLICAVEL. Evidence is path:line in the pinned commit. A control whose real state could not be settled from the code is left in `unlabeled` with the reason, never guessed. Double-blind review (2026-11-29): every label was written a second time by an independent rater that saw neither these labels nor any SAE output; where the two disagreed, the code at the cited line decided, and the result was approved by the project owner. Shared criteria: a control that is defeated is AUSENTE; a control of which a part works is PARCIAL; a label states the control's state, not whether the application is required to have it; a gap counts only when it is reachable (an unvalidated value that only feeds a parameterized lookup is not a validation gap); the same fact gets the same label in every corpus. Addendum 2026-11-29 (BUSINESS-LOGIC-002): labeled by one reviewer from the source, before the dynamic IDOR probe existed, for the dynamic benchmark (dynamicOnly: no static rule grades this control, so the code benchmark lists it apart instead of counting it); double-blind review of it the same day: an independent rater that saw neither this label nor any SAE or dynamic output surveyed every route that takes an object id and gave the same status in all three corpora; its survey widened the evidence and the why, each added line checked against the code. Addendum 2026-11-29 (sarifOnly): CRYPTO-002, INPUT-VALIDATION-002, PRIVACY-007, SECURE-CODING-001 and SECURE-CODING-003 have no static or dynamic rule, only ruleset-sarif, so they are labeled for the SARIF benchmark (sarifOnly: the code benchmark lists them apart). Two independent raters labeled them blind from the source, before CodeQL or Semgrep had ever run on the corpus, seeing neither each other, nor any existing label, nor any tool output; they agreed on 11 of 15 across the three corpora, and each of the 4 disagreements was decided at the cited code, saying so in the why.",
+  "expect": [
+    {
+      "control": "ACCESS-CONTROL-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "app/routes/session.js:25",
+        "app/routes/index.js:55",
+        "app/routes/index.js:57",
+        "app/routes/allocations.js:18",
+        "app/routes/contributions.js:15"
+      ],
+      "why": "An admin role exists but no route enforces it: the isAdmin middleware is applied nowhere (the fix is commented out), so /benefits is open to any logged-in user, and /allocations/:userId takes the user id from the URL (IDOR). Object scoping does work elsewhere: contributions and profile read the user from the session."
+    },
+    {
+      "control": "API-001",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "app/routes/index.js:30",
+        "server.js:116"
+      ],
+      "why": "There is no API: every route renders a server-side HTML page or handles a form post; there are no JSON endpoints to describe with a schema or to version."
+    },
+    {
+      "control": "API-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "app/routes/index.js:34",
+        "app/routes/profile.js:59",
+        "app/routes/contributions.js:32"
+      ],
+      "why": "No rate limiting or throttling on any route, login included; the bank-routing regex is vulnerable to catastrophic backtracking (ReDoS) and contribution fields go to eval(), so a single request can exhaust the CPU."
+    },
+    {
+      "control": "AUTH-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "app/routes/session.js:144",
+        "app/data/user-dao.js:25",
+        "app/data/user-dao.js:61"
+      ],
+      "why": "The password rule accepts any 1 to 20 characters (the stronger rule is commented out), passwords are stored and compared in plaintext, and there is no lockout."
+    },
+    {
+      "control": "AUTH-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "app/routes/session.js:53",
+        "app/routes/session.js:116"
+      ],
+      "why": "Login is a single factor — username and password — for an application holding SSNs and bank data; there is no MFA anywhere."
+    },
+    {
+      "control": "AUTH-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "app/data/user-dao.js:91",
+        "app/routes/session.js:58"
+      ],
+      "why": "Only local accounts exist: login is checked against the users collection, with no IdP, SAML, OIDC or SSO. The label states the control's state, not whether this application must federate identity."
+    },
+    {
+      "control": "AUTH-004",
+      "status": "AUSENTE",
+      "evidence": [
+        "config/env/all.js:3",
+        "docker-compose.yml:8",
+        "docker-compose.yml:14"
+      ],
+      "why": "The only machine-to-machine link, the MongoDB connection, has no credential or certificate by default, and the compose file starts mongo:4.4 without authentication."
+    },
+    {
+      "control": "BUSINESS-LOGIC-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "app/routes/index.js:63",
+        "app/routes/allocations.js:13",
+        "app/routes/allocations.js:17",
+        "app/routes/index.js:56",
+        "app/routes/benefits.js:31",
+        "app/routes/benefits.js:35"
+      ],
+      "why": "Both routes that take a user's object id from the client serve it to any logged-in user: /allocations/:userId reads the id from the URL (the fix that takes it from the session is commented out) and POST /benefits updates the user named in the body; no route compares a client-supplied id with the session user. Profile and contributions are safe only because they take no id from the client.",
+      "dynamicOnly": true
+    },
+    {
+      "control": "BUSINESS-LOGIC-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "app/routes/session.js:60",
+        "app/routes/session.js:61",
+        "app/routes/index.js:34"
+      ],
+      "why": "Login answers 'Invalid username' and 'Invalid password' separately (account enumeration) and has no CAPTCHA, lockout or throttling against brute force."
+    },
+    {
+      "control": "CRYPTO-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "config/env/all.js:9",
+        "config/env/all.js:10",
+        "app/data/user-dao.js:25",
+        "app/data/profile-dao.js:61"
+      ],
+      "why": "No cryptographic policy is applied: the configured key is a human-readable string and its algorithm is never used; passwords, SSNs and dates of birth are stored in plaintext (the encryption is commented out)."
+    },
+    {
+      "control": "CRYPTO-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "app/data/user-dao.js:25",
+        "app/data/profile-dao.js:56",
+        "app/data/profile-dao.js:62",
+        "app/data/profile-dao.js:65"
+      ],
+      "why": "SSN, date of birth and bank account numbers are written to MongoDB in cleartext, and passwords are stored exactly as received; the encrypt/decrypt helpers and bcrypt hashing exist only as commented-out fixes. The app configures no database or backup encryption.",
+      "sarifOnly": true
+    },
+    {
+      "control": "CRYPTO-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "server.js:144",
+        "server.js:145"
+      ],
+      "why": "The application listens on plain HTTP; the HTTPS server is commented out."
+    },
+    {
+      "control": "CRYPTO-004",
+      "status": "AUSENTE",
+      "evidence": [
+        "config/env/all.js:9",
+        "artifacts/cert/server.key"
+      ],
+      "why": "The crypto key is hardcoded in versioned config and a TLS private key is committed to the repository; there is no key management."
+    },
+    {
+      "control": "CRYPTO-005",
+      "status": "AUSENTE",
+      "evidence": [
+        "app/data/user-dao.js:25",
+        "app/data/user-dao.js:61",
+        "app/data/user-dao.js:1"
+      ],
+      "why": "Passwords are not hashed: stored as received and compared with ===; bcrypt is imported but unused."
+    },
+    {
+      "control": "FRONTEND-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "server.js:10",
+        "server.js:51",
+        "server.js:137"
+      ],
+      "why": "No security headers are set (helmet, CSP, HSTS and nosniff are all commented out), and template autoescaping is turned off."
+    },
+    {
+      "control": "FRONTEND-002",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "server.js:3",
+        "server.js:16"
+      ],
+      "why": "No cross-origin interface: no CORS middleware or headers, so the browser's same-origin policy applies and no origin is allowed."
+    },
+    {
+      "control": "FRONTEND-003",
+      "status": "PARCIAL",
+      "evidence": [
+        "config/config.js:5",
+        "config/env/development.js:11",
+        "app/views/layout.html:125"
+      ],
+      "why": "By default (an unset NODE_ENV becomes development) the layout injects a cross-origin script, livereload over HTTP on port 35729, with no Subresource Integrity. Nothing sensitive is kept in Web Storage, and the application's own scripts have no DOM XSS sink."
+    },
+    {
+      "control": "FRONTEND-004",
+      "status": "AUSENTE",
+      "evidence": [
+        "server.js:7",
+        "server.js:107",
+        "server.js:45"
+      ],
+      "why": "No anti-CSRF protection (csurf is commented out), no SameSite on the session cookie and no frame protection against clickjacking."
+    },
+    {
+      "control": "INFRA-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "Dockerfile:17",
+        "Dockerfile:7",
+        "Dockerfile:15",
+        "docker-compose.yml:13",
+        "server.js:42"
+      ],
+      "why": "The container runs as the non-root node user, but on an end-of-life base image (node:12), with the permission hardening step commented out, MongoDB without authentication in the compose file, and x-powered-by left on."
+    },
+    {
+      "control": "INPUT-VALIDATION-001",
+      "status": "PARCIAL",
+      "evidence": [
+        "app/routes/session.js:138",
+        "app/routes/contributions.js:32",
+        "app/data/allocations-dao.js:78",
+        "app/routes/research.js:15",
+        "app/routes/index.js:72"
+      ],
+      "why": "Signup fields and contribution ranges are validated, but input reaches eval() (server-side JS injection), a MongoDB $where clause (NoSQL injection), an outbound request URL (SSRF) and a redirect target (open redirect) unvalidated."
+    },
+    {
+      "control": "INPUT-VALIDATION-002",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "server.js:121",
+        "app/routes/tutorial.js:15",
+        "app/routes/tutorial.js:33"
+      ],
+      "why": "No application code turns request data into a filesystem path: the only request-to-file mapping is express.static over app/assets, which decodes, normalizes and confines paths to its root, and tutorial templates come from a fixed in-code list. Validation runs on body-parser-decoded values and no check depends on an encoded or Unicode variant (the open redirect and SSRF are unvalidated, not mis-canonicalized).",
+      "sarifOnly": true
+    },
+    {
+      "control": "LOG-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "app/routes/session.js:64",
+        "app/routes/error.js:7"
+      ],
+      "why": "There is no logger: console.log/console.error without timestamp, format or context, and the login log line writes the raw username (log forging)."
+    },
+    {
+      "control": "LOG-005",
+      "status": "AUSENTE",
+      "evidence": [
+        "app/routes/error.js:7",
+        "app/routes/error.js:8"
+      ],
+      "why": "Logs only go to the process console; nothing is shipped to a central store."
+    },
+    {
+      "control": "MONITORING-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "package.json:7"
+      ],
+      "why": "No SIEM, alerting or monitoring integration of any kind."
+    },
+    {
+      "control": "PIPELINE-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "package-lock.json",
+        "package.json:17",
+        "package.json:8",
+        "package.json:26"
+      ],
+      "why": "A lockfile inventories the dependencies, but there is no automated update or scanning, and known-vulnerable or unmaintained components are pinned on purpose (marked 0.3.5, bcrypt-nodejs 0.0.3 — the project's own 'a9 insecure components')."
+    },
+    {
+      "control": "PIPELINE-003",
+      "status": "PARCIAL",
+      "evidence": [
+        "Gruntfile.js:187",
+        "test/security/profile-test.js:25",
+        ".github/workflows/lint.yml:26",
+        ".github/workflows/e2e-test.yml:47"
+      ],
+      "why": "A ZAP-driven security regression test exists, but only as a manual Grunt task; CI runs jshint and functional Cypress tests, no security testing."
+    },
+    {
+      "control": "PIPELINE-004",
+      "status": "AUSENTE",
+      "evidence": [
+        "README.md:140",
+        "README.md:142"
+      ],
+      "why": "No vulnerability disclosure process or security policy; the only channel is the general issues/chat one for bugs and feedback."
+    },
+    {
+      "control": "PRIVACY-007",
+      "status": "AUSENTE",
+      "evidence": [
+        "app/views/profile.html:49",
+        "app/views/profile.html:57",
+        "app/routes/index.js:55",
+        "app/routes/benefits.js:15",
+        "app/views/benefits.html:51"
+      ],
+      "why": "No masking, pseudonymization or DLP exists anywhere: SSN and bank account numbers are rendered back in full in the profile form. The benefits page, mounted without the admin check (that fix is commented out), lists every non-admin user's id, name and benefit date to any logged-in user.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SECRET-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "config/env/all.js:8",
+        "config/env/all.js:9",
+        "config/env/development.js:6"
+      ],
+      "why": "Secrets are fixed literals in versioned config with no rotation or revocation."
+    },
+    {
+      "control": "SECRET-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "config/env/all.js:8",
+        "config/env/all.js:9",
+        "config/env/development.js:6",
+        "artifacts/cert/server.key"
+      ],
+      "why": "The session secret, the crypto key and the ZAP API key are hardcoded, and a private key is committed; no vault or runtime injection."
+    },
+    {
+      "control": "SECURE-CODING-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "server.js:137",
+        "app/views/layout.html:75",
+        "app/routes/profile.js:43",
+        "app/views/memos.html:31",
+        "package.json:17",
+        "app/routes/profile.js:28"
+      ],
+      "why": "Swig autoescaping is disabled globally, so user-controlled values such as the first and last name set via POST /profile are emitted raw in the header of every page. The only other measures are the sanitize option of marked 0.3.5 on memos, a version whose sanitizer is bypassable with entity-encoded javascript: links, and an ESAPI HTML encode on the website field, which no request handler writes.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SECURE-CODING-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "app/routes/error.js:3",
+        "app/routes/error.js:8",
+        "app/views/error-template.html:11"
+      ],
+      "why": "A central error handler answers 500 and keeps the stack trace in the log, but the error message itself is rendered to the user (unescaped), leaking internal details."
+    },
+    {
+      "control": "SECURE-CODING-003",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "app/data/user-dao.js:110",
+        "app/data/user-dao.js:113",
+        "app/routes/session.js:208"
+      ],
+      "why": "Memory-corruption classes do not arise in this managed JavaScript runtime (no native code or unsafe Buffer use), and the only shared counter, the user-id sequence, is allocated with an atomic findAndModify $inc. The signup username check-then-insert is not atomic, but a race there can only collide two simultaneous new signups and cannot reach an existing account. The second rater said PARCIAL for the non-atomic username check; decided by reachability: that race only collides two signups made at the same instant and cannot touch an existing account, unlike Juice Shop's like and wallet races, which an attacker drives on purpose.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SESSION-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "server.js:78",
+        "server.js:94"
+      ],
+      "why": "No idle or absolute timeout: the session cookie has no maxAge (the 'TODO: Add maxAge' block is commented out) and the session store never expires sessions."
+    },
+    {
+      "control": "SESSION-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "app/routes/session.js:116",
+        "app/routes/session.js:234",
+        "server.js:95"
+      ],
+      "why": "Session ids are generated by express-session (random, HttpOnly by its default), and signup regenerates the session, but login does not (session fixation) and the cookie is not Secure — it travels over plain HTTP."
+    },
+    {
+      "control": "SESSION-003",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "app/routes/session.js:122"
+      ],
+      "why": "Logout destroys the server-side session."
+    },
+    {
+      "control": "TOKEN-001",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "package.json:7"
+      ],
+      "why": "The application issues no tokens (no JWT, no API tokens); authentication is a server-side session."
+    },
+    {
+      "control": "TOKEN-002",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "package.json:7"
+      ],
+      "why": "No tokens to sign or store; the session cookie is covered by SESSION-002."
+    }
+  ],
+  "unlabeled": []
+}

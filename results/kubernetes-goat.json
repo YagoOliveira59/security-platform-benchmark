@@ -1,0 +1,1707 @@
+{
+  "project": "kubernetes-goat",
+  "commit": "723a0db478f050d173d23b4ce5044b65bce0bdd0",
+  "suite": "iac",
+  "generatedOn": "2026-12-17",
+  "engine": {
+    "commit": "5b75030",
+    "sae": "1.0.0",
+    "rulesets": {
+      "ruleset-baseline": "0.8.0",
+      "ruleset-session-token": "0.8.0",
+      "ruleset-access-control": "0.3.0",
+      "ruleset-business-logic": "0.1.0",
+      "ruleset-monitoring": "0.1.0",
+      "ruleset-pipeline-observability": "0.4.0",
+      "ruleset-secrets-crypto": "0.4.0",
+      "ruleset-iac": "0.3.0"
+    },
+    "run": "SARIF plugin and ruleset-iac only, over the scanner output in scanner-output/kubernetes-goat/",
+    "scanners": {
+      "trivy": "0.76.2",
+      "kics": "2.2.1"
+    }
+  },
+  "assessments": [
+    {
+      "controlId": "ACCESS-CONTROL-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-002",
+        "contributingEvidences": [
+          {
+            "id": "24c09d4e-da6b-4dfb-b020-7d6bc3a89728",
+            "source": "CORR-IAC-ACCESS-CONTROL-002",
+            "location": "scenarios/docker-bench-security/deployment.yaml:56 & infrastructure/users-repo/Dockerfile:1 & scenarios/batch-check/job.yaml:11 & scenarios/hunger-check/deployment.yaml:14 & scenarios/cache-store/deployment.yaml:36 & scenarios/docker-bench-security/deployment.yaml:72 & scenarios/internal-proxy/deployment.yaml:18 & infrastructure/helm-tiller/pwnchart/templates/clusterrole.yaml:8 & scenarios/docker-bench-security/deployment.yaml:26 & scenarios/docker-bench-security/deployment.yaml:71 & scenarios/internal-proxy/deployment.yaml:18 & batch-check/Dockerfile:1 & helm-tiller/pwnchart/templates/clusterrole.yaml:6 & helm-tiller/pwnchart/templates/clusterrole.yaml:6 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & docker-bench-security/deployment.yaml:18 & docker-bench-security/deployment.yaml:58 & docker-bench-security/deployment.yaml:58 & docker-bench-security/deployment.yaml:30 & hunger-check/deployment.yaml:13",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "ACCESS-CONTROL-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 39,
+              "firingChecks": [
+                "kics:dd29336b-fe57-445b-a26e-e6aa867ae609",
+                "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                "kics:5572cc5e-1e4c-4113-92a6-7a8a3bd25e6d",
+                "kics:6b896afb-ca07-467a-b256-1a0077a1c08e",
+                "kics:cf34805e-3872-4c08-bf92-6ff7bb0cfadb",
+                "kics:19ebaa28-fc86-4a58-bcfa-015c9e22fe40",
+                "kics:dbbc6705-d541-43b0-b166-dd4be8208b54",
+                "kics:592ad21d-ad9b-46c6-8d2d-fad09d62a942",
+                "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                "kics:268ca686-7fb7-4ae9-b129-955a2a89064e",
+                "kics:a97a340a-0063-418e-b3a1-3028941d0995",
+                "trivy:DS-0002",
+                "trivy:KSV-0044",
+                "trivy:KSV-0046",
+                "trivy:KSV-0001",
+                "trivy:KSV-0003",
+                "trivy:KSV-0004",
+                "trivy:KSV-0012",
+                "trivy:KSV-0106",
+                "trivy:KSV-0006",
+                "trivy:KSV-0017",
+                "trivy:KSV-0022",
+                "trivy:KSV-0105",
+                "trivy:KSV-0112"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:dd29336b-fe57-445b-a26e-e6aa867ae609",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:56",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:dd29336b-fe57-445b-a26e-e6aa867ae609",
+                  "location": "scenarios/health-check/deployment.yaml:52",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:dd29336b-fe57-445b-a26e-e6aa867ae609",
+                  "location": "scenarios/health-check/deployment-simple-alternative.yaml:30",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:dd29336b-fe57-445b-a26e-e6aa867ae609",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:70",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:dd29336b-fe57-445b-a26e-e6aa867ae609",
+                  "location": "scenarios/health-check/deployment.yaml:64",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:dd29336b-fe57-445b-a26e-e6aa867ae609",
+                  "location": "scenarios/system-monitor/deployment.yaml:41",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/users-repo/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/cache-store/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/metadata-db/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/batch-check/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/system-monitor/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/internal-api/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/hidden-in-layers/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/hunger-check/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/poor-registry/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/info-app/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/goat-home/Dockerfile:23",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/helm-tiller/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/build-code/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:fd54f200-402c-4333-a5a4-36ef6709af2f",
+                  "location": "infrastructure/health-check/Dockerfile:1",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:5572cc5e-1e4c-4113-92a6-7a8a3bd25e6d",
+                  "location": "scenarios/batch-check/job.yaml:11",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:5572cc5e-1e4c-4113-92a6-7a8a3bd25e6d",
+                  "location": "scenarios/metadata-db/templates/deployment.yaml:22",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:5572cc5e-1e4c-4113-92a6-7a8a3bd25e6d",
+                  "location": "scenarios/cache-store/deployment.yaml:36",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:5572cc5e-1e4c-4113-92a6-7a8a3bd25e6d",
+                  "location": "scenarios/hunger-check/deployment.yaml:71",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:5572cc5e-1e4c-4113-92a6-7a8a3bd25e6d",
+                  "location": "scenarios/kubernetes-goat-home/deployment.yaml:16",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-002"
+            },
+            "derivedFrom": [
+              "2f472912-3a4e-42e5-a51b-7551a5d4012d",
+              "ef67c4b5-9f22-48af-9984-3dd485d15267",
+              "458faa9d-f9a3-4dc0-9a5d-f47fc6d73ac5",
+              "cb1a7741-5804-42e3-8767-d8c91017f7d7",
+              "6a0b5c41-795f-4e9c-a014-6a985cccd5ea",
+              "0ab7e93c-2209-443a-9a60-27d3dcc8f7a6",
+              "2e63bd77-b614-48a5-acff-8d009e8b242e",
+              "4f58c517-3f75-475b-a43f-90f9b87ccb9e",
+              "132bb873-4bbe-4a6c-b1b3-0c8909372d60",
+              "dd69da2c-ef38-498c-b91e-f205eec08729",
+              "0aa45dfe-93c9-4b0a-a52d-372496ee7133",
+              "1c5f93e7-f5ed-410b-8a6f-94a03d44407f",
+              "76f95318-85ea-4d2c-8cd8-d75d452c1d47",
+              "e6144762-43be-417c-b5d4-04d16165266e",
+              "2aa1f40a-a4a2-440a-8a01-18ca54d3dd4a",
+              "2e31b5e6-3490-4390-910c-fa5d09d3b8d7",
+              "9ada7725-08c0-42ef-a51a-aa748e3c33aa",
+              "b3b7c9fe-daf7-47cc-aff7-6659d846b2f2",
+              "279dc064-f363-4cea-806a-8ec36440fedb",
+              "d5cdec11-3dcd-4003-8424-924912f29ca3",
+              "cba0f584-bc20-4148-9d97-cdb47f1abe2f",
+              "1c436689-777d-4aa4-84ed-65792da04fc5",
+              "43c3931c-bd97-409c-858c-7c650204ae92",
+              "5c85d53f-74f2-4e83-900b-5fb5425b20bb"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is ACCESS-CONTROL-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "ACCESS-CONTROL-004",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-004",
+        "contributingEvidences": [
+          {
+            "id": "35f00aef-69a1-4ca6-9c6e-0f848f568743",
+            "source": "CORR-IAC-ACCESS-CONTROL-004",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_004",
+            "confidence": 0,
+            "metadata": {
+              "control": "ACCESS-CONTROL-004",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-004"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-004' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "ACCESS-CONTROL-005",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-005",
+        "contributingEvidences": [
+          {
+            "id": "4146da5f-bdd9-4a7b-9577-e36fa4fa942a",
+            "source": "CORR-IAC-ACCESS-CONTROL-005",
+            "location": "scenarios/insecure-rbac/setup.yaml:14 & insecure-rbac/setup.yaml:9",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_005",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "ACCESS-CONTROL-005",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 2,
+              "firingChecks": [
+                "kics:249328b8-5f0f-409f-b1dd-029f07882e11",
+                "trivy:KSV-0111"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:249328b8-5f0f-409f-b1dd-029f07882e11",
+                  "location": "scenarios/insecure-rbac/setup.yaml:14",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:KSV-0111",
+                  "location": "insecure-rbac/setup.yaml:9",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-005"
+            },
+            "derivedFrom": [
+              "c44b548a-01c6-4c3a-85e6-a6d3ee7368a8",
+              "6b826808-2dd8-49f4-bcc3-a124fa21fefa"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-005'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is ACCESS-CONTROL-005; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "AUTH-001",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-001",
+        "contributingEvidences": [
+          {
+            "id": "3e541bda-cdef-402c-b5da-5ac9954cdbb7",
+            "source": "CORR-IAC-AUTH-001",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_001",
+            "confidence": 0,
+            "metadata": {
+              "control": "AUTH-001",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-AUTH-001"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-001' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "AUTH-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-002",
+        "contributingEvidences": [
+          {
+            "id": "2e449993-0e59-4f77-8402-41d8e7f56ebb",
+            "source": "CORR-IAC-AUTH-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "AUTH-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-AUTH-002"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "AUTH-003",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-003",
+        "contributingEvidences": [
+          {
+            "id": "975f281f-567f-484a-8d8e-72d522f2f768",
+            "source": "CORR-IAC-AUTH-003",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_003",
+            "confidence": 0,
+            "metadata": {
+              "control": "AUTH-003",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 3,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-AUTH-003"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-003' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "BACKUP-001",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-BACKUP-001",
+        "contributingEvidences": [
+          {
+            "id": "b44da441-4177-4b1c-b622-c49ec6e96301",
+            "source": "CORR-IAC-BACKUP-001",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_backup_001",
+            "confidence": 0,
+            "metadata": {
+              "control": "BACKUP-001",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 4,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-BACKUP-001"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-BACKUP-001' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "CRYPTO-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-002",
+        "contributingEvidences": [
+          {
+            "id": "4ad231fd-da62-47c3-9595-b337a66f5c96",
+            "source": "CORR-IAC-CRYPTO-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "CRYPTO-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 16,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-CRYPTO-002"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "CRYPTO-003",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-003",
+        "contributingEvidences": [
+          {
+            "id": "63456ecb-ef00-4b39-835a-aa45bb6421fa",
+            "source": "CORR-IAC-CRYPTO-003",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_003",
+            "confidence": 0,
+            "metadata": {
+              "control": "CRYPTO-003",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 4,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-CRYPTO-003"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-003' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "CRYPTO-004",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-004",
+        "contributingEvidences": [
+          {
+            "id": "3cd2f365-7eab-498d-a8e7-7ae40030c1af",
+            "source": "CORR-IAC-CRYPTO-004",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_004",
+            "confidence": 0,
+            "metadata": {
+              "control": "CRYPTO-004",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-CRYPTO-004"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-004' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "INFRA-001",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-001",
+        "contributingEvidences": [
+          {
+            "id": "9229bba8-85da-4cd2-8c07-2f8c007d0113",
+            "source": "CORR-IAC-INFRA-001",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_001",
+            "confidence": 0,
+            "metadata": {
+              "control": "INFRA-001",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-INFRA-001"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-001' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "INFRA-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-002",
+        "contributingEvidences": [
+          {
+            "id": "58836f3c-1262-4f4b-b496-555e82c37dc0",
+            "source": "CORR-IAC-INFRA-002",
+            "location": "scenarios/system-monitor/deployment.yaml:31 & scenarios/kube-bench-security/master-job.yaml:9 & scenarios/docker-bench-security/deployment.yaml:97 & scenarios/kube-bench-security/node-job.yaml:54 & scenarios/system-monitor/deployment.yaml:33 & scenarios/health-check/deployment.yaml:97 & scenarios/cache-store/deployment.yaml:36 & scenarios/docker-bench-security/deployment.yaml:28 & scenarios/docker-bench-security/deployment.yaml:29 & scenarios/build-code/deployment.yaml:5 & scenarios/health-check/deployment-simple-alternative.yaml:16 & scenarios/health-check/deployment.yaml:63 & scenarios/internal-proxy/deployment.yaml:60 & hidden-in-layers/Dockerfile:5 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:3 & batch-check/job.yaml:11 & docker-bench-security/deployment.yaml:18 & docker-bench-security/deployment.yaml:18 & docker-bench-security/deployment.yaml:18 & docker-bench-security/deployment.yaml:18 & docker-bench-security/deployment.yaml:18 & health-check/deployment-simple-alternative.yaml:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "INFRA-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 51,
+              "firingChecks": [
+                "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                "kics:302736f4-b16c-41b8-befe-c0baffa0bd9d",
+                "kics:b7652612-de4e-4466-a0bf-1cd81f0c6063",
+                "kics:5308a7a8-06f8-45ac-bf10-791fe21de46e",
+                "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                "kics:a6f34658-fdfb-4154-9536-56d516f65828",
+                "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                "kics:cd290efd-6c82-4e9d-a698-be12ae31d536",
+                "kics:6b6bdfb3-c3ae-44cb-88e4-7405c1ba2c8a",
+                "kics:611ab018-c4aa-4ba2-b0f6-a448337509a6",
+                "kics:8b36775e-183d-4d46-b0f7-96a6f34a723f",
+                "kics:a9c2f49d-0671-4fc9-9ece-f4e261e128d0",
+                "kics:845acfbe-3e10-4b8e-b656-3b404d36dfb2",
+                "trivy:DS-0005",
+                "trivy:KSV-0014",
+                "trivy:KSV-0020",
+                "trivy:KSV-0021",
+                "trivy:KSV-0030",
+                "trivy:KSV-0104",
+                "trivy:KSV-0110",
+                "trivy:KSV-0118",
+                "trivy:KSV-0008",
+                "trivy:KSV-0009",
+                "trivy:KSV-0010",
+                "trivy:KSV-0023",
+                "trivy:KSV-0121",
+                "trivy:KSV-0117"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/system-monitor/deployment.yaml:31",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:129",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/health-check/deployment-simple-alternative.yaml:60",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/health-check/deployment.yaml:93",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:137",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/master-job.yaml:104",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:78",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/master-job.yaml:83",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:54",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:123",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/master-job.yaml:95",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:107",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/master-job.yaml:92",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:66",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/master-job.yaml:107",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:133",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:114",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:120",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:81",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:60",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:63",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/master-job.yaml:98",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/health-check/deployment.yaml:82",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/health-check/deployment.yaml:97",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:aa8f7a35-9923-4cad-bd61-a19b7f6aac91",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:84",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-INFRA-002"
+            },
+            "derivedFrom": [
+              "b485013c-84af-4eaf-9172-b4452a68f7ce",
+              "0827caf5-f5bc-428e-a9ea-6995503fc858",
+              "0414c7a1-1c7a-4865-b3c8-73c48b142036",
+              "9548a84e-3f1a-4a4b-8131-25a394ca5c99",
+              "4c2c49d6-a68c-4ad9-8ff4-867c42e8ba6e",
+              "f724a1db-3bdf-407d-8b2b-7bfbf1714cb7",
+              "50e7d6f6-63d9-4042-b7bf-dd3aeeb2516a",
+              "a3ad7ab9-9055-43d3-85a8-4638ae1d445c",
+              "f7343970-13f9-4431-a8a4-59cc9fee095f",
+              "ea741f0c-f35b-4da3-8abc-78ae7f932ef2",
+              "32148ada-11fb-43dc-8295-70a6d8b45b4c",
+              "4fb2e538-00c6-4c0a-847f-6ee4dfd42980",
+              "f2ed72cb-f3a7-4895-aa44-0be03b822884",
+              "e59e0ebd-b5e3-417e-a270-56d91acc079f",
+              "f2642375-9e12-477b-ad28-af0ca1b74c33",
+              "a4f26e54-30e6-48e8-8887-adf262d92b01",
+              "a8420aea-becf-447d-a80c-a7bd11d15e10",
+              "4b65307b-3436-4d99-82ee-75b98383296a",
+              "a8d750b1-72a7-4706-b65c-e64c6a6efbcc",
+              "3a164d56-4314-4c04-aa38-b879246ee5a8",
+              "bc44c71c-4245-4269-8fc0-4fe20ac04fbb",
+              "a228bfee-0964-465f-bdf9-c34adf24c9ea",
+              "5b486fe2-0268-4a05-9430-c42687bed4ee",
+              "1b6a1c9a-0bca-408f-a63a-fc6b61d71074",
+              "2f55ee85-6fb2-4122-978b-5c74231271da",
+              "51823370-b312-4bc1-b403-6509c8d0a400",
+              "2b00358e-cba2-4c50-a9f0-fc4b356d32c2"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is INFRA-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "INFRA-006",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-006",
+        "contributingEvidences": [
+          {
+            "id": "125a9330-10a1-4331-8d1b-91afbf8a5707",
+            "source": "CORR-IAC-INFRA-006",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_006",
+            "confidence": 0,
+            "metadata": {
+              "control": "INFRA-006",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-INFRA-006"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-006' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "INFRA-007",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-007",
+        "contributingEvidences": [
+          {
+            "id": "05c64716-46d5-41ec-930d-d780e3c1fa38",
+            "source": "CORR-IAC-INFRA-007",
+            "location": "scenarios/cache-store/deployment.yaml:36 & scenarios/health-check/deployment-simple-alternative.yaml:23 & scenarios/health-check/deployment.yaml:16 & scenarios/health-check/deployment-simple-alternative.yaml:23 & scenarios/kube-bench-security/node-job.yaml:5 & scenarios/system-monitor/deployment.yaml:15 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_007",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "INFRA-007",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 10,
+              "firingChecks": [
+                "kics:b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+                "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                "kics:4ac0e2b7-d2d2-4af7-8799-e8de6721ccda",
+                "kics:ca469dd4-c736-448f-8ac1-30a642705e0a",
+                "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                "kics:48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+                "trivy:KSV-0011",
+                "trivy:KSV-0015",
+                "trivy:KSV-0016",
+                "trivy:KSV-0018"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+                  "location": "scenarios/cache-store/deployment.yaml:36",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:34",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+                  "location": "scenarios/health-check/deployment.yaml:16",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:11",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+                  "location": "scenarios/hidden-in-layers/deployment.yaml:11",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+                  "location": "scenarios/hunger-check/deployment.yaml:71",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+                  "location": "scenarios/batch-check/job.yaml:11",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+                  "location": "scenarios/kube-bench-security/master-job.yaml:28",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/health-check/deployment-simple-alternative.yaml:23",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/poor-registry/deployment.yaml:18",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/build-code/deployment.yaml:18",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/batch-check/job.yaml:11",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:34",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/kubernetes-goat-home/deployment.yaml:18",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/kube-bench-security/master-job.yaml:28",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/health-check/deployment.yaml:56",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/system-monitor/deployment.yaml:35",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/hidden-in-layers/deployment.yaml:11",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/cache-store/deployment.yaml:36",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/hunger-check/deployment.yaml:71",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/health-check/deployment.yaml:16",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:11",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:4ac0e2b7-d2d2-4af7-8799-e8de6721ccda",
+                  "location": "scenarios/health-check/deployment.yaml:16",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4ac0e2b7-d2d2-4af7-8799-e8de6721ccda",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:11",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4ac0e2b7-d2d2-4af7-8799-e8de6721ccda",
+                  "location": "scenarios/batch-check/job.yaml:11",
+                  "level": "note"
+                }
+              ],
+              "correlationRule": "CORR-IAC-INFRA-007"
+            },
+            "derivedFrom": [
+              "ac69e8e4-9e92-4019-a3bf-fd0f0438a1db",
+              "d6e4a56a-10ae-46f8-a4de-c7439ed1681f",
+              "d839a954-f76a-479e-8ac3-828c15021b01",
+              "2c303b9f-040d-4582-9151-9e0cc9d9ce3c",
+              "79e010d9-41e5-4405-b918-1394eb10f8cd",
+              "bfb51b8d-5122-4196-8045-638e2753b355",
+              "d439a92f-0972-4f36-ac49-b364d2f3da7c",
+              "1e1e61e6-67cb-4ce2-90ff-d00762d3ec0a",
+              "37327b9b-c1ef-4c42-acf8-d09104692983",
+              "91bdd3e2-e0d4-459c-a072-2e49f1dfe6c5"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-007'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is INFRA-007; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "LOG-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-LOG-002",
+        "contributingEvidences": [
+          {
+            "id": "7218f663-fff3-4b0d-ac8d-c8547ecaa223",
+            "source": "CORR-IAC-LOG-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_log_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "LOG-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 12,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-LOG-002"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-LOG-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "LOG-007",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-LOG-007",
+        "contributingEvidences": [
+          {
+            "id": "82097fd9-5d8c-486a-8a21-d9c2e49f538d",
+            "source": "CORR-IAC-LOG-007",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_log_007",
+            "confidence": 0,
+            "metadata": {
+              "control": "LOG-007",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-LOG-007"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-LOG-007' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "MONITORING-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-MONITORING-002",
+        "contributingEvidences": [
+          {
+            "id": "7acffc19-3bb7-4622-b1e6-dc6b6b942d92",
+            "source": "CORR-IAC-MONITORING-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_monitoring_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "MONITORING-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-MONITORING-002"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-MONITORING-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "MONITORING-003",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-MONITORING-003",
+        "contributingEvidences": [
+          {
+            "id": "41ab255b-9371-4d01-8d68-7dbe63d8acbc",
+            "source": "CORR-IAC-MONITORING-003",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_monitoring_003",
+            "confidence": 0,
+            "metadata": {
+              "control": "MONITORING-003",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-MONITORING-003"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-MONITORING-003' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "PIPELINE-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-002",
+        "contributingEvidences": [
+          {
+            "id": "f27d1460-1c83-4ca8-8002-98bae475a1e9",
+            "source": "CORR-IAC-PIPELINE-002",
+            "location": "infrastructure/system-monitor/Dockerfile:4 & infrastructure/goat-home/Dockerfile:1 & infrastructure/build-code/Dockerfile:1 & infrastructure/metadata-db/Dockerfile:11 & infrastructure/build-code/Dockerfile:7 & scenarios/health-check/deployment.yaml:17 & batch-check/Dockerfile:1 & batch-check/job.yaml:11",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "PIPELINE-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 8,
+              "firingChecks": [
+                "kics:965a08d7-ef86-4f14-8792-4a3b2098937e",
+                "kics:9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+                "kics:f45ea400-6bbe-4501-9fc7-1c3d75c32067",
+                "kics:d3499f6d-1651-41bb-a9a7-de925fea487b",
+                "kics:02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+                "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                "trivy:DS-0001",
+                "trivy:KSV-0013"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:965a08d7-ef86-4f14-8792-4a3b2098937e",
+                  "location": "infrastructure/system-monitor/Dockerfile:4",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+                  "location": "infrastructure/goat-home/Dockerfile:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f45ea400-6bbe-4501-9fc7-1c3d75c32067",
+                  "location": "infrastructure/build-code/Dockerfile:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f45ea400-6bbe-4501-9fc7-1c3d75c32067",
+                  "location": "infrastructure/health-check/Dockerfile:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f45ea400-6bbe-4501-9fc7-1c3d75c32067",
+                  "location": "infrastructure/batch-check/Dockerfile:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f45ea400-6bbe-4501-9fc7-1c3d75c32067",
+                  "location": "infrastructure/hidden-in-layers/Dockerfile:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:d3499f6d-1651-41bb-a9a7-de925fea487b",
+                  "location": "infrastructure/metadata-db/Dockerfile:11",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:d3499f6d-1651-41bb-a9a7-de925fea487b",
+                  "location": "infrastructure/build-code/Dockerfile:7",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:d3499f6d-1651-41bb-a9a7-de925fea487b",
+                  "location": "infrastructure/internal-api/Dockerfile:8",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:d3499f6d-1651-41bb-a9a7-de925fea487b",
+                  "location": "infrastructure/goat-home/Dockerfile:7",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:d3499f6d-1651-41bb-a9a7-de925fea487b",
+                  "location": "infrastructure/batch-check/Dockerfile:1",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+                  "location": "infrastructure/build-code/Dockerfile:7",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+                  "location": "infrastructure/info-app/Dockerfile:6",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/health-check/deployment.yaml:17",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/health-check/deployment-simple-alternative.yaml:22",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:59",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/kube-bench-security/master-job.yaml:29",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/metadata-db/templates/deployment.yaml:24",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/health-check/deployment.yaml:55",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:12",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/internal-proxy/deployment.yaml:30",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/build-code/deployment.yaml:17",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/batch-check/job.yaml:12",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:35",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "scenarios/kubernetes-goat-home/deployment.yaml:17",
+                  "level": "note"
+                }
+              ],
+              "correlationRule": "CORR-IAC-PIPELINE-002"
+            },
+            "derivedFrom": [
+              "73306820-9622-4b3f-9e8e-27020ed13b62",
+              "5db39dd4-e7b1-4ae0-89cb-703e1b706716",
+              "b2ec798a-3de3-4625-8313-ce93f03fca6f",
+              "0b6afb09-cd22-45be-8a5f-71bfb31b7578",
+              "522ba6a4-71c0-4bcb-9c1d-4a78398b79e0",
+              "4617ff6c-7b86-411b-ac3e-47b267a33c14",
+              "9db4efd8-162c-4fa5-9c34-e7d8057faef6",
+              "99012867-f68b-4f44-87f8-6d8bc19eb8dd"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is PIPELINE-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "PIPELINE-006",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-006",
+        "contributingEvidences": [
+          {
+            "id": "86c65883-3547-4cea-86a6-fa6fb6626238",
+            "source": "CORR-IAC-PIPELINE-006",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_006",
+            "confidence": 0,
+            "metadata": {
+              "control": "PIPELINE-006",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 3,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-PIPELINE-006"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-006' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "PIPELINE-007",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-007",
+        "contributingEvidences": [
+          {
+            "id": "761bcc67-c3b7-40fb-9389-d48f7ce504e4",
+            "source": "CORR-IAC-PIPELINE-007",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_007",
+            "confidence": 0,
+            "metadata": {
+              "control": "PIPELINE-007",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-PIPELINE-007"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-007' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "SECRET-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SECRET-002",
+        "contributingEvidences": [
+          {
+            "id": "dc884f4d-bec2-4722-acf9-0276a373acc5",
+            "source": "CORR-IAC-SECRET-002",
+            "location": "scenarios/hunger-check/deployment.yaml:44 & scenarios/system-monitor/deployment.yaml:50 & users-repo/Dockerfile:4",
+            "type": "Infrastructure",
+            "capability": "iac_control_secret_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "SECRET-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 12,
+              "firingChecks": [
+                "kics:74736dd1-dd11-4139-beb6-41cd43a50317",
+                "kics:3d658f8b-d988-41a0-a841-40043121de1e",
+                "trivy:DS-0031"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:74736dd1-dd11-4139-beb6-41cd43a50317",
+                  "location": "scenarios/hunger-check/deployment.yaml:44",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:74736dd1-dd11-4139-beb6-41cd43a50317",
+                  "location": "scenarios/hunger-check/deployment.yaml:53",
+                  "level": "error"
+                },
+                {
+                  "check": "kics:3d658f8b-d988-41a0-a841-40043121de1e",
+                  "location": "scenarios/system-monitor/deployment.yaml:50",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:DS-0031",
+                  "location": "users-repo/Dockerfile:4",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-SECRET-002"
+            },
+            "derivedFrom": [
+              "5ee5a0a7-e5c1-44eb-92e2-6a01a6a2b454",
+              "1e575c5d-6d46-4fb4-9652-d5284823e55f",
+              "9a99dfcc-305e-40f7-966c-e2f996cd1f69"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SECRET-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is SECRET-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "SUPPLY-CHAIN-005",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SUPPLY-CHAIN-005",
+        "contributingEvidences": [
+          {
+            "id": "ec3354d2-302b-456c-931e-6b7dfd6d3937",
+            "source": "CORR-IAC-SUPPLY-CHAIN-005",
+            "location": "infrastructure/hidden-in-layers/Dockerfile:5 & scenarios/cache-store/deployment.yaml:37 & batch-check/job.yaml:11",
+            "type": "Infrastructure",
+            "capability": "iac_control_supply_chain_005",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "SUPPLY-CHAIN-005",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 3,
+              "firingChecks": [
+                "kics:9513a694-aa0d-41d8-be61-3271e056f36b",
+                "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                "trivy:KSV-0125"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:9513a694-aa0d-41d8-be61-3271e056f36b",
+                  "location": "infrastructure/hidden-in-layers/Dockerfile:5",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/cache-store/deployment.yaml:37",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/kube-bench-security/master-job.yaml:29",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/hidden-in-layers/deployment.yaml:12",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/health-check/deployment-simple-alternative.yaml:22",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/metadata-db/templates/deployment.yaml:24",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:59",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/docker-bench-security/deployment.yaml:35",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/kubernetes-goat-home/deployment.yaml:17",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/health-check/deployment.yaml:17",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/build-code/deployment.yaml:17",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/internal-proxy/deployment.yaml:30",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/hunger-check/deployment.yaml:72",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/kube-bench-security/node-job.yaml:12",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/poor-registry/deployment.yaml:17",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/system-monitor/deployment.yaml:34",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/batch-check/job.yaml:12",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/internal-proxy/deployment.yaml:19",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "scenarios/health-check/deployment.yaml:55",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:KSV-0125",
+                  "location": "batch-check/job.yaml:11",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0125",
+                  "location": "build-code/deployment.yaml:16",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0125",
+                  "location": "cache-store/deployment.yaml:36",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0125",
+                  "location": "docker-bench-security/deployment.yaml:58",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0125",
+                  "location": "health-check/deployment-simple-alternative.yaml:21",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0125",
+                  "location": "health-check/deployment.yaml:54",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-SUPPLY-CHAIN-005"
+            },
+            "derivedFrom": [
+              "6eebb9b4-f28d-4a69-a0d3-8c08d5fe0e65",
+              "870ca0e7-432f-47f5-b629-98bed55b1192",
+              "14f06911-88e4-4c02-9b86-4e34f4b2962e"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SUPPLY-CHAIN-005'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is SUPPLY-CHAIN-005; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "SUPPLY-CHAIN-006",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SUPPLY-CHAIN-006",
+        "contributingEvidences": [
+          {
+            "id": "90d5ff18-8cdf-45c0-a7b4-6ce4413e893f",
+            "source": "CORR-IAC-SUPPLY-CHAIN-006",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_supply_chain_006",
+            "confidence": 0,
+            "metadata": {
+              "control": "SUPPLY-CHAIN-006",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 7,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-SUPPLY-CHAIN-006"
+            },
+            "derivedFrom": [
+              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SUPPLY-CHAIN-006' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    }
+  ]
+}

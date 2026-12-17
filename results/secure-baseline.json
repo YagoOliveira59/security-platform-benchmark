@@ -1,0 +1,1049 @@
+{
+  "project": "secure-baseline",
+  "commit": "7c4a1e5b876495753695786490350741c5fc188b",
+  "suite": "iac",
+  "generatedOn": "2026-12-17",
+  "engine": {
+    "commit": "5b75030",
+    "sae": "1.0.0",
+    "rulesets": {
+      "ruleset-baseline": "0.8.0",
+      "ruleset-session-token": "0.8.0",
+      "ruleset-access-control": "0.3.0",
+      "ruleset-business-logic": "0.1.0",
+      "ruleset-monitoring": "0.1.0",
+      "ruleset-pipeline-observability": "0.4.0",
+      "ruleset-secrets-crypto": "0.4.0",
+      "ruleset-iac": "0.3.0"
+    },
+    "run": "SARIF plugin and ruleset-iac only, over the scanner output in scanner-output/secure-baseline/",
+    "scanners": {
+      "trivy": "0.76.2",
+      "kics": "2.2.1"
+    }
+  },
+  "assessments": [
+    {
+      "controlId": "ACCESS-CONTROL-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-002",
+        "contributingEvidences": [
+          {
+            "id": "aedf8b67-25e8-4fc2-8234-5807a1d0375c",
+            "source": "CORR-IAC-ACCESS-CONTROL-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "ACCESS-CONTROL-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 39,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-002"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "ACCESS-CONTROL-004",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-004",
+        "contributingEvidences": [
+          {
+            "id": "ffdc0662-c7ad-4bdc-b074-92d99b0f798c",
+            "source": "CORR-IAC-ACCESS-CONTROL-004",
+            "location": "modules/s3-baseline/main.tf:1",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_004",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "ACCESS-CONTROL-004",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 1,
+              "firingChecks": [
+                "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370"
+              ],
+              "coveredTools": [
+                "kics"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "modules/s3-baseline/main.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "modules/vpc-baseline/main.tf:21",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "modules/secure-bucket/main.tf:21",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "vpc_baselines.tf:26",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "modules/cloudtrail-baseline/main.tf:4",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "config_baselines.tf:40",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "modules/ebs-baseline/main.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "modules/alarm-baseline/main.tf:8",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "bucket.tf:250",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "test/fixtures/simple_registry/main.tf:23",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "modules/securityhub-baseline/main.tf:7",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "modules/iam-baseline/main.tf:5",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "modules/config-baseline/main.tf:8",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "modules/guardduty-baseline/main.tf:1",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:e592a0c5-5bdb-414c-9066-5dba7cdea370",
+                  "location": "test/fixtures/simple_local/main.tf:23",
+                  "level": "note"
+                }
+              ],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-004"
+            },
+            "derivedFrom": [
+              "46820831-c4b2-4581-865b-db283bcf0cf8"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-004'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is ACCESS-CONTROL-004; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "ACCESS-CONTROL-005",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-005",
+        "contributingEvidences": [
+          {
+            "id": "2278eb9f-573d-44b9-b2ad-ba3f00e4a66f",
+            "source": "CORR-IAC-ACCESS-CONTROL-005",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_005",
+            "confidence": 0,
+            "metadata": {
+              "control": "ACCESS-CONTROL-005",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-005"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-005' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "AUTH-001",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-001",
+        "contributingEvidences": [
+          {
+            "id": "ad434aa2-9bfc-4308-9643-b1103c87dd74",
+            "source": "CORR-IAC-AUTH-001",
+            "location": "modules/iam-baseline/main.tf:15",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_001",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "AUTH-001",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 1,
+              "firingChecks": [
+                "kics:ce60d060-efb8-4bfd-9cf7-ff8945d00d90"
+              ],
+              "coveredTools": [
+                "kics"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:ce60d060-efb8-4bfd-9cf7-ff8945d00d90",
+                  "location": "modules/iam-baseline/main.tf:15",
+                  "level": "note"
+                }
+              ],
+              "correlationRule": "CORR-IAC-AUTH-001"
+            },
+            "derivedFrom": [
+              "f4d16f56-653b-428a-a600-61ed0e8ee367"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-001'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is AUTH-001; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "AUTH-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-002",
+        "contributingEvidences": [
+          {
+            "id": "788f1c15-4bd5-4db1-a504-8604bb7ae2dd",
+            "source": "CORR-IAC-AUTH-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "AUTH-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-AUTH-002"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "AUTH-003",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-003",
+        "contributingEvidences": [
+          {
+            "id": "deeaffc0-7630-44b7-9e80-e3b0aef53dac",
+            "source": "CORR-IAC-AUTH-003",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_003",
+            "confidence": 0,
+            "metadata": {
+              "control": "AUTH-003",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 3,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-AUTH-003"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-003' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "BACKUP-001",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-BACKUP-001",
+        "contributingEvidences": [
+          {
+            "id": "8c9ead47-9750-46ca-8928-b5a9d93588b6",
+            "source": "CORR-IAC-BACKUP-001",
+            "location": "modules/secure-bucket/main.tf:21 & secure-bucket/main.tf:21",
+            "type": "Infrastructure",
+            "capability": "iac_control_backup_001",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "BACKUP-001",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 4,
+              "firingChecks": [
+                "kics:568a4d22-3517-44a6-a7ad-6a7eed88722c",
+                "trivy:AWS-0090"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:568a4d22-3517-44a6-a7ad-6a7eed88722c",
+                  "location": "modules/secure-bucket/main.tf:21",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0090",
+                  "location": "secure-bucket/main.tf:21",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0090",
+                  "location": "modules/secure-bucket/main.tf:21",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0090",
+                  "location": "nozaq/secure-baseline/aws/modules/secure-bucket/main.tf:21",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-BACKUP-001"
+            },
+            "derivedFrom": [
+              "3ef585cc-7fd2-4b5a-8b49-be76ccaf8bfc",
+              "ab78b12e-5e89-4026-b1ce-541156d0843d"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-BACKUP-001'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is BACKUP-001; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "CRYPTO-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-002",
+        "contributingEvidences": [
+          {
+            "id": "88b84b85-a357-4fe1-8c18-c190a7d66d04",
+            "source": "CORR-IAC-CRYPTO-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "CRYPTO-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 16,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-CRYPTO-002"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "CRYPTO-003",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-003",
+        "contributingEvidences": [
+          {
+            "id": "1fa163d2-1d65-4496-8218-dee701390985",
+            "source": "CORR-IAC-CRYPTO-003",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_003",
+            "confidence": 0,
+            "metadata": {
+              "control": "CRYPTO-003",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 4,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-CRYPTO-003"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-003' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "CRYPTO-004",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-004",
+        "contributingEvidences": [
+          {
+            "id": "2215862c-f149-4002-b4de-5a6f06a328bf",
+            "source": "CORR-IAC-CRYPTO-004",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_004",
+            "confidence": 0,
+            "metadata": {
+              "control": "CRYPTO-004",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-CRYPTO-004"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-004' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "INFRA-001",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-001",
+        "contributingEvidences": [
+          {
+            "id": "d11c3754-302a-425d-9498-6e7ecceece87",
+            "source": "CORR-IAC-INFRA-001",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_001",
+            "confidence": 0,
+            "metadata": {
+              "control": "INFRA-001",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-INFRA-001"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-001' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "INFRA-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-002",
+        "contributingEvidences": [
+          {
+            "id": "8584c39b-4b73-4a21-8c46-4e7d969dd92d",
+            "source": "CORR-IAC-INFRA-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "INFRA-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 51,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-INFRA-002"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "INFRA-006",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-006",
+        "contributingEvidences": [
+          {
+            "id": "3245a1ef-f729-4559-a20e-c32039490cc9",
+            "source": "CORR-IAC-INFRA-006",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_006",
+            "confidence": 0,
+            "metadata": {
+              "control": "INFRA-006",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-INFRA-006"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-006' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "INFRA-007",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-007",
+        "contributingEvidences": [
+          {
+            "id": "cf659982-48d8-49ce-ab21-a14c85f46b35",
+            "source": "CORR-IAC-INFRA-007",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_007",
+            "confidence": 0,
+            "metadata": {
+              "control": "INFRA-007",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 10,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-INFRA-007"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-007' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "LOG-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-LOG-002",
+        "contributingEvidences": [
+          {
+            "id": "e8c3b87f-d486-4457-8fec-70d143333e44",
+            "source": "CORR-IAC-LOG-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_log_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "LOG-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 12,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-LOG-002"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-LOG-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "LOG-007",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-LOG-007",
+        "contributingEvidences": [
+          {
+            "id": "c92f6bcb-24a9-44d4-b1a1-71fbd6d63243",
+            "source": "CORR-IAC-LOG-007",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_log_007",
+            "confidence": 0,
+            "metadata": {
+              "control": "LOG-007",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-LOG-007"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-LOG-007' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "MONITORING-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-MONITORING-002",
+        "contributingEvidences": [
+          {
+            "id": "ae33b636-a611-4643-99ef-7b16a3791abc",
+            "source": "CORR-IAC-MONITORING-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_monitoring_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "MONITORING-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-MONITORING-002"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-MONITORING-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "MONITORING-003",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-MONITORING-003",
+        "contributingEvidences": [
+          {
+            "id": "0da32e74-3fd6-466b-95b3-290ec9d17411",
+            "source": "CORR-IAC-MONITORING-003",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_monitoring_003",
+            "confidence": 0,
+            "metadata": {
+              "control": "MONITORING-003",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-MONITORING-003"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-MONITORING-003' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "PIPELINE-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-002",
+        "contributingEvidences": [
+          {
+            "id": "961a0404-7eb1-4f64-bfcb-e6ad6397160f",
+            "source": "CORR-IAC-PIPELINE-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "PIPELINE-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 8,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-PIPELINE-002"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "PIPELINE-006",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-006",
+        "contributingEvidences": [
+          {
+            "id": "6608e55b-2cbc-4f26-b70b-91068fd0d4cf",
+            "source": "CORR-IAC-PIPELINE-006",
+            "location": "config_baselines.tf:464",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_006",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "PIPELINE-006",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 3,
+              "firingChecks": [
+                "kics:abdb29d4-5ca1-4e91-800b-b3569bbd788c"
+              ],
+              "coveredTools": [
+                "kics"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:abdb29d4-5ca1-4e91-800b-b3569bbd788c",
+                  "location": "config_baselines.tf:464",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-PIPELINE-006"
+            },
+            "derivedFrom": [
+              "cca5d734-d463-466a-a712-07c62a92420e"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-006'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is PIPELINE-006; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "PIPELINE-007",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-007",
+        "contributingEvidences": [
+          {
+            "id": "1899d8cc-2af2-4537-ae15-3f1c2307f5a4",
+            "source": "CORR-IAC-PIPELINE-007",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_007",
+            "confidence": 0,
+            "metadata": {
+              "control": "PIPELINE-007",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-PIPELINE-007"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-007' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "SECRET-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SECRET-002",
+        "contributingEvidences": [
+          {
+            "id": "ae95d562-9406-4008-afd9-c613d2629fbc",
+            "source": "CORR-IAC-SECRET-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_secret_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "SECRET-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 12,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-SECRET-002"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SECRET-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "SUPPLY-CHAIN-005",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SUPPLY-CHAIN-005",
+        "contributingEvidences": [
+          {
+            "id": "650a5a83-1648-476e-9232-b2fd9993c91f",
+            "source": "CORR-IAC-SUPPLY-CHAIN-005",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_supply_chain_005",
+            "confidence": 0,
+            "metadata": {
+              "control": "SUPPLY-CHAIN-005",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 3,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-SUPPLY-CHAIN-005"
+            },
+            "derivedFrom": [
+              "b9afb0bf-47d9-4289-82e7-2a8404cfc087"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SUPPLY-CHAIN-005' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "SUPPLY-CHAIN-006",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SUPPLY-CHAIN-006",
+        "contributingEvidences": [
+          {
+            "id": "6d42b901-4355-468e-8a21-1bc88b8cfb01",
+            "source": "CORR-IAC-SUPPLY-CHAIN-006",
+            "location": "modules/cloudtrail-baseline/main.tf:4 & cloudtrail-baseline/main.tf:4 & secure-bucket/main.tf:94",
+            "type": "Infrastructure",
+            "capability": "iac_control_supply_chain_006",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "SUPPLY-CHAIN-006",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 7,
+              "firingChecks": [
+                "kics:0afbcfe9-d341-4b92-a64c-7e6de0543879",
+                "trivy:AWS-0017",
+                "trivy:AWS-0132"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:0afbcfe9-d341-4b92-a64c-7e6de0543879",
+                  "location": "modules/cloudtrail-baseline/main.tf:4",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:0afbcfe9-d341-4b92-a64c-7e6de0543879",
+                  "location": "modules/vpc-baseline/main.tf:21",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:AWS-0017",
+                  "location": "cloudtrail-baseline/main.tf:4",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0017",
+                  "location": "vpc-baseline/main.tf:21",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0017",
+                  "location": "modules/cloudtrail-baseline/main.tf:4",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0017",
+                  "location": "nozaq/secure-baseline/aws/modules/cloudtrail-baseline/main.tf:4",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:AWS-0132",
+                  "location": "secure-bucket/main.tf:94",
+                  "level": "error"
+                }
+              ],
+              "correlationRule": "CORR-IAC-SUPPLY-CHAIN-006"
+            },
+            "derivedFrom": [
+              "6de70996-734c-48ca-a8a5-25d7b0ebbfe0",
+              "7e4f013a-201f-4435-894b-b506d284c317",
+              "54e82af2-1f21-4e3c-a9d4-c8f39c3375c5"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SUPPLY-CHAIN-006'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is SUPPLY-CHAIN-006; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    }
+  ]
+}

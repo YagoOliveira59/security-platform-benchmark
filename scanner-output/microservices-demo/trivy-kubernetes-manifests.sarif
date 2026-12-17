@@ -1,0 +1,2429 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "fullName": "Trivy Vulnerability Scanner",
+          "informationUri": "https://github.com/aquasecurity/trivy",
+          "name": "Trivy",
+          "rules": [
+            {
+              "id": "KSV-0013",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "Image tag \":latest\" used"
+              },
+              "fullDescription": {
+                "text": "It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0013",
+              "help": {
+                "text": "Misconfiguration KSV-0013\nType: Kubernetes Security Check\nSeverity: MEDIUM\nCheck: Image tag \":latest\" used\nMessage: Container 'server' of Deployment 'shippingservice' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)\nIt is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.",
+                "markdown": "**Misconfiguration KSV-0013**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|MEDIUM|Image tag \":latest\" used|Container 'server' of Deployment 'shippingservice' should specify an image tag|[KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)|\n\nIt is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "KSV-0020",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "Runs with UID <= 10000"
+              },
+              "fullDescription": {
+                "text": "Force the container to run with user ID > 10000 to avoid conflicts with the host’s user table."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0020",
+              "help": {
+                "text": "Misconfiguration KSV-0020\nType: Kubernetes Security Check\nSeverity: LOW\nCheck: Runs with UID <= 10000\nMessage: Container 'server' of Deployment 'shippingservice' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)\nForce the container to run with user ID > 10000 to avoid conflicts with the host’s user table.",
+                "markdown": "**Misconfiguration KSV-0020**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|LOW|Runs with UID <= 10000|Container 'server' of Deployment 'shippingservice' should set 'securityContext.runAsUser' > 10000|[KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)|\n\nForce the container to run with user ID > 10000 to avoid conflicts with the host’s user table."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "KSV-0021",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "Runs with GID <= 10000"
+              },
+              "fullDescription": {
+                "text": "Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0021",
+              "help": {
+                "text": "Misconfiguration KSV-0021\nType: Kubernetes Security Check\nSeverity: LOW\nCheck: Runs with GID <= 10000\nMessage: Container 'server' of Deployment 'shippingservice' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)\nForce the container to run with group ID > 10000 to avoid conflicts with the host’s user table.",
+                "markdown": "**Misconfiguration KSV-0021**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|LOW|Runs with GID <= 10000|Container 'server' of Deployment 'shippingservice' should set 'securityContext.runAsGroup' > 10000|[KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)|\n\nForce the container to run with group ID > 10000 to avoid conflicts with the host’s user table."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "KSV-0030",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "Runtime/Default Seccomp profile not set"
+              },
+              "fullDescription": {
+                "text": "According to pod security standard 'Seccomp', the RuntimeDefault seccomp profile must be required, or allow specific additional profiles."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0030",
+              "help": {
+                "text": "Misconfiguration KSV-0030\nType: Kubernetes Security Check\nSeverity: LOW\nCheck: Runtime/Default Seccomp profile not set\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)\nAccording to pod security standard 'Seccomp', the RuntimeDefault seccomp profile must be required, or allow specific additional profiles.",
+                "markdown": "**Misconfiguration KSV-0030**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|LOW|Runtime/Default Seccomp profile not set|Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'|[KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)|\n\nAccording to pod security standard 'Seccomp', the RuntimeDefault seccomp profile must be required, or allow specific additional profiles."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "KSV-0104",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "Seccomp policies disabled"
+              },
+              "fullDescription": {
+                "text": "A program inside the container can bypass Seccomp protection policies."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0104",
+              "help": {
+                "text": "Misconfiguration KSV-0104\nType: Kubernetes Security Check\nSeverity: MEDIUM\nCheck: Seccomp policies disabled\nMessage: container \"server\" of deployment \"shippingservice\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)\nA program inside the container can bypass Seccomp protection policies.",
+                "markdown": "**Misconfiguration KSV-0104**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|MEDIUM|Seccomp policies disabled|container \"server\" of deployment \"shippingservice\" in \"default\" namespace should specify a seccomp profile|[KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)|\n\nA program inside the container can bypass Seccomp protection policies."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "KSV-0110",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "Workloads in the default namespace"
+              },
+              "fullDescription": {
+                "text": "Checks whether a workload is running in the default namespace."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0110",
+              "help": {
+                "text": "Misconfiguration KSV-0110\nType: Kubernetes Security Check\nSeverity: LOW\nCheck: Workloads in the default namespace\nMessage: deployment shippingservice in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)\nChecks whether a workload is running in the default namespace.",
+                "markdown": "**Misconfiguration KSV-0110**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|LOW|Workloads in the default namespace|deployment shippingservice in default namespace should set metadata.namespace to a non-default namespace|[KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)|\n\nChecks whether a workload is running in the default namespace."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "KSV-0011",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "CPU not limited"
+              },
+              "fullDescription": {
+                "text": "Enforcing CPU limits prevents DoS via resource exhaustion."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0011",
+              "help": {
+                "text": "Misconfiguration KSV-0011\nType: Kubernetes Security Check\nSeverity: LOW\nCheck: CPU not limited\nMessage: Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.limits.cpu'\nLink: [KSV-0011](https://avd.aquasec.com/misconfig/ksv-0011)\nEnforcing CPU limits prevents DoS via resource exhaustion.",
+                "markdown": "**Misconfiguration KSV-0011**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|LOW|CPU not limited|Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.limits.cpu'|[KSV-0011](https://avd.aquasec.com/misconfig/ksv-0011)|\n\nEnforcing CPU limits prevents DoS via resource exhaustion."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "KSV-0015",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "CPU requests not specified"
+              },
+              "fullDescription": {
+                "text": "When containers have resource requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0015",
+              "help": {
+                "text": "Misconfiguration KSV-0015\nType: Kubernetes Security Check\nSeverity: LOW\nCheck: CPU requests not specified\nMessage: Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.requests.cpu'\nLink: [KSV-0015](https://avd.aquasec.com/misconfig/ksv-0015)\nWhen containers have resource requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention.",
+                "markdown": "**Misconfiguration KSV-0015**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|LOW|CPU requests not specified|Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.requests.cpu'|[KSV-0015](https://avd.aquasec.com/misconfig/ksv-0015)|\n\nWhen containers have resource requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "KSV-0016",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "Memory requests not specified"
+              },
+              "fullDescription": {
+                "text": "When containers have memory requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0016",
+              "help": {
+                "text": "Misconfiguration KSV-0016\nType: Kubernetes Security Check\nSeverity: LOW\nCheck: Memory requests not specified\nMessage: Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.requests.memory'\nLink: [KSV-0016](https://avd.aquasec.com/misconfig/ksv-0016)\nWhen containers have memory requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention.",
+                "markdown": "**Misconfiguration KSV-0016**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|LOW|Memory requests not specified|Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.requests.memory'|[KSV-0016](https://avd.aquasec.com/misconfig/ksv-0016)|\n\nWhen containers have memory requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "KSV-0018",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "Memory not limited"
+              },
+              "fullDescription": {
+                "text": "Enforcing memory limits prevents DoS via resource exhaustion."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0018",
+              "help": {
+                "text": "Misconfiguration KSV-0018\nType: Kubernetes Security Check\nSeverity: LOW\nCheck: Memory not limited\nMessage: Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.limits.memory'\nLink: [KSV-0018](https://avd.aquasec.com/misconfig/ksv-0018)\nEnforcing memory limits prevents DoS via resource exhaustion.",
+                "markdown": "**Misconfiguration KSV-0018**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|LOW|Memory not limited|Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.limits.memory'|[KSV-0018](https://avd.aquasec.com/misconfig/ksv-0018)|\n\nEnforcing memory limits prevents DoS via resource exhaustion."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "LOW"
+                ]
+              }
+            }
+          ],
+          "version": "0.76.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "KSV-0013",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: adservice.yaml\nType: kubernetes\nVulnerability KSV-0013\nSeverity: MEDIUM\nMessage: Container 'server' of Deployment 'adservice' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "adservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 68,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "adservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: adservice.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'server' of Deployment 'adservice' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "adservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 68,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "adservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: adservice.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'server' of Deployment 'adservice' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "adservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 68,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "adservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: adservice.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "adservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 68,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "adservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: adservice.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"server\" of deployment \"adservice\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "adservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 68,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "adservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: adservice.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment adservice in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "adservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 1,
+                  "endLine": 20,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "adservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0013",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: cartservice.yaml\nType: kubernetes\nVulnerability KSV-0013\nSeverity: MEDIUM\nMessage: Container 'server' of Deployment 'cartservice' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cartservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 67,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cartservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: cartservice.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'redis' of Deployment 'redis-cart' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cartservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 1,
+                  "endLine": 138,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cartservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: cartservice.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'server' of Deployment 'cartservice' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cartservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 67,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cartservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: cartservice.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'redis' of Deployment 'redis-cart' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cartservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 1,
+                  "endLine": 138,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cartservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: cartservice.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'server' of Deployment 'cartservice' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cartservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 67,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cartservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: cartservice.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cartservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 67,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cartservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: cartservice.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cartservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 1,
+                  "endLine": 138,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cartservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: cartservice.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"redis\" of deployment \"redis-cart\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cartservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 1,
+                  "endLine": 138,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cartservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: cartservice.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"server\" of deployment \"cartservice\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cartservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 67,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cartservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: cartservice.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment cartservice in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cartservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 1,
+                  "endLine": 20,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cartservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: cartservice.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment redis-cart in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cartservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 1,
+                  "endLine": 94,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cartservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0013",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: checkoutservice.yaml\nType: kubernetes\nVulnerability KSV-0013\nSeverity: MEDIUM\nMessage: Container 'server' of Deployment 'checkoutservice' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "checkoutservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 1,
+                  "endLine": 75,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "checkoutservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: checkoutservice.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'server' of Deployment 'checkoutservice' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "checkoutservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 1,
+                  "endLine": 75,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "checkoutservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: checkoutservice.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'server' of Deployment 'checkoutservice' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "checkoutservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 1,
+                  "endLine": 75,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "checkoutservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: checkoutservice.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "checkoutservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 1,
+                  "endLine": 75,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "checkoutservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: checkoutservice.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"server\" of deployment \"checkoutservice\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "checkoutservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 1,
+                  "endLine": 75,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "checkoutservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: checkoutservice.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment checkoutservice in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "checkoutservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 1,
+                  "endLine": 20,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "checkoutservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0013",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: currencyservice.yaml\nType: kubernetes\nVulnerability KSV-0013\nSeverity: MEDIUM\nMessage: Container 'server' of Deployment 'currencyservice' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "currencyservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 67,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "currencyservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: currencyservice.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'server' of Deployment 'currencyservice' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "currencyservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 67,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "currencyservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: currencyservice.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'server' of Deployment 'currencyservice' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "currencyservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 67,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "currencyservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: currencyservice.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "currencyservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 67,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "currencyservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: currencyservice.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"server\" of deployment \"currencyservice\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "currencyservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 67,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "currencyservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: currencyservice.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment currencyservice in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "currencyservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 1,
+                  "endLine": 20,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "currencyservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0013",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: emailservice.yaml\nType: kubernetes\nVulnerability KSV-0013\nSeverity: MEDIUM\nMessage: Container 'server' of Deployment 'emailservice' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "emailservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 68,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "emailservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: emailservice.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'server' of Deployment 'emailservice' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "emailservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 68,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "emailservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: emailservice.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'server' of Deployment 'emailservice' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "emailservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 68,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "emailservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: emailservice.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "emailservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 68,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "emailservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: emailservice.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"server\" of deployment \"emailservice\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "emailservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 68,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "emailservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: emailservice.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment emailservice in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "emailservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 1,
+                  "endLine": 20,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "emailservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0013",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: frontend.yaml\nType: kubernetes\nVulnerability KSV-0013\nSeverity: MEDIUM\nMessage: Container 'server' of Deployment 'frontend' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 1,
+                  "endLine": 106,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "frontend.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: frontend.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'server' of Deployment 'frontend' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 1,
+                  "endLine": 106,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "frontend.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: frontend.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'server' of Deployment 'frontend' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 1,
+                  "endLine": 106,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "frontend.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: frontend.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 1,
+                  "endLine": 106,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "frontend.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: frontend.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"server\" of deployment \"frontend\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 1,
+                  "endLine": 106,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "frontend.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: frontend.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment frontend in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 1,
+                  "endLine": 20,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "frontend.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0011",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0011\nSeverity: LOW\nMessage: Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.limits.cpu'\nLink: [KSV-0011](https://avd.aquasec.com/misconfig/ksv-0011)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0013",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0013\nSeverity: MEDIUM\nMessage: Container 'main' of Deployment 'loadgenerator' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 1,
+                  "endLine": 94,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0015",
+          "ruleIndex": 7,
+          "level": "note",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0015\nSeverity: LOW\nMessage: Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.requests.cpu'\nLink: [KSV-0015](https://avd.aquasec.com/misconfig/ksv-0015)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0016",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0016\nSeverity: LOW\nMessage: Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.requests.memory'\nLink: [KSV-0016](https://avd.aquasec.com/misconfig/ksv-0016)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0018",
+          "ruleIndex": 9,
+          "level": "note",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0018\nSeverity: LOW\nMessage: Container 'frontend-check' of Deployment 'loadgenerator' should set 'resources.limits.memory'\nLink: [KSV-0018](https://avd.aquasec.com/misconfig/ksv-0018)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'frontend-check' of Deployment 'loadgenerator' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'main' of Deployment 'loadgenerator' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 1,
+                  "endLine": 94,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'frontend-check' of Deployment 'loadgenerator' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'main' of Deployment 'loadgenerator' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 1,
+                  "endLine": 94,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 1,
+                  "endLine": 94,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"frontend-check\" of deployment \"loadgenerator\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"main\" of deployment \"loadgenerator\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 1,
+                  "endLine": 94,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: loadgenerator.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment loadgenerator in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadgenerator.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 1,
+                  "endLine": 19,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "loadgenerator.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0013",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: paymentservice.yaml\nType: kubernetes\nVulnerability KSV-0013\nSeverity: MEDIUM\nMessage: Container 'server' of Deployment 'paymentservice' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paymentservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "paymentservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: paymentservice.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'server' of Deployment 'paymentservice' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paymentservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "paymentservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: paymentservice.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'server' of Deployment 'paymentservice' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paymentservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "paymentservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: paymentservice.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paymentservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "paymentservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: paymentservice.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"server\" of deployment \"paymentservice\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paymentservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "paymentservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: paymentservice.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment paymentservice in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paymentservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 1,
+                  "endLine": 20,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "paymentservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0013",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: productcatalogservice.yaml\nType: kubernetes\nVulnerability KSV-0013\nSeverity: MEDIUM\nMessage: Container 'server' of Deployment 'productcatalogservice' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "productcatalogservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "productcatalogservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: productcatalogservice.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'server' of Deployment 'productcatalogservice' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "productcatalogservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "productcatalogservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: productcatalogservice.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'server' of Deployment 'productcatalogservice' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "productcatalogservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "productcatalogservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: productcatalogservice.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "productcatalogservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "productcatalogservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: productcatalogservice.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"server\" of deployment \"productcatalogservice\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "productcatalogservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "productcatalogservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: productcatalogservice.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment productcatalogservice in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "productcatalogservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 1,
+                  "endLine": 20,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "productcatalogservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0013",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: recommendationservice.yaml\nType: kubernetes\nVulnerability KSV-0013\nSeverity: MEDIUM\nMessage: Container 'server' of Deployment 'recommendationservice' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "recommendationservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "recommendationservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: recommendationservice.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'server' of Deployment 'recommendationservice' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "recommendationservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "recommendationservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: recommendationservice.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'server' of Deployment 'recommendationservice' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "recommendationservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "recommendationservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: recommendationservice.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "recommendationservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "recommendationservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: recommendationservice.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"server\" of deployment \"recommendationservice\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "recommendationservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 70,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "recommendationservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: recommendationservice.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment recommendationservice in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "recommendationservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 1,
+                  "endLine": 20,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "recommendationservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0013",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: shippingservice.yaml\nType: kubernetes\nVulnerability KSV-0013\nSeverity: MEDIUM\nMessage: Container 'server' of Deployment 'shippingservice' should specify an image tag\nLink: [KSV-0013](https://avd.aquasec.com/misconfig/ksv-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "shippingservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "shippingservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0020",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Artifact: shippingservice.yaml\nType: kubernetes\nVulnerability KSV-0020\nSeverity: LOW\nMessage: Container 'server' of Deployment 'shippingservice' should set 'securityContext.runAsUser' > 10000\nLink: [KSV-0020](https://avd.aquasec.com/misconfig/ksv-0020)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "shippingservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "shippingservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0021",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: shippingservice.yaml\nType: kubernetes\nVulnerability KSV-0021\nSeverity: LOW\nMessage: Container 'server' of Deployment 'shippingservice' should set 'securityContext.runAsGroup' > 10000\nLink: [KSV-0021](https://avd.aquasec.com/misconfig/ksv-0021)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "shippingservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "shippingservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0030",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Artifact: shippingservice.yaml\nType: kubernetes\nVulnerability KSV-0030\nSeverity: LOW\nMessage: Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'\nLink: [KSV-0030](https://avd.aquasec.com/misconfig/ksv-0030)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "shippingservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "shippingservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: shippingservice.yaml\nType: kubernetes\nVulnerability KSV-0104\nSeverity: MEDIUM\nMessage: container \"server\" of deployment \"shippingservice\" in \"default\" namespace should specify a seccomp profile\nLink: [KSV-0104](https://avd.aquasec.com/misconfig/ksv-0104)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "shippingservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 1,
+                  "endLine": 66,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "shippingservice.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0110",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Artifact: shippingservice.yaml\nType: kubernetes\nVulnerability KSV-0110\nSeverity: LOW\nMessage: deployment shippingservice in default namespace should set metadata.namespace to a non-default namespace\nLink: [KSV-0110](https://avd.aquasec.com/misconfig/ksv-0110)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "shippingservice.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 1,
+                  "endLine": 20,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "shippingservice.yaml"
+              }
+            }
+          ]
+        }
+      ],
+      "columnKind": "utf16CodeUnits",
+      "originalUriBaseIds": {
+        "ROOTPATH": {
+          "uri": "file:///src/kubernetes-manifests/"
+        }
+      }
+    }
+  ]
+}

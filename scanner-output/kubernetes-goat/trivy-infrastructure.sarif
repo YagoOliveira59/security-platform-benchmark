@@ -1,0 +1,1403 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "fullName": "Trivy Vulnerability Scanner",
+          "informationUri": "https://github.com/aquasecurity/trivy",
+          "name": "Trivy",
+          "rules": [
+            {
+              "id": "DS-0001",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "':latest' tag used"
+              },
+              "fullDescription": {
+                "text": "When using a 'FROM' statement you should use a specific tag to avoid uncontrolled behavior when the image is updated."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ds-0001",
+              "help": {
+                "text": "Misconfiguration DS-0001\nType: Dockerfile Security Check\nSeverity: MEDIUM\nCheck: ':latest' tag used\nMessage: Specify a tag in the 'FROM' statement for image 'alpine'\nLink: [DS-0001](https://avd.aquasec.com/misconfig/ds-0001)\nWhen using a 'FROM' statement you should use a specific tag to avoid uncontrolled behavior when the image is updated.",
+                "markdown": "**Misconfiguration DS-0001**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Dockerfile Security Check|MEDIUM|':latest' tag used|Specify a tag in the 'FROM' statement for image 'alpine'|[DS-0001](https://avd.aquasec.com/misconfig/ds-0001)|\n\nWhen using a 'FROM' statement you should use a specific tag to avoid uncontrolled behavior when the image is updated."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "DS-0002",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "Image user should not be 'root'"
+              },
+              "fullDescription": {
+                "text": "Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ds-0002",
+              "help": {
+                "text": "Misconfiguration DS-0002\nType: Dockerfile Security Check\nSeverity: HIGH\nCheck: Image user should not be 'root'\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)\nRunning containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.",
+                "markdown": "**Misconfiguration DS-0002**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Dockerfile Security Check|HIGH|Image user should not be 'root'|Specify at least 1 USER command in Dockerfile with non-root user as argument|[DS-0002](https://avd.aquasec.com/misconfig/ds-0002)|\n\nRunning containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "8.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "HIGH"
+                ]
+              }
+            },
+            {
+              "id": "DS-0026",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "No HEALTHCHECK defined"
+              },
+              "fullDescription": {
+                "text": "You should add HEALTHCHECK instruction in your docker container images to perform the health check on running containers."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ds-0026",
+              "help": {
+                "text": "Misconfiguration DS-0026\nType: Dockerfile Security Check\nSeverity: LOW\nCheck: No HEALTHCHECK defined\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)\nYou should add HEALTHCHECK instruction in your docker container images to perform the health check on running containers.",
+                "markdown": "**Misconfiguration DS-0026**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Dockerfile Security Check|LOW|No HEALTHCHECK defined|Add HEALTHCHECK instruction in your Dockerfile|[DS-0026](https://avd.aquasec.com/misconfig/ds-0026)|\n\nYou should add HEALTHCHECK instruction in your docker container images to perform the health check on running containers."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "DS-0025",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "'apk add' is missing '--no-cache'"
+              },
+              "fullDescription": {
+                "text": "You should use 'apk add' with '--no-cache' to clean package cached data and reduce image size."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ds-0025",
+              "help": {
+                "text": "Misconfiguration DS-0025\nType: Dockerfile Security Check\nSeverity: HIGH\nCheck: 'apk add' is missing '--no-cache'\nMessage: '--no-cache' is missed: set -x &&   apk add --update wget git ca-certificates imagemagick &&   if [ `uname -m` == \"aarch64\" ]; then       HUGO_BINARY=hugo_${HUGO_VERSION}_Linux-ARM64.tar.gz;   else       HUGO_BINARY=hugo_${HUGO_VERSION}_Linux-64bit.tar.gz;   fi;   wget https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${HUGO_BINARY} &&   tar xzf ${HUGO_BINARY} &&   mv hugo /usr/bin\nLink: [DS-0025](https://avd.aquasec.com/misconfig/ds-0025)\nYou should use 'apk add' with '--no-cache' to clean package cached data and reduce image size.",
+                "markdown": "**Misconfiguration DS-0025**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Dockerfile Security Check|HIGH|'apk add' is missing '--no-cache'|'--no-cache' is missed: set -x &&   apk add --update wget git ca-certificates imagemagick &&   if [ `uname -m` == \"aarch64\" ]; then       HUGO_BINARY=hugo_${HUGO_VERSION}_Linux-ARM64.tar.gz;   else       HUGO_BINARY=hugo_${HUGO_VERSION}_Linux-64bit.tar.gz;   fi;   wget https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${HUGO_BINARY} &&   tar xzf ${HUGO_BINARY} &&   mv hugo /usr/bin|[DS-0025](https://avd.aquasec.com/misconfig/ds-0025)|\n\nYou should use 'apk add' with '--no-cache' to clean package cached data and reduce image size."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "8.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "HIGH"
+                ]
+              }
+            },
+            {
+              "id": "KSV-0044",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "No wildcard verb and resource roles"
+              },
+              "fullDescription": {
+                "text": "Check whether role permits wildcard verb on wildcard resource"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0044",
+              "help": {
+                "text": "Misconfiguration KSV-0044\nType: Kubernetes Security Check\nSeverity: CRITICAL\nCheck: No wildcard verb and resource roles\nMessage: Role permits wildcard verb on wildcard resource\nLink: [KSV-0044](https://avd.aquasec.com/misconfig/ksv-0044)\nCheck whether role permits wildcard verb on wildcard resource",
+                "markdown": "**Misconfiguration KSV-0044**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|CRITICAL|No wildcard verb and resource roles|Role permits wildcard verb on wildcard resource|[KSV-0044](https://avd.aquasec.com/misconfig/ksv-0044)|\n\nCheck whether role permits wildcard verb on wildcard resource"
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "9.5",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "CRITICAL"
+                ]
+              }
+            },
+            {
+              "id": "KSV-0046",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "Manage all resources"
+              },
+              "fullDescription": {
+                "text": "Full control of the cluster resources, and therefore also root on all nodes where workloads can run and has access to all pods, secrets, and data."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ksv-0046",
+              "help": {
+                "text": "Misconfiguration KSV-0046\nType: Kubernetes Security Check\nSeverity: CRITICAL\nCheck: Manage all resources\nMessage: ClusterRole 'all-your-base' shouldn't manage all resources\nLink: [KSV-0046](https://avd.aquasec.com/misconfig/ksv-0046)\nFull control of the cluster resources, and therefore also root on all nodes where workloads can run and has access to all pods, secrets, and data.",
+                "markdown": "**Misconfiguration KSV-0046**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Kubernetes Security Check|CRITICAL|Manage all resources|ClusterRole 'all-your-base' shouldn't manage all resources|[KSV-0046](https://avd.aquasec.com/misconfig/ksv-0046)|\n\nFull control of the cluster resources, and therefore also root on all nodes where workloads can run and has access to all pods, secrets, and data."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "9.5",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "CRITICAL"
+                ]
+              }
+            },
+            {
+              "id": "DS-0005",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "ADD instead of COPY"
+              },
+              "fullDescription": {
+                "text": "You should use COPY instead of ADD unless you want to extract a tar file. Note that an ADD command will extract a tar file, which adds the risk of Zip-based vulnerabilities. Accordingly, it is advised to use a COPY command, which does not extract tar files."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ds-0005",
+              "help": {
+                "text": "Misconfiguration DS-0005\nType: Dockerfile Security Check\nSeverity: LOW\nCheck: ADD instead of COPY\nMessage: Consider using 'COPY secret.txt /root/secret.txt' command instead of 'ADD secret.txt /root/secret.txt'\nLink: [DS-0005](https://avd.aquasec.com/misconfig/ds-0005)\nYou should use COPY instead of ADD unless you want to extract a tar file. Note that an ADD command will extract a tar file, which adds the risk of Zip-based vulnerabilities. Accordingly, it is advised to use a COPY command, which does not extract tar files.",
+                "markdown": "**Misconfiguration DS-0005**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Dockerfile Security Check|LOW|ADD instead of COPY|Consider using 'COPY secret.txt /root/secret.txt' command instead of 'ADD secret.txt /root/secret.txt'|[DS-0005](https://avd.aquasec.com/misconfig/ds-0005)|\n\nYou should use COPY instead of ADD unless you want to extract a tar file. Note that an ADD command will extract a tar file, which adds the risk of Zip-based vulnerabilities. Accordingly, it is advised to use a COPY command, which does not extract tar files."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "DS-0013",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "'RUN cd ...' to change directory"
+              },
+              "fullDescription": {
+                "text": "Use WORKDIR instead of proliferating instructions like 'RUN cd … && do-something', which are hard to read, troubleshoot, and maintain."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ds-0013",
+              "help": {
+                "text": "Misconfiguration DS-0013\nType: Dockerfile Security Check\nSeverity: MEDIUM\nCheck: 'RUN cd ...' to change directory\nMessage: RUN should not be used to change directory: 'apt-get update && apt-get install -y htop     libcap2-bin curl wget &&     cd /tmp;     arch=`uname -m` &&     if [ $arch = \"aarch64\" ] || [ $arch = \"arm64\" ]; then         GOTTY=\"gotty_2.0.0-alpha.3_linux_arm.tar.gz\";     else         GOTTY=\"gotty_2.0.0-alpha.3_linux_amd64.tar.gz\";     fi;     wget https://github.com/yudai/gotty/releases/download/v2.0.0-alpha.3/${GOTTY}     && tar -xvzf ${GOTTY}; mv gotty /usr/local/bin/gotty'. Use 'WORKDIR' statement instead.\nLink: [DS-0013](https://avd.aquasec.com/misconfig/ds-0013)\nUse WORKDIR instead of proliferating instructions like 'RUN cd … && do-something', which are hard to read, troubleshoot, and maintain.",
+                "markdown": "**Misconfiguration DS-0013**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Dockerfile Security Check|MEDIUM|'RUN cd ...' to change directory|RUN should not be used to change directory: 'apt-get update && apt-get install -y htop     libcap2-bin curl wget &&     cd /tmp;     arch=`uname -m` &&     if [ $arch = \"aarch64\" ] || [ $arch = \"arm64\" ]; then         GOTTY=\"gotty_2.0.0-alpha.3_linux_arm.tar.gz\";     else         GOTTY=\"gotty_2.0.0-alpha.3_linux_amd64.tar.gz\";     fi;     wget https://github.com/yudai/gotty/releases/download/v2.0.0-alpha.3/${GOTTY}     && tar -xvzf ${GOTTY}; mv gotty /usr/local/bin/gotty'. Use 'WORKDIR' statement instead.|[DS-0013](https://avd.aquasec.com/misconfig/ds-0013)|\n\nUse WORKDIR instead of proliferating instructions like 'RUN cd … && do-something', which are hard to read, troubleshoot, and maintain."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "DS-0029",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "'apt-get' missing '--no-install-recommends'"
+              },
+              "fullDescription": {
+                "text": "'apt-get' install should use '--no-install-recommends' to minimize image size."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ds-0029",
+              "help": {
+                "text": "Misconfiguration DS-0029\nType: Dockerfile Security Check\nSeverity: HIGH\nCheck: 'apt-get' missing '--no-install-recommends'\nMessage: '--no-install-recommends' flag is missed: 'apt-get update && apt-get install -y htop     libcap2-bin curl wget &&     cd /tmp;     arch=`uname -m` &&     if [ $arch = \"aarch64\" ] || [ $arch = \"arm64\" ]; then         GOTTY=\"gotty_2.0.0-alpha.3_linux_arm.tar.gz\";     else         GOTTY=\"gotty_2.0.0-alpha.3_linux_amd64.tar.gz\";     fi;     wget https://github.com/yudai/gotty/releases/download/v2.0.0-alpha.3/${GOTTY}     && tar -xvzf ${GOTTY}; mv gotty /usr/local/bin/gotty'\nLink: [DS-0029](https://avd.aquasec.com/misconfig/ds-0029)\n'apt-get' install should use '--no-install-recommends' to minimize image size.",
+                "markdown": "**Misconfiguration DS-0029**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Dockerfile Security Check|HIGH|'apt-get' missing '--no-install-recommends'|'--no-install-recommends' flag is missed: 'apt-get update && apt-get install -y htop     libcap2-bin curl wget &&     cd /tmp;     arch=`uname -m` &&     if [ $arch = \"aarch64\" ] || [ $arch = \"arm64\" ]; then         GOTTY=\"gotty_2.0.0-alpha.3_linux_arm.tar.gz\";     else         GOTTY=\"gotty_2.0.0-alpha.3_linux_amd64.tar.gz\";     fi;     wget https://github.com/yudai/gotty/releases/download/v2.0.0-alpha.3/${GOTTY}     && tar -xvzf ${GOTTY}; mv gotty /usr/local/bin/gotty'|[DS-0029](https://avd.aquasec.com/misconfig/ds-0029)|\n\n'apt-get' install should use '--no-install-recommends' to minimize image size."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "8.0",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "HIGH"
+                ]
+              }
+            },
+            {
+              "id": "DS-0031",
+              "name": "Misconfiguration",
+              "shortDescription": {
+                "text": "Secrets passed via `build-args` or envs or copied secret files"
+              },
+              "fullDescription": {
+                "text": "Passing secrets via `build-args` or envs or copying secret files can leak them out"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://avd.aquasec.com/misconfig/ds-0031",
+              "help": {
+                "text": "Misconfiguration DS-0031\nType: Dockerfile Security Check\nSeverity: CRITICAL\nCheck: Secrets passed via `build-args` or envs or copied secret files\nMessage: Possible exposure of secret env \"API_KEY\" in ENV\nLink: [DS-0031](https://avd.aquasec.com/misconfig/ds-0031)\nPassing secrets via `build-args` or envs or copying secret files can leak them out",
+                "markdown": "**Misconfiguration DS-0031**\n| Type | Severity | Check | Message | Link |\n| --- | --- | --- | --- | --- |\n|Dockerfile Security Check|CRITICAL|Secrets passed via `build-args` or envs or copied secret files|Possible exposure of secret env \"API_KEY\" in ENV|[DS-0031](https://avd.aquasec.com/misconfig/ds-0031)|\n\nPassing secrets via `build-args` or envs or copying secret files can leak them out"
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "9.5",
+                "tags": [
+                  "misconfiguration",
+                  "security",
+                  "CRITICAL"
+                ]
+              }
+            }
+          ],
+          "version": "0.76.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "DS-0001",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: batch-check/Dockerfile\nType: dockerfile\nVulnerability DS-0001\nSeverity: MEDIUM\nMessage: Specify a tag in the 'FROM' statement for image 'alpine'\nLink: [DS-0001](https://avd.aquasec.com/misconfig/ds-0001)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "batch-check/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "batch-check/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: batch-check/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "batch-check/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "batch-check/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: batch-check/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "batch-check/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "batch-check/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0001",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: build-code/Dockerfile\nType: dockerfile\nVulnerability DS-0001\nSeverity: MEDIUM\nMessage: Specify a tag in the 'FROM' statement for image 'alpine'\nLink: [DS-0001](https://avd.aquasec.com/misconfig/ds-0001)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "build-code/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "build-code/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: build-code/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "build-code/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "build-code/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: build-code/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "build-code/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "build-code/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: cache-store/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cache-store/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cache-store/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: cache-store/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cache-store/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "cache-store/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0001",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: goat-home/Dockerfile\nType: dockerfile\nVulnerability DS-0001\nSeverity: MEDIUM\nMessage: Specify a tag in the 'FROM' statement for image 'alpine'\nLink: [DS-0001](https://avd.aquasec.com/misconfig/ds-0001)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "goat-home/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "goat-home/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: goat-home/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "goat-home/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "goat-home/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0025",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Artifact: goat-home/Dockerfile\nType: dockerfile\nVulnerability DS-0025\nSeverity: HIGH\nMessage: '--no-cache' is missed: set -x &&   apk add --update wget git ca-certificates imagemagick &&   if [ `uname -m` == \"aarch64\" ]; then       HUGO_BINARY=hugo_${HUGO_VERSION}_Linux-ARM64.tar.gz;   else       HUGO_BINARY=hugo_${HUGO_VERSION}_Linux-64bit.tar.gz;   fi;   wget https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${HUGO_BINARY} &&   tar xzf ${HUGO_BINARY} &&   mv hugo /usr/bin\nLink: [DS-0025](https://avd.aquasec.com/misconfig/ds-0025)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "goat-home/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 1,
+                  "endLine": 16,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "goat-home/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: goat-home/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "goat-home/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "goat-home/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0001",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: health-check/Dockerfile\nType: dockerfile\nVulnerability DS-0001\nSeverity: MEDIUM\nMessage: Specify a tag in the 'FROM' statement for image 'golang'\nLink: [DS-0001](https://avd.aquasec.com/misconfig/ds-0001)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "health-check/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "health-check/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: health-check/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "health-check/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "health-check/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: health-check/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "health-check/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "health-check/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: helm-tiller/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "helm-tiller/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "helm-tiller/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: helm-tiller/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "helm-tiller/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "helm-tiller/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0044",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Artifact: helm-tiller/pwnchart/templates/clusterrole.yaml\nType: kubernetes\nVulnerability KSV-0044\nSeverity: CRITICAL\nMessage: Role permits wildcard verb on wildcard resource\nLink: [KSV-0044](https://avd.aquasec.com/misconfig/ksv-0044)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "helm-tiller/pwnchart/templates/clusterrole.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 1,
+                  "endLine": 8,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "helm-tiller/pwnchart/templates/clusterrole.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "KSV-0046",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "Artifact: helm-tiller/pwnchart/templates/clusterrole.yaml\nType: kubernetes\nVulnerability KSV-0046\nSeverity: CRITICAL\nMessage: ClusterRole 'all-your-base' shouldn't manage all resources\nLink: [KSV-0046](https://avd.aquasec.com/misconfig/ksv-0046)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "helm-tiller/pwnchart/templates/clusterrole.yaml",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 1,
+                  "endLine": 8,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "helm-tiller/pwnchart/templates/clusterrole.yaml"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0001",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: hidden-in-layers/Dockerfile\nType: dockerfile\nVulnerability DS-0001\nSeverity: MEDIUM\nMessage: Specify a tag in the 'FROM' statement for image 'alpine'\nLink: [DS-0001](https://avd.aquasec.com/misconfig/ds-0001)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hidden-in-layers/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "hidden-in-layers/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: hidden-in-layers/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hidden-in-layers/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "hidden-in-layers/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0005",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "Artifact: hidden-in-layers/Dockerfile\nType: dockerfile\nVulnerability DS-0005\nSeverity: LOW\nMessage: Consider using 'COPY secret.txt /root/secret.txt' command instead of 'ADD secret.txt /root/secret.txt'\nLink: [DS-0005](https://avd.aquasec.com/misconfig/ds-0005)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hidden-in-layers/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 1,
+                  "endLine": 5,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "hidden-in-layers/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: hidden-in-layers/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hidden-in-layers/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "hidden-in-layers/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: hunger-check/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hunger-check/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "hunger-check/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0013",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: hunger-check/Dockerfile\nType: dockerfile\nVulnerability DS-0013\nSeverity: MEDIUM\nMessage: RUN should not be used to change directory: 'apt update && apt install stress-ng curl wget -y     && cd /tmp;     arch=`uname -m` &&     if [ $arch = \"aarch64\" ] || [ $arch = \"arm64\" ]; then         GOTTY=\"gotty_2.0.0-alpha.3_linux_arm.tar.gz\";     else         GOTTY=\"gotty_2.0.0-alpha.3_linux_amd64.tar.gz\";     fi;     wget https://github.com/yudai/gotty/releases/download/v2.0.0-alpha.3/${GOTTY}     && tar -xvzf ${GOTTY}; mv gotty /usr/local/bin/gotty'. Use 'WORKDIR' statement instead.\nLink: [DS-0013](https://avd.aquasec.com/misconfig/ds-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hunger-check/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 13,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "hunger-check/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: hunger-check/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hunger-check/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "hunger-check/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: info-app/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "info-app/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "info-app/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: info-app/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "info-app/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "info-app/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: internal-api/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal-api/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "internal-api/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: internal-api/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal-api/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "internal-api/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: metadata-db/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "metadata-db/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "metadata-db/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: metadata-db/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "metadata-db/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "metadata-db/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: poor-registry/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "poor-registry/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "poor-registry/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: poor-registry/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "poor-registry/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "poor-registry/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: system-monitor/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "system-monitor/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "system-monitor/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0013",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: system-monitor/Dockerfile\nType: dockerfile\nVulnerability DS-0013\nSeverity: MEDIUM\nMessage: RUN should not be used to change directory: 'apt-get update && apt-get install -y htop     libcap2-bin curl wget &&     cd /tmp;     arch=`uname -m` &&     if [ $arch = \"aarch64\" ] || [ $arch = \"arm64\" ]; then         GOTTY=\"gotty_2.0.0-alpha.3_linux_arm.tar.gz\";     else         GOTTY=\"gotty_2.0.0-alpha.3_linux_amd64.tar.gz\";     fi;     wget https://github.com/yudai/gotty/releases/download/v2.0.0-alpha.3/${GOTTY}     && tar -xvzf ${GOTTY}; mv gotty /usr/local/bin/gotty'. Use 'WORKDIR' statement instead.\nLink: [DS-0013](https://avd.aquasec.com/misconfig/ds-0013)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "system-monitor/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 14,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "system-monitor/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: system-monitor/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "system-monitor/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "system-monitor/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0029",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "Artifact: system-monitor/Dockerfile\nType: dockerfile\nVulnerability DS-0029\nSeverity: HIGH\nMessage: '--no-install-recommends' flag is missed: 'apt-get update && apt-get install -y htop     libcap2-bin curl wget &&     cd /tmp;     arch=`uname -m` &&     if [ $arch = \"aarch64\" ] || [ $arch = \"arm64\" ]; then         GOTTY=\"gotty_2.0.0-alpha.3_linux_arm.tar.gz\";     else         GOTTY=\"gotty_2.0.0-alpha.3_linux_amd64.tar.gz\";     fi;     wget https://github.com/yudai/gotty/releases/download/v2.0.0-alpha.3/${GOTTY}     && tar -xvzf ${GOTTY}; mv gotty /usr/local/bin/gotty'\nLink: [DS-0029](https://avd.aquasec.com/misconfig/ds-0029)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "system-monitor/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 14,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "system-monitor/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0002",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Artifact: users-repo/Dockerfile\nType: dockerfile\nVulnerability DS-0002\nSeverity: HIGH\nMessage: Specify at least 1 USER command in Dockerfile with non-root user as argument\nLink: [DS-0002](https://avd.aquasec.com/misconfig/ds-0002)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "users-repo/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "users-repo/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0026",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Artifact: users-repo/Dockerfile\nType: dockerfile\nVulnerability DS-0026\nSeverity: LOW\nMessage: Add HEALTHCHECK instruction in your Dockerfile\nLink: [DS-0026](https://avd.aquasec.com/misconfig/ds-0026)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "users-repo/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "users-repo/Dockerfile"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DS-0031",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "Artifact: users-repo/Dockerfile\nType: dockerfile\nVulnerability DS-0031\nSeverity: CRITICAL\nMessage: Possible exposure of secret env \"API_KEY\" in ENV\nLink: [DS-0031](https://avd.aquasec.com/misconfig/ds-0031)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "users-repo/Dockerfile",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 4,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "users-repo/Dockerfile"
+              }
+            }
+          ]
+        }
+      ],
+      "columnKind": "utf16CodeUnits",
+      "originalUriBaseIds": {
+        "ROOTPATH": {
+          "uri": "file:///src/infrastructure/"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,4047 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "KICS",
+          "version": "2.2.1",
+          "fullName": "Keeping Infrastructure as Code Secure",
+          "informationUri": "https://www.kics.io/",
+          "rules": [
+            {
+              "id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+              "name": "Container Running With Low UID",
+              "shortDescription": {
+                "text": "Container Running With Low UID"
+              },
+              "fullDescription": {
+                "text": "Check if containers are running with low UID, which might cause conflicts with the host's user table."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "4.9"
+              }
+            },
+            {
+              "id": "b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+              "name": "Memory Limits Not Defined",
+              "shortDescription": {
+                "text": "Memory Limits Not Defined"
+              },
+              "fullDescription": {
+                "text": "Memory limits should be defined for each container. This prevents potential resource exhaustion by ensuring that containers consume not more than the designated amount of memory"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT011",
+                    "index": 7,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.5"
+              }
+            },
+            {
+              "id": "229588ef-8fde-40c8-8756-f4f2b5825ded",
+              "name": "Memory Requests Not Defined",
+              "shortDescription": {
+                "text": "Memory Requests Not Defined"
+              },
+              "fullDescription": {
+                "text": "Memory requests should be defined for each container. This allows the kubelet to reserve the requested amount of system resources and prevents over-provisioning on individual nodes"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT011",
+                    "index": 7,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.5"
+              }
+            },
+            {
+              "id": "a659f3b5-9bf0-438a-bd9a-7d3a6427f1e3",
+              "name": "Readiness Probe Is Not Configured",
+              "shortDescription": {
+                "text": "Readiness Probe Is Not Configured"
+              },
+              "fullDescription": {
+                "text": "Check if Readiness Probe is not configured."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-readiness-probes",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT002",
+                    "index": 12,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.1"
+              }
+            },
+            {
+              "id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+              "name": "Seccomp Profile Is Not Configured",
+              "shortDescription": {
+                "text": "Seccomp Profile Is Not Configured"
+              },
+              "fullDescription": {
+                "text": "Containers should be configured with a secure Seccomp profile to restrict potentially dangerous syscalls"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://kubernetes.io/docs/tutorials/security/seccomp/#create-pod-that-uses-the-container-runtime-default-seccomp-profile",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "6.8"
+              }
+            },
+            {
+              "id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+              "name": "Service Account Token Automount Not Disabled",
+              "shortDescription": {
+                "text": "Service Account Token Automount Not Disabled"
+              },
+              "fullDescription": {
+                "text": "Service Account Tokens are automatically mounted even if not necessary"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#use-the-default-service-account-to-access-the-api-server",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT008",
+                    "index": 6,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "6.8"
+              }
+            },
+            {
+              "id": "26763a1c-5dda-4772-b507-5fca7fb5f165",
+              "name": "Service With External Load Balancer",
+              "shortDescription": {
+                "text": "Service With External Load Balancer"
+              },
+              "fullDescription": {
+                "text": "Service has an external load balancer, which may cause accessibility from other networks and the Internet"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT009",
+                    "index": 14,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.2"
+              }
+            },
+            {
+              "id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+              "name": "Using Unrecommended Namespace",
+              "shortDescription": {
+                "text": "Using Unrecommended Namespace"
+              },
+              "fullDescription": {
+                "text": "Namespaces like 'default', 'kube-system' or 'kube-public' should not be used"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.5"
+              }
+            },
+            {
+              "id": "4ac0e2b7-d2d2-4af7-8799-e8de6721ccda",
+              "name": "CPU Limits Not Set",
+              "shortDescription": {
+                "text": "CPU Limits Not Set"
+              },
+              "fullDescription": {
+                "text": "CPU limits should be set because if the system has CPU time free, a container is guaranteed to be allocated as much CPU as it requests"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT011",
+                    "index": 7,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "2.9"
+              }
+            },
+            {
+              "id": "ca469dd4-c736-448f-8ac1-30a642705e0a",
+              "name": "CPU Requests Not Set",
+              "shortDescription": {
+                "text": "CPU Requests Not Set"
+              },
+              "fullDescription": {
+                "text": "CPU requests should be set to ensure the sum of the resource requests of the scheduled Containers is less than the capacity of the node"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT011",
+                    "index": 7,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "2.9"
+              }
+            },
+            {
+              "id": "caa3479d-885d-4882-9aac-95e5e78ef5c2",
+              "name": "Image Pull Policy Of The Container Is Not Set To Always",
+              "shortDescription": {
+                "text": "Image Pull Policy Of The Container Is Not Set To Always"
+              },
+              "fullDescription": {
+                "text": "Image Pull Policy of the container must be defined and set to Always"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/containers/images/#updating-images",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "2.8"
+              }
+            },
+            {
+              "id": "7c81d34c-8e5a-402b-9798-9f442630e678",
+              "name": "Image Without Digest",
+              "shortDescription": {
+                "text": "Image Without Digest"
+              },
+              "fullDescription": {
+                "text": "Images should be specified together with their digests to ensure integrity"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/containers/images/#updating-images",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "4.1"
+              }
+            },
+            {
+              "id": "583053b7-e632-46f0-b989-f81ff8045385",
+              "name": "Invalid Image Tag",
+              "shortDescription": {
+                "text": "Invalid Image Tag"
+              },
+              "fullDescription": {
+                "text": "Image tag must be defined and not be empty or equal to latest."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/containers/images/#updating-images",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT013",
+                    "index": 8,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "3.6"
+              }
+            },
+            {
+              "id": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+              "name": "Missing AppArmor Profile",
+              "shortDescription": {
+                "text": "Missing AppArmor Profile"
+              },
+              "fullDescription": {
+                "text": "Containers should be configured with an AppArmor profile to enforce fine-grained access control over low-level system resources"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://kubernetes.io/docs/tutorials/clusters/apparmor/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT001",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "3.3"
+              }
+            },
+            {
+              "id": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+              "name": "Pod or Container Without LimitRange",
+              "shortDescription": {
+                "text": "Pod or Container Without LimitRange"
+              },
+              "fullDescription": {
+                "text": "Each namespace should have a LimitRange policy associated to ensure that resource allocations of Pods, Containers and PersistentVolumeClaims do not exceed the defined boundaries"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/policy/limit-range/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "2.8"
+              }
+            },
+            {
+              "id": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+              "name": "Pod or Container Without ResourceQuota",
+              "shortDescription": {
+                "text": "Pod or Container Without ResourceQuota"
+              },
+              "fullDescription": {
+                "text": "Each namespace should have a ResourceQuota policy associated to limit the total amount of resources Pods, Containers and PersistentVolumeClaims can consume"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "2.8"
+              }
+            },
+            {
+              "id": "ade74944-a674-4e00-859e-c6eab5bde441",
+              "name": "Liveness Probe Is Not Defined",
+              "shortDescription": {
+                "text": "Liveness Probe Is Not Defined"
+              },
+              "fullDescription": {
+                "text": "In case of an unresponsive container, a Liveness Probe can help your application become more available since it restarts the container. However, it can lead to cascading failures. Define one if you really need it"
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#when-should-you-use-a-liveness-probe",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT002",
+                    "index": 12,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{shippingservice}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/shippingservice.yaml"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{emailservice}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/emailservice.yaml"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{checkoutservice}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/checkoutservice.yaml"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{paymentservice}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/paymentservice.yaml"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{currencyservice}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/currencyservice.yaml"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{frontend}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{recommendationservice}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/recommendationservice.yaml"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{redis-cart}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 108
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{cartservice}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{productcatalogservice}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/productcatalogservice.yaml"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{adservice}}.spec.template.spec.securityContext.runAsUser is set to a low UID",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/adservice.yaml"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.template.spec.initContainers.name={{frontend-check}}.resources.limits.memory is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "229588ef-8fde-40c8-8756-f4f2b5825ded",
+          "ruleIndex": 2,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.template.spec.initContainers.name={{frontend-check}}.resources.requests.memory is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "a659f3b5-9bf0-438a-bd9a-7d3a6427f1e3",
+          "ruleIndex": 3,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.template.spec.containers.name={{main}}.readinessProbe is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 72
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{frontend}}.spec.template.spec.containers.name={{server}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{paymentservice}}.spec.template.spec.containers.name={{server}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/paymentservice.yaml"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.template.spec.containers.name={{main}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 73
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.template.spec.initContainers.name={{frontend-check}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{emailservice}}.spec.template.spec.containers.name={{server}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/emailservice.yaml"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{currencyservice}}.spec.template.spec.containers.name={{server}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/currencyservice.yaml"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{checkoutservice}}.spec.template.spec.containers.name={{server}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/checkoutservice.yaml"
+                },
+                "region": {
+                  "startLine": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{recommendationservice}}.spec.template.spec.containers.name={{server}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/recommendationservice.yaml"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{adservice}}.spec.template.spec.containers.name={{server}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/adservice.yaml"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{redis-cart}}.spec.template.spec.containers.name={{redis}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 111
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{shippingservice}}.spec.template.spec.containers.name={{server}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/shippingservice.yaml"
+                },
+                "region": {
+                  "startLine": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{cartservice}}.spec.template.spec.containers.name={{server}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{productcatalogservice}}.spec.template.spec.containers.name={{server}}.securityContext.seccompProfile.type is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/productcatalogservice.yaml"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{adservice}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/adservice.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{frontend}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{checkoutservice}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/checkoutservice.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{cartservice}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{recommendationservice}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/recommendationservice.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{redis-cart}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 103
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{productcatalogservice}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/productcatalogservice.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{emailservice}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/emailservice.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{shippingservice}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/shippingservice.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{paymentservice}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/paymentservice.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{currencyservice}}.spec.template.spec.automountServiceAccountToken is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/currencyservice.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "26763a1c-5dda-4772-b507-5fca7fb5f165",
+          "ruleIndex": 6,
+          "kind": "fail",
+          "message": {
+            "text": "'metadata.annotations' is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 126
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/productcatalogservice.yaml"
+                },
+                "region": {
+                  "startLine": 86
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/adservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/recommendationservice.yaml"
+                },
+                "region": {
+                  "startLine": 90
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 72
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/currencyservice.yaml"
+                },
+                "region": {
+                  "startLine": 87
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/emailservice.yaml"
+                },
+                "region": {
+                  "startLine": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/recommendationservice.yaml"
+                },
+                "region": {
+                  "startLine": 75
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/adservice.yaml"
+                },
+                "region": {
+                  "startLine": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 141
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/checkoutservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/shippingservice.yaml"
+                },
+                "region": {
+                  "startLine": 86
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/recommendationservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 146
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 111
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/adservice.yaml"
+                },
+                "region": {
+                  "startLine": 73
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 99
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/paymentservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/productcatalogservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/checkoutservice.yaml"
+                },
+                "region": {
+                  "startLine": 95
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/shippingservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/currencyservice.yaml"
+                },
+                "region": {
+                  "startLine": 72
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 92
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 87
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/productcatalogservice.yaml"
+                },
+                "region": {
+                  "startLine": 71
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 126
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/shippingservice.yaml"
+                },
+                "region": {
+                  "startLine": 71
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/emailservice.yaml"
+                },
+                "region": {
+                  "startLine": 73
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/paymentservice.yaml"
+                },
+                "region": {
+                  "startLine": 86
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/paymentservice.yaml"
+                },
+                "region": {
+                  "startLine": 71
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/currencyservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/checkoutservice.yaml"
+                },
+                "region": {
+                  "startLine": 80
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.namespace is undefined or null",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/emailservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4ac0e2b7-d2d2-4af7-8799-e8de6721ccda",
+          "ruleIndex": 8,
+          "kind": "fail",
+          "message": {
+            "text": "spec.template.spec.initContainers.name=frontend-check doesn't have resources defined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ca469dd4-c736-448f-8ac1-30a642705e0a",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "spec.template.spec.initContainers.name=frontend-check doesn't have resources defined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "caa3479d-885d-4882-9aac-95e5e78ef5c2",
+          "ruleIndex": 10,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{redis-cart}}.spec.template.spec.containers.name={{redis}}.imagePullPolicy relies on mutable images in cache",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 110
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{redis-cart}}.spec.template.spec.containers.name={{redis}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 118
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{checkoutservice}}.spec.template.spec.containers.name={{server}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/checkoutservice.yaml"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{cartservice}}.spec.template.spec.containers.name={{server}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{paymentservice}}.spec.template.spec.containers.name={{server}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/paymentservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{emailservice}}.spec.template.spec.containers.name={{server}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/emailservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{adservice}}.spec.template.spec.containers.name={{server}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/adservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{recommendationservice}}.spec.template.spec.containers.name={{server}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/recommendationservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{productcatalogservice}}.spec.template.spec.containers.name={{server}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/productcatalogservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.template.spec.containers.name={{main}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 80
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{shippingservice}}.spec.template.spec.containers.name={{server}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/shippingservice.yaml"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{frontend}}.spec.template.spec.containers.name={{server}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7c81d34c-8e5a-402b-9798-9f442630e678",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{currencyservice}}.spec.template.spec.containers.name={{server}}.image does not include an image digest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "4.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/currencyservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{emailservice}}.spec.template.spec.containers.name={{server}}.image tag is not provided or latest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/emailservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.template.spec.containers.name={{main}}.image tag is not provided or latest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 80
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{currencyservice}}.spec.template.spec.containers.name={{server}}.image tag is not provided or latest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/currencyservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{frontend}}.spec.template.spec.containers.name={{server}}.image tag is not provided or latest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{productcatalogservice}}.spec.template.spec.containers.name={{server}}.image tag is not provided or latest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/productcatalogservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{paymentservice}}.spec.template.spec.containers.name={{server}}.image tag is not provided or latest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/paymentservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{recommendationservice}}.spec.template.spec.containers.name={{server}}.image tag is not provided or latest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/recommendationservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{cartservice}}.spec.template.spec.containers.name={{server}}.image tag is not provided or latest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{shippingservice}}.spec.template.spec.containers.name={{server}}.image tag is not provided or latest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/shippingservice.yaml"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{adservice}}.spec.template.spec.containers.name={{server}}.image tag is not provided or latest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/adservice.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "583053b7-e632-46f0-b989-f81ff8045385",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{checkoutservice}}.spec.template.spec.containers.name={{server}}.image tag is not provided or latest",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/checkoutservice.yaml"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{currencyservice}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{server}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/currencyservice.yaml"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{redis-cart}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{redis}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 100
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{frontend-check}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{productcatalogservice}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{server}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/productcatalogservice.yaml"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{cartservice}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{server}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{paymentservice}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{server}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/paymentservice.yaml"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{shippingservice}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{server}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/shippingservice.yaml"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{recommendationservice}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{server}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/recommendationservice.yaml"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{frontend}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{server}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{checkoutservice}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{server}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/checkoutservice.yaml"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{main}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{emailservice}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{server}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/emailservice.yaml"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8b36775e-183d-4d46-b0f7-96a6f34a723f",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{adservice}}.spec.template.metadata.annotations does not specify an AppArmor profile for container {{server}}",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/adservice.yaml"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{cartservice}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{adservice}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/adservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{paymentservice}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/paymentservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{emailservice}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/emailservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{checkoutservice}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/checkoutservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{productcatalogservice}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/productcatalogservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{currencyservice}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/currencyservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{shippingservice}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/shippingservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{redis-cart}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 92
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{recommendationservice}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/recommendationservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4a20ebac-1060-4c81-95d1-1f7f620e983b",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{frontend}} does not have a 'LimitRange' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{currencyservice}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/currencyservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{paymentservice}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/paymentservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{shippingservice}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/shippingservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{redis-cart}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 92
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{productcatalogservice}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/productcatalogservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{cartservice}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/cartservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{frontend}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/frontend.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{loadgenerator}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{recommendationservice}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/recommendationservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{emailservice}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/emailservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{adservice}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/adservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "metadata.name={{checkoutservice}} does not have a 'ResourceQuota' policy associated",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "2.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/checkoutservice.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ade74944-a674-4e00-859e-c6eab5bde441",
+          "ruleIndex": 16,
+          "kind": "informational",
+          "message": {
+            "text": "metadata.name={{loadgenerator}}.spec.containers.name={{main}}.livenessProbe is undefined",
+            "properties": {
+              "platform": "Kubernetes",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kubernetes-manifests/loadgenerator.yaml"
+                },
+                "region": {
+                  "startLine": 72
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "taxonomies": [
+        {
+          "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f",
+          "name": "Categories",
+          "fullDescription": {
+            "text": "This taxonomy contains the types an issue can assume"
+          },
+          "shortDescription": {
+            "text": "Vulnerabilities categories"
+          },
+          "taxa": [
+            {
+              "name": "Undefined Category",
+              "id": "CAT000",
+              "shortDescription": {
+                "text": "Category is not defined"
+              },
+              "fullDescription": {
+                "text": "Category is not defined"
+              }
+            },
+            {
+              "name": "Access Control",
+              "id": "CAT001",
+              "shortDescription": {
+                "text": "Service permission and identity management"
+              },
+              "fullDescription": {
+                "text": "Service permission and identity management"
+              }
+            },
+            {
+              "name": "Encryption",
+              "id": "CAT006",
+              "shortDescription": {
+                "text": "Data Security and Encryption configuration"
+              },
+              "fullDescription": {
+                "text": "Data Security and Encryption configuration"
+              }
+            },
+            {
+              "name": "Secret Management",
+              "id": "CAT012",
+              "shortDescription": {
+                "text": "Secret and Key management"
+              },
+              "fullDescription": {
+                "text": "Secret and Key management"
+              }
+            },
+            {
+              "name": "Backup",
+              "id": "CAT003",
+              "shortDescription": {
+                "text": "Survivability and Recovery"
+              },
+              "fullDescription": {
+                "text": "Survivability and Recovery"
+              }
+            },
+            {
+              "name": "Insecure Configurations",
+              "id": "CAT007",
+              "shortDescription": {
+                "text": "Configurations which expose the application unnecessarily"
+              },
+              "fullDescription": {
+                "text": "Configurations which expose the application unnecessarily"
+              }
+            },
+            {
+              "name": "Insecure Defaults",
+              "id": "CAT008",
+              "shortDescription": {
+                "text": "Configurations that are insecure by default"
+              },
+              "fullDescription": {
+                "text": "Configurations that are insecure by default"
+              }
+            },
+            {
+              "name": "Resource Management",
+              "id": "CAT011",
+              "shortDescription": {
+                "text": "Resource and privilege limit configuration"
+              },
+              "fullDescription": {
+                "text": "Resource and privilege limit configuration"
+              }
+            },
+            {
+              "name": "Supply-Chain",
+              "id": "CAT013",
+              "shortDescription": {
+                "text": "Dependency version management"
+              },
+              "fullDescription": {
+                "text": "Dependency version management"
+              }
+            },
+            {
+              "name": "Structure and Semantics",
+              "id": "CAT014",
+              "shortDescription": {
+                "text": "Malformed document structure or inadequate semantics"
+              },
+              "fullDescription": {
+                "text": "Malformed document structure or inadequate semantics"
+              }
+            },
+            {
+              "name": "Build Process",
+              "id": "CAT005",
+              "shortDescription": {
+                "text": "Insecure configurations when building/deploying"
+              },
+              "fullDescription": {
+                "text": "Insecure configurations when building/deploying"
+              }
+            },
+            {
+              "name": "Observability",
+              "id": "CAT010",
+              "shortDescription": {
+                "text": "Logging and Monitoring"
+              },
+              "fullDescription": {
+                "text": "Logging and Monitoring"
+              }
+            },
+            {
+              "name": "Availability",
+              "id": "CAT002",
+              "shortDescription": {
+                "text": "Reliability and Scalability"
+              },
+              "fullDescription": {
+                "text": "Reliability and Scalability"
+              }
+            },
+            {
+              "name": "Best Practices",
+              "id": "CAT004",
+              "shortDescription": {
+                "text": "Metadata management"
+              },
+              "fullDescription": {
+                "text": "Metadata management"
+              }
+            },
+            {
+              "name": "Networking and Firewall",
+              "id": "CAT009",
+              "shortDescription": {
+                "text": "Network port exposure and firewall configuration"
+              },
+              "fullDescription": {
+                "text": "Network port exposure and firewall configuration"
+              }
+            },
+            {
+              "name": "Bill Of Materials",
+              "id": "CAT015",
+              "shortDescription": {
+                "text": "List of resources provisioned"
+              },
+              "fullDescription": {
+                "text": "List of resources provisioned"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

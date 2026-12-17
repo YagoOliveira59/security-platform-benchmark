@@ -1,0 +1,958 @@
+{
+  "project": "nodegoat",
+  "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+  "suite": "app",
+  "generatedOn": "2026-12-17",
+  "engine": {
+    "commit": "5b75030",
+    "sae": "1.0.0",
+    "rulesets": {
+      "ruleset-baseline": "0.8.0",
+      "ruleset-session-token": "0.8.0",
+      "ruleset-access-control": "0.3.0",
+      "ruleset-business-logic": "0.1.0",
+      "ruleset-monitoring": "0.1.0",
+      "ruleset-pipeline-observability": "0.4.0",
+      "ruleset-secrets-crypto": "0.4.0",
+      "ruleset-iac": "0.3.0"
+    },
+    "run": "default plugins and every static rule pack, as measure-recall.ts runs them (ruleset-sarif left out)"
+  },
+  "silentZeros": [],
+  "assessments": [
+    {
+      "controlId": "FRONTEND-001",
+      "status": "AUSENTE",
+      "severity": "MEDIA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-FRONTEND-001",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-FRONTEND-001' failed because required capabilities (middleware_helmet) were not found."
+      }
+    },
+    {
+      "controlId": "INFRA-002",
+      "status": "PARCIAL",
+      "severity": "ALTA",
+      "aggregateConfidence": 0.925,
+      "explanation": {
+        "appliedRule": "RULE-INFRA-002",
+        "contributingEvidences": [
+          {
+            "id": "e975bb8e-61a0-4d3c-84e7-531d6fea8466",
+            "source": "docker-detector",
+            "location": "Dockerfile:17",
+            "type": "Infrastructure",
+            "capability": "container_user",
+            "confidence": 1,
+            "metadata": {
+              "user": "$USER"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "c9c92fd5-49d1-4e32-a6e8-83f13e1949bc",
+            "source": "web-hardening-detector",
+            "location": "(project-wide)",
+            "type": "Configuration",
+            "capability": "web_server_hardening",
+            "confidence": 0.85,
+            "metadata": {
+              "directoryListings": 0,
+              "listingLocations": [],
+              "poweredByExposed": true
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-INFRA-002'. Quality issues found: The Express app still sends \"X-Powered-By: Express\": the framework banner tells an attacker what to look for. (Confidence: 92.5%)"
+      }
+    },
+    {
+      "controlId": "AUTH-001",
+      "status": "AUSENTE",
+      "severity": "ALTA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-AUTH-001",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-AUTH-001' failed because required capabilities (risk_cors_cookie_auth) were not found."
+      }
+    },
+    {
+      "controlId": "API-001",
+      "status": "NAO_APLICAVEL",
+      "aggregateConfidence": 0.9166666666666666,
+      "explanation": {
+        "appliedRule": "RULE-API-001",
+        "contributingEvidences": [
+          {
+            "id": "11a31385-f6db-4d17-becd-bc866b8000b9",
+            "source": "route-inventory-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "route_inventory",
+            "confidence": 0.9,
+            "metadata": {
+              "framework": "express",
+              "routeCount": 2,
+              "dynamicPaths": 1,
+              "unmountedRouterRoutes": 2,
+              "coverage": {
+                "rateLimit": {
+                  "total": 2,
+                  "covered": 0,
+                  "uncovered": 2,
+                  "uncoveredRoutes": [
+                    "GET / (app/routes/tutorial.js:8)",
+                    "GET (dynamic) (app/routes/tutorial.js:31)"
+                  ]
+                },
+                "validation": {
+                  "total": 0,
+                  "covered": 0,
+                  "uncovered": 0,
+                  "uncoveredRoutes": []
+                },
+                "authentication": {
+                  "total": 2,
+                  "covered": 0,
+                  "uncovered": 2,
+                  "uncoveredRoutes": [
+                    "GET / (app/routes/tutorial.js:8)",
+                    "GET (dynamic) (app/routes/tutorial.js:31)"
+                  ]
+                },
+                "roleGuard": {
+                  "total": 2,
+                  "covered": 0,
+                  "uncovered": 2,
+                  "uncoveredRoutes": [
+                    "GET / (app/routes/tutorial.js:8)",
+                    "GET (dynamic) (app/routes/tutorial.js:31)"
+                  ]
+                }
+              },
+              "routes": [
+                {
+                  "method": "get",
+                  "path": "/",
+                  "location": "app/routes/tutorial.js:8",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                },
+                {
+                  "method": "get",
+                  "path": "(dynamic)",
+                  "location": "app/routes/tutorial.js:31",
+                  "authorization": "undetermined",
+                  "authenticated": false,
+                  "roleGuarded": false,
+                  "rateLimited": false,
+                  "readsInput": false,
+                  "sendsJson": false,
+                  "validated": false
+                }
+              ]
+            },
+            "origin": "code"
+          },
+          {
+            "id": "6953dc14-e5d1-48e8-a650-16101123210a",
+            "source": "http-surface-detector",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "json_response_usage",
+            "confidence": 0.85,
+            "metadata": {
+              "calls": 0,
+              "locations": []
+            },
+            "origin": "code"
+          },
+          {
+            "id": "fa4f6f73-4b94-44b6-9b1e-48a55b8f3c61",
+            "source": "manifest-plugin",
+            "location": "package.json",
+            "type": "Infrastructure",
+            "capability": "declared_dependencies",
+            "confidence": 1,
+            "metadata": {
+              "manifestFound": true,
+              "jwtLibraries": [],
+              "jwtLibraryCount": 0,
+              "corsLibraries": [],
+              "corsLibraryCount": 0,
+              "apiLibraries": [],
+              "apiLibraryCount": 0,
+              "jsonwebtokenVersion": null,
+              "jsonwebtokenVersionSource": null,
+              "passportJwtJsonwebtokenVersion": null
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Rule 'RULE-API-001' does not apply: The project serves Express routes, but none sends a JSON body and no API library or framework (GraphQL, tRPC, REST generator, Nest, Fastify, Koa) is declared: there is no machine-facing API to describe with a contract or to version."
+      }
+    },
+    {
+      "controlId": "FRONTEND-002",
+      "status": "NAO_APLICAVEL",
+      "aggregateConfidence": 0.925,
+      "explanation": {
+        "appliedRule": "RULE-FRONTEND-002",
+        "contributingEvidences": [
+          {
+            "id": "fa4f6f73-4b94-44b6-9b1e-48a55b8f3c61",
+            "source": "manifest-plugin",
+            "location": "package.json",
+            "type": "Infrastructure",
+            "capability": "declared_dependencies",
+            "confidence": 1,
+            "metadata": {
+              "manifestFound": true,
+              "jwtLibraries": [],
+              "jwtLibraryCount": 0,
+              "corsLibraries": [],
+              "corsLibraryCount": 0,
+              "apiLibraries": [],
+              "apiLibraryCount": 0,
+              "jsonwebtokenVersion": null,
+              "jsonwebtokenVersionSource": null,
+              "passportJwtJsonwebtokenVersion": null
+            },
+            "origin": "code"
+          },
+          {
+            "id": "bd26a5e4-4037-4f09-99c8-1e63bb89870b",
+            "source": "http-surface-detector",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "cors_usage",
+            "confidence": 0.85,
+            "metadata": {
+              "corsCalls": 0,
+              "allowHeaderWrites": 0,
+              "locations": []
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Rule 'RULE-FRONTEND-002' does not apply: No CORS library is declared and no code writes an Access-Control-Allow-* header: cross-origin reads stay blocked by the browser's same-origin policy. A CORS header added outside the code (reverse proxy, API gateway) is not seen."
+      }
+    },
+    {
+      "controlId": "API-002",
+      "status": "AUSENTE",
+      "severity": "MEDIA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-API-002",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-API-002' failed because required capabilities (middleware_rate_limit, route_inventory) were not found."
+      }
+    },
+    {
+      "controlId": "CRYPTO-003",
+      "status": "AUSENTE",
+      "severity": "MEDIA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-CRYPTO-003",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-CRYPTO-003' failed because required capabilities (middleware_helmet) were not found."
+      }
+    },
+    {
+      "controlId": "AUTH-002",
+      "status": "AUSENTE",
+      "severity": "ALTA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-AUTH-002",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-AUTH-002' failed because required capabilities (mfa_library_used) were not found."
+      }
+    },
+    {
+      "controlId": "AUTH-003",
+      "status": "AUSENTE",
+      "severity": "MEDIA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-AUTH-003",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-AUTH-003' failed because required capabilities (sso_library_used) were not found."
+      }
+    },
+    {
+      "controlId": "AUTH-004",
+      "status": "AUSENTE",
+      "severity": "MEDIA",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-AUTH-004",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-AUTH-004' failed because required capabilities (m2m_auth_library_used) were not found."
+      }
+    },
+    {
+      "controlId": "FRONTEND-003",
+      "status": "PARCIAL",
+      "severity": "ALTA",
+      "aggregateConfidence": 0.925,
+      "explanation": {
+        "appliedRule": "RULE-FRONTEND-003",
+        "contributingEvidences": [
+          {
+            "id": "4590a259-d1d0-4344-82d1-1bf6c1000d72",
+            "source": "frontend-storage-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "client_storage_token_risk",
+            "confidence": 1,
+            "metadata": {
+              "violationFound": false,
+              "occurrences": []
+            },
+            "origin": "code"
+          },
+          {
+            "id": "5897d53f-92df-468b-881b-9f55fb345620",
+            "source": "frontend-storage-plugin",
+            "location": "config/env/development.js:11",
+            "type": "Behavior",
+            "capability": "external_script_integrity",
+            "confidence": 0.85,
+            "metadata": {
+              "externalScripts": 1,
+              "withoutIntegrity": 1,
+              "occurrences": [
+                {
+                  "location": "config/env/development.js:11",
+                  "src": "http://",
+                  "integrity": false
+                }
+              ]
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-FRONTEND-003'. Quality issues found: A script is loaded from another origin without an integrity attribute (Subresource Integrity): whoever controls that origin, or the network path to it, runs code in the page. (Confidence: 92.5%)"
+      }
+    },
+    {
+      "controlId": "INPUT-VALIDATION-001",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-INPUT-VALIDATION-001",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-INPUT-VALIDATION-001' failed because required capabilities (validation_schema, route_inventory) were not found."
+      }
+    },
+    {
+      "controlId": "SESSION-002",
+      "status": "PARCIAL",
+      "aggregateConfidence": 0.95,
+      "explanation": {
+        "appliedRule": "RULE-SESSION-002",
+        "contributingEvidences": [
+          {
+            "id": "c2d8e1b5-a0e5-4940-a51b-6f7670773a18",
+            "source": "CORR-SESSION-COOKIE",
+            "location": "server.js:78",
+            "type": "Configuration",
+            "capability": "session_cookie_protection",
+            "confidence": 0.95,
+            "metadata": {
+              "mechanism": "express-session",
+              "httpOnly": true,
+              "secure": false,
+              "protectionsSet": 1,
+              "correlationRule": "CORR-SESSION-COOKIE"
+            },
+            "derivedFrom": [
+              "eceeb42c-77fc-4c3a-8828-646489473b49"
+            ],
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-SESSION-002'. Quality issues found: Session cookie missing \"secure: true\" — cookie can be sent over unencrypted HTTP. (Confidence: 95.0%)"
+      }
+    },
+    {
+      "controlId": "TOKEN-001",
+      "status": "NAO_APLICAVEL",
+      "aggregateConfidence": 0.95,
+      "explanation": {
+        "appliedRule": "RULE-TOKEN-001",
+        "contributingEvidences": [
+          {
+            "id": "fa4f6f73-4b94-44b6-9b1e-48a55b8f3c61",
+            "source": "manifest-plugin",
+            "location": "package.json",
+            "type": "Infrastructure",
+            "capability": "declared_dependencies",
+            "confidence": 1,
+            "metadata": {
+              "manifestFound": true,
+              "jwtLibraries": [],
+              "jwtLibraryCount": 0,
+              "corsLibraries": [],
+              "corsLibraryCount": 0,
+              "apiLibraries": [],
+              "apiLibraryCount": 0,
+              "jsonwebtokenVersion": null,
+              "jsonwebtokenVersionSource": null,
+              "passportJwtJsonwebtokenVersion": null
+            },
+            "origin": "code"
+          },
+          {
+            "id": "308f4900-099c-400a-b9fa-d088f4e52fce",
+            "source": "jwt-detector",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "jwt_usage",
+            "confidence": 0.9,
+            "metadata": {
+              "calls": 0,
+              "locations": []
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Rule 'RULE-TOKEN-001' does not apply: No JWT library is declared in package.json and no JWT is signed or verified in the code: the application issues no JWTs. Opaque tokens (random API keys or session ids) are outside what this rule reads."
+      }
+    },
+    {
+      "controlId": "TOKEN-002",
+      "status": "NAO_APLICAVEL",
+      "aggregateConfidence": 0.95,
+      "explanation": {
+        "appliedRule": "RULE-TOKEN-002",
+        "contributingEvidences": [
+          {
+            "id": "fa4f6f73-4b94-44b6-9b1e-48a55b8f3c61",
+            "source": "manifest-plugin",
+            "location": "package.json",
+            "type": "Infrastructure",
+            "capability": "declared_dependencies",
+            "confidence": 1,
+            "metadata": {
+              "manifestFound": true,
+              "jwtLibraries": [],
+              "jwtLibraryCount": 0,
+              "corsLibraries": [],
+              "corsLibraryCount": 0,
+              "apiLibraries": [],
+              "apiLibraryCount": 0,
+              "jsonwebtokenVersion": null,
+              "jsonwebtokenVersionSource": null,
+              "passportJwtJsonwebtokenVersion": null
+            },
+            "origin": "code"
+          },
+          {
+            "id": "308f4900-099c-400a-b9fa-d088f4e52fce",
+            "source": "jwt-detector",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "jwt_usage",
+            "confidence": 0.9,
+            "metadata": {
+              "calls": 0,
+              "locations": []
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Rule 'RULE-TOKEN-002' does not apply: No JWT library is declared in package.json and no JWT is signed or verified in the code: the application issues no JWTs. Opaque tokens (random API keys or session ids) are outside what this rule reads."
+      }
+    },
+    {
+      "controlId": "FRONTEND-004",
+      "status": "PARCIAL",
+      "aggregateConfidence": 0.95,
+      "explanation": {
+        "appliedRule": "RULE-FRONTEND-004",
+        "contributingEvidences": [
+          {
+            "id": "eceeb42c-77fc-4c3a-8828-646489473b49",
+            "source": "middleware-detector",
+            "location": "server.js:78",
+            "type": "Behavior",
+            "capability": "middleware_session",
+            "confidence": 0.95,
+            "metadata": {
+              "moduleName": "express-session",
+              "astNode": "CallExpression",
+              "config": {
+                "secret": "__IDENTIFIER__:cookieSecret",
+                "saveUninitialized": true,
+                "resave": true
+              }
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-FRONTEND-004'. Quality issues found: Session cookie missing \"sameSite\" — defaults to lax/none depending on browser, not an explicit hardening choice. (Confidence: 95.0%)"
+      }
+    },
+    {
+      "controlId": "SESSION-001",
+      "status": "PARCIAL",
+      "aggregateConfidence": 0.95,
+      "explanation": {
+        "appliedRule": "RULE-SESSION-001",
+        "contributingEvidences": [
+          {
+            "id": "eceeb42c-77fc-4c3a-8828-646489473b49",
+            "source": "middleware-detector",
+            "location": "server.js:78",
+            "type": "Behavior",
+            "capability": "middleware_session",
+            "confidence": 0.95,
+            "metadata": {
+              "moduleName": "express-session",
+              "astNode": "CallExpression",
+              "config": {
+                "secret": "__IDENTIFIER__:cookieSecret",
+                "saveUninitialized": true,
+                "resave": true
+              }
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-SESSION-001'. Quality issues found: Session cookie missing \"maxAge\" — session persists indefinitely (until browser close), no explicit idle/absolute timeout. | Session cookie \"maxAge\" exceeds 15 minutes (900000 ms) — the session window is longer than the 15-minute limit (PCI DSS 8.2.8 / SESSION-001). (Confidence: 95.0%)"
+      }
+    },
+    {
+      "controlId": "SESSION-003",
+      "status": "IMPLEMENTADO",
+      "aggregateConfidence": 0.75,
+      "explanation": {
+        "appliedRule": "RULE-SESSION-003",
+        "contributingEvidences": [
+          {
+            "id": "e42cedb0-cba1-4001-b585-274968b4432e",
+            "source": "session-termination-detector",
+            "location": "app/routes/session.js:122",
+            "type": "Behavior",
+            "capability": "session_termination_call",
+            "confidence": 0.75,
+            "metadata": {
+              "kind": "session.destroy"
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-SESSION-003' using 1 evidence(s) with an aggregate confidence of 75.0%."
+      }
+    },
+    {
+      "controlId": "ACCESS-CONTROL-002",
+      "status": "PARCIAL",
+      "aggregateConfidence": 0.75,
+      "explanation": {
+        "appliedRule": "RULE-ACCESS-CONTROL-002",
+        "contributingEvidences": [
+          {
+            "id": "32547486-7eea-41dc-802c-7d4754b42b4a",
+            "source": "CORR-AUTHORIZATION",
+            "location": "(project-wide) & app/routes/contributions.js:17",
+            "type": "Behavior",
+            "capability": "authorization_evidence",
+            "confidence": 0.75,
+            "metadata": {
+              "library": false,
+              "roleGuardedRoutes": 0,
+              "scopedLookups": 7,
+              "signals": 1,
+              "correlationRule": "CORR-AUTHORIZATION"
+            },
+            "derivedFrom": [
+              "11a31385-f6db-4d17-becd-bc866b8000b9",
+              "86b50418-69ca-457d-8493-cf92f0f15d57"
+            ],
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-ACCESS-CONTROL-002'. Quality issues found: Role guards or caller-scoped lookups exist, but no declarative policy: whether every object read is checked against the caller (IDOR, OWASP API1) cannot be shown without following each route parameter to its query. (Confidence: 75.0%)"
+      }
+    },
+    {
+      "controlId": "BUSINESS-LOGIC-003",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-BUSINESS-LOGIC-003",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-BUSINESS-LOGIC-003' failed because required capabilities (captcha_library_used) were not found."
+      }
+    },
+    {
+      "controlId": "MONITORING-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-MONITORING-002",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-MONITORING-002' failed because required capabilities (apm_monitoring_used) were not found."
+      }
+    },
+    {
+      "controlId": "PIPELINE-002",
+      "status": "PARCIAL",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-PIPELINE-002",
+        "contributingEvidences": [
+          {
+            "id": "a121c433-230f-4ccc-883c-200eb57fbd68",
+            "source": "manifest-plugin",
+            "location": "package-lock.json",
+            "type": "Infrastructure",
+            "capability": "dependency_lockfile_present",
+            "confidence": 1,
+            "metadata": {
+              "lockfile": "package-lock.json"
+            },
+            "origin": "code"
+          },
+          {
+            "id": "42eadafc-04fc-44f3-a5a2-fd7d05603a7e",
+            "source": "manifest-plugin",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "automated_dependency_updates",
+            "confidence": 1,
+            "metadata": {
+              "present": false
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-PIPELINE-002'. Quality issues found: Lockfile present but no Dependabot/Renovate configuration found — dependencies are pinned but not continuously updated. (Confidence: 100.0%)"
+      }
+    },
+    {
+      "controlId": "SECURE-CODING-002",
+      "status": "PARCIAL",
+      "aggregateConfidence": 0.85,
+      "explanation": {
+        "appliedRule": "RULE-SECURE-CODING-002",
+        "contributingEvidences": [
+          {
+            "id": "b28e3622-a923-4ef0-83c2-167458102067",
+            "source": "error-handler-detector",
+            "location": "app/routes/index.js:82",
+            "type": "Behavior",
+            "capability": "error_handler_middleware_present",
+            "confidence": 0.85,
+            "metadata": {
+              "leaksStack": false,
+              "exposesErrorDetails": true,
+              "definedAt": "app/routes/error.js:3",
+              "via": "import"
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-SECURE-CODING-002'. Quality issues found: Error-handling middleware puts the error object or its message into the response — internal details (queries, paths, library messages) reach the client. (Confidence: 85.0%)"
+      }
+    },
+    {
+      "controlId": "LOG-003",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-LOG-003",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-LOG-003' failed because required capabilities (structured_logger_used) were not found."
+      }
+    },
+    {
+      "controlId": "PIPELINE-004",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-PIPELINE-004",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-PIPELINE-004' failed because required capabilities (security_policy_present) were not found."
+      }
+    },
+    {
+      "controlId": "PIPELINE-003",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.85,
+      "explanation": {
+        "appliedRule": "RULE-PIPELINE-003",
+        "contributingEvidences": [
+          {
+            "id": "f68b0850-40a0-44fd-a00f-964b4845a61b",
+            "source": "ci-workflow-plugin",
+            "location": "(project-wide)",
+            "type": "Configuration",
+            "capability": "ci_security_testing",
+            "confidence": 0.85,
+            "metadata": {
+              "workflowsScanned": 2,
+              "toolCount": 0,
+              "staticAnalysis": false,
+              "dynamicTesting": false,
+              "tools": []
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-PIPELINE-003'. Quality issues found: No GitHub Actions workflow runs a known security testing tool. | Dynamic testing runs in CI, but no static analysis (SAST) reads the code. | Static analysis runs in CI, but nothing tests the running application (no DAST or IAST): vulnerabilities that only show at runtime go unchecked. (Confidence: 85.0%)"
+      }
+    },
+    {
+      "controlId": "LOG-005",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-LOG-005",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-LOG-005' failed because required capabilities (log_transport_used) were not found."
+      }
+    },
+    {
+      "controlId": "SECRET-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-SECRET-002",
+        "contributingEvidences": [
+          {
+            "id": "8a271dfd-d8be-4bae-96bd-1217cb836875",
+            "source": "secrets-crypto-plugin",
+            "location": "artifacts/db-reset.js:18",
+            "type": "Behavior",
+            "capability": "secret_hardcoded_literal",
+            "confidence": 0.7,
+            "metadata": {
+              "violationFound": true,
+              "occurrences": [
+                {
+                  "location": "artifacts/db-reset.js:18",
+                  "snippet": "password = \"Admi...\""
+                },
+                {
+                  "location": "artifacts/db-reset.js:27",
+                  "snippet": "password = \"User...\""
+                },
+                {
+                  "location": "artifacts/db-reset.js:35",
+                  "snippet": "password = \"User...\""
+                },
+                {
+                  "location": "config/env/all.js:8",
+                  "snippet": "cookieSecret = \"sess...\""
+                },
+                {
+                  "location": "config/env/development.js:6",
+                  "snippet": "zapApiKey = \"v9dn...\""
+                },
+                {
+                  "location": "config/env/test.js:6",
+                  "snippet": "zapApiKey = \"v9dn...\""
+                },
+                {
+                  "location": "test/security/profile-test.js:37",
+                  "snippet": "sutUserPassword = \"User...\""
+                }
+              ]
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-SECRET-002'. Quality issues found: Hardcoded secret-like literal found in source code — secrets must be vaulted/injected at runtime, never embedded in code. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "CRYPTO-005",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.875,
+      "explanation": {
+        "appliedRule": "RULE-CRYPTO-005",
+        "contributingEvidences": [
+          {
+            "id": "0f2cc700-96bb-4f15-b149-84efd722ae56",
+            "source": "secrets-crypto-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "crypto_weak_hash",
+            "confidence": 1,
+            "metadata": {
+              "violationFound": false,
+              "occurrences": []
+            },
+            "origin": "code"
+          },
+          {
+            "id": "d39eff7f-80b2-4d89-a78e-08ceecec6ac5",
+            "source": "secrets-crypto-plugin",
+            "location": "app/data/user-dao.js:25",
+            "type": "Behavior",
+            "capability": "password_storage",
+            "confidence": 0.75,
+            "metadata": {
+              "plaintext": true,
+              "plaintextWrites": 1,
+              "hashingCalls": 0,
+              "occurrences": [
+                {
+                  "location": "app/data/user-dao.js:25",
+                  "snippet": "{ password }"
+                }
+              ]
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-CRYPTO-005'. Quality issues found: User passwords are written as received and the project never calls a password hashing function (bcrypt, argon2, scrypt, pbkdf2): whoever reads the store reads every password. (Confidence: 87.5%)"
+      }
+    },
+    {
+      "controlId": "CRYPTO-001",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.9125,
+      "explanation": {
+        "appliedRule": "RULE-CRYPTO-001",
+        "contributingEvidences": [
+          {
+            "id": "e9f64cdb-1ee8-4960-9160-fb77cef9d80a",
+            "source": "secrets-crypto-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "crypto_legacy_cipher",
+            "confidence": 1,
+            "metadata": {
+              "violationFound": false,
+              "occurrences": []
+            },
+            "origin": "code"
+          },
+          {
+            "id": "0f2cc700-96bb-4f15-b149-84efd722ae56",
+            "source": "secrets-crypto-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "crypto_weak_hash",
+            "confidence": 1,
+            "metadata": {
+              "violationFound": false,
+              "occurrences": []
+            },
+            "origin": "code"
+          },
+          {
+            "id": "7996b17a-1232-407e-a440-d86eb72a5967",
+            "source": "secrets-crypto-plugin",
+            "location": "(project-wide)",
+            "type": "Behavior",
+            "capability": "crypto_key_strength_check",
+            "confidence": 0.9,
+            "metadata": {
+              "keysUsed": false,
+              "strengthChecked": false,
+              "compliant": true,
+              "keyUses": [],
+              "strengthChecks": []
+            },
+            "origin": "code"
+          },
+          {
+            "id": "d39eff7f-80b2-4d89-a78e-08ceecec6ac5",
+            "source": "secrets-crypto-plugin",
+            "location": "app/data/user-dao.js:25",
+            "type": "Behavior",
+            "capability": "password_storage",
+            "confidence": 0.75,
+            "metadata": {
+              "plaintext": true,
+              "plaintextWrites": 1,
+              "hashingCalls": 0,
+              "occurrences": [
+                {
+                  "location": "app/data/user-dao.js:25",
+                  "snippet": "{ password }"
+                }
+              ]
+            },
+            "origin": "code"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-CRYPTO-001'. Quality issues found: User passwords are written as received and the project never calls a password hashing function (bcrypt, argon2, scrypt, pbkdf2): whoever reads the store reads every password. (Confidence: 91.3%)"
+      }
+    },
+    {
+      "controlId": "SECRET-001",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-SECRET-001",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-SECRET-001' failed because required capabilities (secrets_manager_sdk_used) were not found."
+      }
+    },
+    {
+      "controlId": "CRYPTO-004",
+      "status": "AUSENTE",
+      "aggregateConfidence": 1,
+      "explanation": {
+        "appliedRule": "RULE-CRYPTO-004",
+        "contributingEvidences": [],
+        "rationale": "Rule 'RULE-CRYPTO-004' failed because required capabilities (kms_sdk_used) were not found."
+      }
+    }
+  ],
+  "referenceWithoutSource": {
+    "run": "the same rule packs, with the plugins that read source code pointed at an empty folder: only Dockerfiles, manifests, CI workflows and API contracts are read",
+    "statuses": {
+      "FRONTEND-001": "AUSENTE",
+      "INFRA-002": "IMPLEMENTADO",
+      "AUTH-001": "AUSENTE",
+      "API-001": "AUSENTE",
+      "FRONTEND-002": "NAO_APLICAVEL",
+      "API-002": "AUSENTE",
+      "CRYPTO-003": "AUSENTE",
+      "AUTH-002": "AUSENTE",
+      "AUTH-003": "AUSENTE",
+      "AUTH-004": "AUSENTE",
+      "FRONTEND-003": "IMPLEMENTADO",
+      "INPUT-VALIDATION-001": "AUSENTE",
+      "SESSION-002": "AUSENTE",
+      "TOKEN-001": "NAO_APLICAVEL",
+      "TOKEN-002": "NAO_APLICAVEL",
+      "FRONTEND-004": "AUSENTE",
+      "SESSION-001": "AUSENTE",
+      "SESSION-003": "AUSENTE",
+      "ACCESS-CONTROL-002": "AUSENTE",
+      "BUSINESS-LOGIC-003": "AUSENTE",
+      "MONITORING-002": "AUSENTE",
+      "PIPELINE-002": "PARCIAL",
+      "SECURE-CODING-002": "AUSENTE",
+      "LOG-003": "AUSENTE",
+      "PIPELINE-004": "AUSENTE",
+      "PIPELINE-003": "AUSENTE",
+      "LOG-005": "AUSENTE",
+      "SECRET-002": "IMPLEMENTADO",
+      "CRYPTO-005": "IMPLEMENTADO",
+      "CRYPTO-001": "IMPLEMENTADO",
+      "SECRET-001": "AUSENTE",
+      "CRYPTO-004": "AUSENTE"
+    }
+  }
+}

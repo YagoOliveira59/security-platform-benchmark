@@ -1,0 +1,4618 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "KICS",
+          "version": "2.2.1",
+          "fullName": "Keeping Infrastructure as Code Secure",
+          "informationUri": "https://www.kics.io/",
+          "rules": [
+            {
+              "id": "4c18a45b-4ab1-4790-9f83-399ac695f1e5",
+              "name": "CloudWatch Unauthorized Access Alarm Missing",
+              "shortDescription": {
+                "text": "CloudWatch Unauthorized Access Alarm Missing"
+              },
+              "fullDescription": {
+                "text": "Ensure a log metric filter and alarm exist for unauthorized API calls"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_metric_filter#pattern",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "8.6"
+              }
+            },
+            {
+              "id": "abdb29d4-5ca1-4e91-800b-b3569bbd788c",
+              "name": "Config Rule For Encrypted Volumes Disabled",
+              "shortDescription": {
+                "text": "Config Rule For Encrypted Volumes Disabled"
+              },
+              "fullDescription": {
+                "text": "Check if AWS config rules do not identify Encrypted Volumes as a source."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/config_config_rule",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 6,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.1"
+              }
+            },
+            {
+              "id": "5b8d7527-de8e-4114-b9dd-9d988f1f418f",
+              "name": "CloudWatch AWS Config Configuration Changes Alarm Missing",
+              "shortDescription": {
+                "text": "CloudWatch AWS Config Configuration Changes Alarm Missing"
+              },
+              "fullDescription": {
+                "text": "Ensure a log metric filter and alarm exist for AWS Config configuration changes"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_metric_filter#pattern",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.1"
+              }
+            },
+            {
+              "id": "56a585f5-555c-48b2-8395-e64e4740a9cf",
+              "name": "CloudWatch Disabling Or Scheduled Deletion Of Customer Created CMK Alarm Missing",
+              "shortDescription": {
+                "text": "CloudWatch Disabling Or Scheduled Deletion Of Customer Created CMK Alarm Missing"
+              },
+              "fullDescription": {
+                "text": "Ensure a log metric filter and alarm exist for disabling or scheduled deletion of customer created CMK"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_metric_filter#pattern",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.1"
+              }
+            },
+            {
+              "id": "0afbcfe9-d341-4b92-a64c-7e6de0543879",
+              "name": "CloudWatch Log Group Without KMS",
+              "shortDescription": {
+                "text": "CloudWatch Log Group Without KMS"
+              },
+              "fullDescription": {
+                "text": "AWS CloudWatch Log groups should be encrypted using KMS"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 6,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.5"
+              }
+            },
+            {
+              "id": "27c6a499-895a-4dc7-9617-5c485218db13",
+              "name": "CloudWatch S3 policy Change Alarm Missing",
+              "shortDescription": {
+                "text": "CloudWatch S3 policy Change Alarm Missing"
+              },
+              "fullDescription": {
+                "text": "Ensure a log metric filter and alarm exist for S3 bucket policy changes"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_metric_filter#pattern",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.1"
+              }
+            },
+            {
+              "id": "96ed3526-0179-4c73-b1b2-372fde2e0d13",
+              "name": "Default VPC Exists",
+              "shortDescription": {
+                "text": "Default VPC Exists"
+              },
+              "fullDescription": {
+                "text": "It isn't recommended to use resources in default VPC"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/default_vpc",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT008",
+                    "index": 12,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.2"
+              }
+            },
+            {
+              "id": "4bc4dd4c-7d8d-405e-a0fb-57fa4c31b4d9",
+              "name": "S3 Bucket Policy Accepts HTTP Requests",
+              "shortDescription": {
+                "text": "S3 Bucket Policy Accepts HTTP Requests"
+              },
+              "fullDescription": {
+                "text": "S3 Bucket policy should not accept HTTP Requests"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_policy#policy",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 6,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "6.8"
+              }
+            },
+            {
+              "id": "568a4d22-3517-44a6-a7ad-6a7eed88722c",
+              "name": "S3 Bucket Without Versioning",
+              "shortDescription": {
+                "text": "S3 Bucket Without Versioning"
+              },
+              "fullDescription": {
+                "text": "S3 bucket should have versioning enabled"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket#versioning",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT003",
+                    "index": 4,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.7"
+              }
+            },
+            {
+              "id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+              "name": "IAM Access Analyzer Not Enabled",
+              "shortDescription": {
+                "text": "IAM Access Analyzer Not Enabled"
+              },
+              "fullDescription": {
+                "text": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "3.5"
+              }
+            },
+            {
+              "id": "ce60d060-efb8-4bfd-9cf7-ff8945d00d90",
+              "name": "Misconfigured Password Policy Expiration",
+              "shortDescription": {
+                "text": "Misconfigured Password Policy Expiration"
+              },
+              "fullDescription": {
+                "text": "No password expiration policy"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_account_password_policy",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "3.3"
+              }
+            },
+            {
+              "id": "e39f87f5-0abf-488b-864c-63ee1f588140",
+              "name": "S3 bucket notifications disabled",
+              "shortDescription": {
+                "text": "S3 bucket notifications disabled"
+              },
+              "fullDescription": {
+                "text": "S3 bucket notifications provide alerts triggered when certain operations are performed, which might be a helpful indicator for detecting unintended operations that might compromise your infrastructure or even malicious activity."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_notification",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "1.0"
+              }
+            },
+            {
+              "id": "38b85c45-e772-4de8-a247-69619ca137b3",
+              "name": "CloudWatch AWS Organizations Changes Missing Alarm",
+              "shortDescription": {
+                "text": "CloudWatch AWS Organizations Changes Missing Alarm"
+              },
+              "fullDescription": {
+                "text": "Ensure a log metric filter and alarm exist for AWS organizations changes"
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_metric_filter#pattern",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            },
+            {
+              "id": "ef0b316a-211e-42f1-888e-64efe172b755",
+              "name": "CloudWatch Without Retention Period Specified",
+              "shortDescription": {
+                "text": "CloudWatch Without Retention Period Specified"
+              },
+              "fullDescription": {
+                "text": "AWS CloudWatch Log groups should have retention days specified"
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            },
+            {
+              "id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+              "name": "Name Is Not Snake Case",
+              "shortDescription": {
+                "text": "Name Is Not Snake Case"
+              },
+              "fullDescription": {
+                "text": "All names should follow snake case pattern."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://www.terraform.io/docs/extend/best-practices/naming.html#naming",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            },
+            {
+              "id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+              "name": "Resource Not Using Tags",
+              "shortDescription": {
+                "text": "Resource Not Using Tags"
+              },
+              "fullDescription": {
+                "text": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'"
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "4c18a45b-4ab1-4790-9f83-399ac695f1e5",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter not filtering pattern { $.errorCode = *UnauthorizedOperation || $.errorCode = AccessDenied* } or not associated with any aws_cloudwatch_metric_alarm",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "8.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "abdb29d4-5ca1-4e91-800b-b3569bbd788c",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "message": {
+            "text": "No 'aws_config_config_rule' resource has source id: 'ENCRYPTED_VOLUMES'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 464
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "5b8d7527-de8e-4114-b9dd-9d988f1f418f",
+          "ruleIndex": 2,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter not filtering pattern { ($.eventSource = config.amazonaws.com) && (($.eventName=StopConfigurationRecorder)||($.eventName=DeleteDeliveryChannel)||($.eventName=PutDeliveryChannel)||($.eventName=PutConfigurationRecorder)) } or not associated with any aws_cloudwatch_metric_alarm",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "56a585f5-555c-48b2-8395-e64e4740a9cf",
+          "ruleIndex": 3,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter not filtering pattern{ ($.eventSource = kms.amazonaws.com) && (($.eventName = DisableKey) || ($.eventName = ScheduleKeyDeletion)) } or not associated with any aws_cloudwatch_metric_alarm",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "0afbcfe9-d341-4b92-a64c-7e6de0543879",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "Attribute 'kms_key_id' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/cloudtrail-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "0afbcfe9-d341-4b92-a64c-7e6de0543879",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "Attribute 'kms_key_id' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/vpc-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 148
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 115
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 412
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 445
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 379
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 181
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 346
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 511
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 214
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 79
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 478
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 247
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 280
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "27c6a499-895a-4dc7-9617-5c485218db13",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter with wrong pattern",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 313
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "96ed3526-0179-4c73-b1b2-372fde2e0d13",
+          "ruleIndex": 6,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_default_vpc' exists",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/vpc-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4bc4dd4c-7d8d-405e-a0fb-57fa4c31b4d9",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "aws_s3_bucket_policy[audit_log].policy accepts HTTP Requests",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "6.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bucket.tf"
+                },
+                "region": {
+                  "startLine": 254
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "568a4d22-3517-44a6-a7ad-6a7eed88722c",
+          "ruleIndex": 8,
+          "kind": "fail",
+          "message": {
+            "text": "'versioning' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.7"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/secure-bucket/main.tf"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/s3-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/vpc-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/secure-bucket/main.tf"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/cloudtrail-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/ebs-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bucket.tf"
+                },
+                "region": {
+                  "startLine": 250
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/fixtures/simple_registry/main.tf"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/securityhub-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/iam-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/config-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/guardduty-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/fixtures/simple_local/main.tf"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ce60d060-efb8-4bfd-9cf7-ff8945d00d90",
+          "ruleIndex": 10,
+          "kind": "fail",
+          "message": {
+            "text": "'max_password_age' is higher than 90",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/iam-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e39f87f5-0abf-488b-864c-63ee1f588140",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_s3_bucket_notification' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/cloudtrail-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 200
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e39f87f5-0abf-488b-864c-63ee1f588140",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_s3_bucket_notification' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e39f87f5-0abf-488b-864c-63ee1f588140",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_s3_bucket_notification' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/config-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "38b85c45-e772-4de8-a247-69619ca137b3",
+          "ruleIndex": 12,
+          "kind": "informational",
+          "message": {
+            "text": "aws_cloudwatch_log_metric_filter not filtering pattern { ($.eventSource = \"organizations.amazonaws.com\") && (($.eventName = AcceptHandshake) || ($.eventName = AttachPolicy) || ($.eventName = CreateAccount) || ($.eventName = PutBucketLifecycle) || ($.eventName = CreateOrganizationalUnit) || ($.eventName = CreatePolicy) || ($.eventName = DeclineHandshake) || ($.eventName = DeleteOrganization) || ($.eventName = DeleteOrganizationalUnit) || ($.eventName = DeletePolicy) || ($.eventName = DetachPolicy) || ($.eventName = DisablePolicyType) || ($.eventName = EnablePolicyType) || ($.eventName = InviteAccountToOrganization) || ($.eventName = LeaveOrganization) || ($.eventName = MoveAccount) || ($.eventName = RemoveAccountFromOrganization) || ($.eventName = UpdatePolicy) || ($.eventName = UpdateOrganizationalUni)) } or not associated with any aws_cloudwatch_metric_alarm",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/alarm-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ef0b316a-211e-42f1-888e-64efe172b755",
+          "ruleIndex": 13,
+          "kind": "informational",
+          "message": {
+            "text": "Attribute 'retention_in_days' is set but invalid",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/cloudtrail-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_us-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 376
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_us-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 122
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_ap-southeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_eu-west-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 199
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_ap-northeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_us-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 149
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_ap-northeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_ca-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 229
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_eu-north-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 271
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_us-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 418
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_eu-west-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 163
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_ap-northeast-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 104
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_ap-northeast-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 43
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_us-east-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 247
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_ap-south-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 63
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_ap-northeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_ap-southeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 97
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_us-east-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 397
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_eu-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 149
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_us-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 351
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'cloudtrail-sns-topic' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/cloudtrail-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 200
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_us-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 439
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_us-east-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 205
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_us-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 264
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_us-east-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 131
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_ap-northeast-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_eu-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 107
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_eu-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 256
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_ap-northeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_ap-northeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_eu-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 165
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_ca-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_ca-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 111
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_eu-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 250
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_eu-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 128
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_eu-north-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 77
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_ap-southeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 77
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_ap-southeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 94
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_eu-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 95
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_ap-northeast-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 145
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_ap-northeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_us-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 233
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_ap-south-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_eu-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 162
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_ap-northeast-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_eu-west-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 196
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_us-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 230
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_us-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 281
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_ap-southeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 80
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_ap-northeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_ap-northeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 85
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_sa-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 294
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_eu-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 131
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_us-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 267
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_us-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 284
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_ap-northeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 103
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_us-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 219
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_eu-north-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 145
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_ap-northeast-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_ap-northeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 66
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_sa-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 113
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_us-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 233
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_ap-northeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 124
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_eu-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 313
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_ap-southeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_eu-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 135
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_ap-southeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 208
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_eu-north-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 218
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_us-east-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 332
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_sa-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 216
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_ap-south-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_ap-south-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_eu-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 68
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_ap-south-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 166
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_eu-west-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 275
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_us-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 370
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_eu-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 179
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_sa-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 355
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'local-account-cloudtrail' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/cloudtrail-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 221
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_ap-northeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_eu-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 292
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_eu-north-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 121
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_us-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 191
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_us-east-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 250
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_ap-southeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 50
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_ca-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 93
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_ca-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 180
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_eu-west-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 334
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_sa-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 177
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_eu-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 237
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_us-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 313
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_ap-southeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 142
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_eu-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 199
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_eu-west-3' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 104
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_us-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 140
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_eu-west-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 182
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_eu-north-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 148
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'config_baseline_ap-southeast-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 187
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'securityhub_baseline_sa-east-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "securityhub_baselines.tf"
+                },
+                "region": {
+                  "startLine": 213
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_baseline_eu-west-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ebs_baselines.tf"
+                },
+                "region": {
+                  "startLine": 86
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'guardduty_baseline_ca-central-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "guardduty_baselines.tf"
+                },
+                "region": {
+                  "startLine": 114
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'analyzer_baseline_ap-southeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzer_baselines.tf"
+                },
+                "region": {
+                  "startLine": 79
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_ap-south-1' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 123
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 14,
+          "kind": "informational",
+          "message": {
+            "text": "'vpc_baseline_ap-southeast-2' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 161
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_iam_role[{{flow_logs_publisher}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vpc_baselines.tf"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_config_config_rule[{{user_no_policies}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 549
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_config_config_rule[{{unused_credentials}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 509
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_iam_user[{{admin}}].tags is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/fixtures/simple_registry/main.tf"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_config_config_rule[{{no_policies_with_full_admin_access}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 589
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_iam_role[{{cloudwatch_delivery}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/cloudtrail-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_sns_topic[{{cloudtrail-sns-topic}}].tags is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/cloudtrail-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 200
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_cloudtrail[{{global}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/cloudtrail-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 274
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_config_config_rule[{{iam_mfa}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 474
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_config_configuration_aggregator[{{organization}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 657
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_iam_role[{{config_organization}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 637
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_iam_user[{{admin}}].tags is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/fixtures/simple_local/main.tf"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_iam_role[{{recorder}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config_baselines.tf"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_iam_role[{{support}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/iam-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_cloudwatch_log_group[{{cloudtrail_events}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/cloudtrail-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 15,
+          "kind": "informational",
+          "message": {
+            "text": "aws_kms_key[{{cloudtrail}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "modules/cloudtrail-baseline/main.tf"
+                },
+                "region": {
+                  "startLine": 192
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "taxonomies": [
+        {
+          "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f",
+          "name": "Categories",
+          "fullDescription": {
+            "text": "This taxonomy contains the types an issue can assume"
+          },
+          "shortDescription": {
+            "text": "Vulnerabilities categories"
+          },
+          "taxa": [
+            {
+              "name": "Undefined Category",
+              "id": "CAT000",
+              "shortDescription": {
+                "text": "Category is not defined"
+              },
+              "fullDescription": {
+                "text": "Category is not defined"
+              }
+            },
+            {
+              "name": "Observability",
+              "id": "CAT010",
+              "shortDescription": {
+                "text": "Logging and Monitoring"
+              },
+              "fullDescription": {
+                "text": "Logging and Monitoring"
+              }
+            },
+            {
+              "name": "Structure and Semantics",
+              "id": "CAT014",
+              "shortDescription": {
+                "text": "Malformed document structure or inadequate semantics"
+              },
+              "fullDescription": {
+                "text": "Malformed document structure or inadequate semantics"
+              }
+            },
+            {
+              "name": "Bill Of Materials",
+              "id": "CAT015",
+              "shortDescription": {
+                "text": "List of resources provisioned"
+              },
+              "fullDescription": {
+                "text": "List of resources provisioned"
+              }
+            },
+            {
+              "name": "Backup",
+              "id": "CAT003",
+              "shortDescription": {
+                "text": "Survivability and Recovery"
+              },
+              "fullDescription": {
+                "text": "Survivability and Recovery"
+              }
+            },
+            {
+              "name": "Best Practices",
+              "id": "CAT004",
+              "shortDescription": {
+                "text": "Metadata management"
+              },
+              "fullDescription": {
+                "text": "Metadata management"
+              }
+            },
+            {
+              "name": "Encryption",
+              "id": "CAT006",
+              "shortDescription": {
+                "text": "Data Security and Encryption configuration"
+              },
+              "fullDescription": {
+                "text": "Data Security and Encryption configuration"
+              }
+            },
+            {
+              "name": "Insecure Configurations",
+              "id": "CAT007",
+              "shortDescription": {
+                "text": "Configurations which expose the application unnecessarily"
+              },
+              "fullDescription": {
+                "text": "Configurations which expose the application unnecessarily"
+              }
+            },
+            {
+              "name": "Resource Management",
+              "id": "CAT011",
+              "shortDescription": {
+                "text": "Resource and privilege limit configuration"
+              },
+              "fullDescription": {
+                "text": "Resource and privilege limit configuration"
+              }
+            },
+            {
+              "name": "Secret Management",
+              "id": "CAT012",
+              "shortDescription": {
+                "text": "Secret and Key management"
+              },
+              "fullDescription": {
+                "text": "Secret and Key management"
+              }
+            },
+            {
+              "name": "Availability",
+              "id": "CAT002",
+              "shortDescription": {
+                "text": "Reliability and Scalability"
+              },
+              "fullDescription": {
+                "text": "Reliability and Scalability"
+              }
+            },
+            {
+              "name": "Build Process",
+              "id": "CAT005",
+              "shortDescription": {
+                "text": "Insecure configurations when building/deploying"
+              },
+              "fullDescription": {
+                "text": "Insecure configurations when building/deploying"
+              }
+            },
+            {
+              "name": "Insecure Defaults",
+              "id": "CAT008",
+              "shortDescription": {
+                "text": "Configurations that are insecure by default"
+              },
+              "fullDescription": {
+                "text": "Configurations that are insecure by default"
+              }
+            },
+            {
+              "name": "Access Control",
+              "id": "CAT001",
+              "shortDescription": {
+                "text": "Service permission and identity management"
+              },
+              "fullDescription": {
+                "text": "Service permission and identity management"
+              }
+            },
+            {
+              "name": "Networking and Firewall",
+              "id": "CAT009",
+              "shortDescription": {
+                "text": "Network port exposure and firewall configuration"
+              },
+              "fullDescription": {
+                "text": "Network port exposure and firewall configuration"
+              }
+            },
+            {
+              "name": "Supply-Chain",
+              "id": "CAT013",
+              "shortDescription": {
+                "text": "Dependency version management"
+              },
+              "fullDescription": {
+                "text": "Dependency version management"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

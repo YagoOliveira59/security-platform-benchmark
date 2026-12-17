@@ -1,0 +1,59 @@
+{
+  "_doc": "The floors the private repository CI enforces on every push, for the projects published here. They only go up (a ratchet). app suite: minDetectionRecall, minPrecision, maxFalseAlarms, maxFalseClean, maxSilentZero. iac suite: minDetected, maxFalseAlarms, maxMisses.",
+  "juice-shop": {
+    "suite": "app",
+    "minDetectionRecall": 0.967,
+    "minPrecision": 1,
+    "maxFalseAlarms": 0,
+    "maxFalseClean": 1,
+    "maxSilentZero": 0
+  },
+  "nodegoat": {
+    "suite": "app",
+    "minDetectionRecall": 1,
+    "minPrecision": 1,
+    "maxFalseAlarms": 0,
+    "maxFalseClean": 0,
+    "maxSilentZero": 0
+  },
+  "dvpwa": {
+    "suite": "app",
+    "maxFalseAlarms": 0,
+    "maxFalseClean": 0,
+    "minDetectionRecall": 0.071,
+    "minPrecision": 1,
+    "maxSilentZero": 0
+  },
+  "voting-app": {
+    "suite": "app",
+    "minDetectionRecall": 0.2,
+    "minPrecision": 1,
+    "maxFalseAlarms": 0,
+    "maxFalseClean": 0,
+    "maxSilentZero": 0
+  },
+  "terragoat": {
+    "suite": "iac",
+    "minDetected": 15,
+    "maxFalseAlarms": 0,
+    "maxMisses": 0
+  },
+  "kubernetes-goat": {
+    "suite": "iac",
+    "minDetected": 7,
+    "maxFalseAlarms": 0,
+    "maxMisses": 0
+  },
+  "secure-baseline": {
+    "suite": "iac",
+    "minDetected": 5,
+    "maxFalseAlarms": 0,
+    "maxMisses": 0
+  },
+  "microservices-demo": {
+    "suite": "iac",
+    "minDetected": 4,
+    "maxFalseAlarms": 0,
+    "maxMisses": 0
+  }
+}

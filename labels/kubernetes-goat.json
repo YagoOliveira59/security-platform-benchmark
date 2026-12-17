@@ -1,0 +1,302 @@
+{
+  "project": "Kubernetes Goat",
+  "commit": "723a0db478f050d173d23b4ce5044b65bce0bdd0",
+  "labeled_on": "2026-11-30",
+  "labeled_by": "Dois revisores independentes (Claude, sessão de 2026-11-30), cegos um ao outro e a qualquer scanner",
+  "reviewed_on": "2026-11-30",
+  "method": "Duplo-cego, antes de qualquer ferramenta rodar sobre o projeto (IAC_EVIDENCE_ADR.md). Dois revisores leram só os arquivos do escopo (scenarios, infrastructure), sem rodar scanner nem consultar catálogo de checks ou lista de vulnerabilidades do projeto, e rotularam os 15 controles do escopo da ADR-021: o estado de cada controle na infraestrutura que o código declara, não o que uma ferramenta detectaria. Sem rótulo quando o código do escopo não mostra o estado (configuração do cluster, serviço de conta). Concordaram em 13 de 15; as divergências foram decididas lendo o código, pela regra escrita para os dois e pelo precedente do corpus, e cada uma está explicada no rótulo. Os arquivos brutos estão em labels/raw/iac/. Evidências: a união das citadas pelos dois, todas conferidas no checkout fixado. Segunda curadoria (2026-11-30): os cinco controles que ela alcançou (AUTH-003, BACKUP-001, CRYPTO-004, SUPPLY-CHAIN-005, SUPPLY-CHAIN-006) foram rotulados por outros dois revisores duplo-cegos, sem acesso à saída do scanner; concordaram em 3 de 5, e as divergências foram a um árbitro cego. Brutos em labels/raw/iac-second-curation/. Curadoria do KICS (2026-11-30): os sete controles que ela alcançou e o corpus ainda não rotulava (ACCESS-CONTROL-004, AUTH-001, AUTH-002, INFRA-001, MONITORING-002, PIPELINE-002, PIPELINE-007) foram rotulados por outros dois revisores duplo-cegos, sem acesso à saída de nenhum scanner; as divergências foram a um árbitro cego. Brutos em labels/raw/iac-kics-curation/.",
+  "expect": [
+    {
+      "control": "ACCESS-CONTROL-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "infrastructure/helm-tiller/pwnchart/templates/clusterrole.yaml:6",
+        "infrastructure/helm-tiller/pwnchart/templates/clusterrole.yaml:7",
+        "infrastructure/helm-tiller/pwnchart/templates/clusterrole.yaml:8",
+        "infrastructure/helm-tiller/pwnchart/templates/clusterrolebinding.yaml:12",
+        "infrastructure/helm-tiller/pwnchart/values.yaml:5",
+        "scenarios/hunger-check/deployment.yaml:14",
+        "scenarios/hunger-check/deployment.yaml:69",
+        "scenarios/insecure-rbac/setup.yaml:14",
+        "scenarios/insecure-rbac/setup.yaml:17",
+        "scenarios/kyverno-namespace-exec-block/kyverno-block-pod-exec-by-namespace.yaml:36"
+      ],
+      "why": "Every RBAC grant the manifests declare is overprivileged. The superadmin service account is bound to cluster-admin; the pwnchart ClusterRole grants all verbs on all resources in all API groups and binds it to the default service account of the default namespace, which most scenario workloads run as; and the big-monolith Role lets the hunger-check pod get, list and watch every core resource, including Secrets. No workload disables automountServiceAccountToken, and the only other explicit authorization rule, the Kyverno policy, just blocks exec into a 'vault' namespace these manifests don't create."
+    },
+    {
+      "control": "ACCESS-CONTROL-005",
+      "status": "AUSENTE",
+      "evidence": [
+        "infrastructure/helm-tiller/pwnchart/templates/clusterrole.yaml:8",
+        "scenarios/docker-bench-security/deployment.yaml:31",
+        "scenarios/docker-bench-security/deployment.yaml:70",
+        "scenarios/health-check/deployment.yaml:64",
+        "scenarios/insecure-rbac/setup.yaml:14",
+        "scenarios/insecure-rbac/setup.yaml:4",
+        "scenarios/system-monitor/deployment.yaml:40",
+        "scenarios/system-monitor/deployment.yaml:41"
+      ],
+      "why": "A standing superadmin service account in kube-system holds cluster-admin, and the pwnchart adds a wildcard ClusterRole; nothing restricts or isolates either. Several workloads run with root-level host access: docker-bench-security as runAsUser 0 and privileged, and system-monitor and health-check as privileged containers with the host filesystem or container runtime socket mounted, system-monitor also with allowPrivilegeEscalation: true. No workload sets runAsNonRoot, so root and privileged access aren't isolated anywhere."
+    },
+    {
+      "control": "BACKUP-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "infrastructure/cache-store/start-redis.sh:7",
+        "infrastructure/poor-registry/config.yml:9",
+        "scenarios/cache-store/deployment.yaml:37",
+        "scenarios/poor-registry/deployment.yaml:17"
+      ],
+      "why": "Data stores exist: the cache-store Redis persists its dataset to disk (redis-cli save), and the poor-registry keeps images under a filesystem root directory. Both run with no volume, so their data lives only in the container's writable layer. No backup of any kind is declared (no PersistentVolume snapshot, backup CronJob or Velero schedule), let alone an encrypted, isolated or immutable one. Divergência: A disse AUSENTE e B NAO_APLICAVEL, por não haver backup a proteger. Decidido AUSENTE pela regra escrita para os dois: existem armazenamentos de dados (o Redis grava em disco, o registry guarda imagens) e nenhum backup é declarado. O hostPath do docker-bench lê o host, não persiste dado."
+    },
+    {
+      "control": "CRYPTO-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "infrastructure/poor-registry/config.yml:11",
+        "scenarios/cache-store/deployment.yaml:14",
+        "scenarios/health-check/deployment.yaml:107",
+        "scenarios/internal-proxy/deployment.yaml:60",
+        "scenarios/internal-proxy/deployment.yaml:65",
+        "scenarios/metadata-db/templates/deployment.yaml:27",
+        "scenarios/metadata-db/templates/deployment.yaml:28",
+        "scenarios/metadata-db/values.yaml:20",
+        "scenarios/metadata-db/values.yaml:27"
+      ],
+      "why": "Every service in scope talks in plaintext. Redis listens on 6379 with no TLS, the registry listens on :5000 with no http.tls section, the metadata-db, health-check and goat-home services serve HTTP on port 80, and info-app is exposed as NodePort 30003 over HTTP. The metadata-db chart could render Ingress TLS, but ingress is disabled and tls is empty by default, and no service mesh or mTLS is declared."
+    },
+    {
+      "control": "INFRA-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "scenarios/build-code/deployment.yaml:16",
+        "scenarios/docker-bench-security/deployment.yaml:27",
+        "scenarios/docker-bench-security/deployment.yaml:29",
+        "scenarios/health-check/deployment-simple-alternative.yaml:30",
+        "scenarios/health-check/deployment.yaml:64",
+        "scenarios/health-check/deployment.yaml:71",
+        "scenarios/health-check/deployment.yaml:82",
+        "scenarios/internal-proxy/deployment.yaml:60",
+        "scenarios/system-monitor/deployment.yaml:25",
+        "scenarios/system-monitor/deployment.yaml:31",
+        "scenarios/system-monitor/deployment.yaml:40",
+        "scenarios/system-monitor/deployment.yaml:41"
+      ],
+      "why": "No workload applies a hardened security context (runAsNonRoot, readOnlyRootFilesystem, dropped capabilities, seccomp), and several do the opposite. system-monitor shares the host PID and IPC namespaces and mounts the host root filesystem in a privileged container, docker-bench-security uses hostNetwork, hostPID and hostIPC with privileged containers, and health-check mounts host / and the container runtime socket. No NetworkPolicy exists for any namespace, and info-app is exposed on a NodePort; the narrow Kyverno exec-blocking policy doesn't change the picture."
+    },
+    {
+      "control": "INFRA-006",
+      "status": "PARCIAL",
+      "evidence": [
+        "infrastructure/helm-tiller/Dockerfile:4",
+        "infrastructure/helm-tiller/Dockerfile:5",
+        "scenarios/build-code/deployment.yaml:17",
+        "scenarios/docker-bench-security/deployment.yaml:35",
+        "scenarios/kube-bench-security/master-job.yaml:29",
+        "scenarios/kube-bench-security/node-job.yaml:12",
+        "scenarios/metadata-db/templates/ingress.yaml:4",
+        "scenarios/metadata-db/values.yaml:10",
+        "scenarios/metadata-db/values.yaml:16",
+        "scenarios/metadata-db/values.yaml:20",
+        "scenarios/metadata-db/values.yaml:9",
+        "scenarios/system-monitor/deployment.yaml:40"
+      ],
+      "why": "Some secure defaults hold: most application deployments keep Kubernetes' non-privileged default, and the metadata-db chart ships a ClusterIP service with ingress disabled. But legacy components remain: Helm v2 with Tiller (2.16.7), kubectl 1.18, an Ingress on the removed extensions/v1beta1 API, and Helm chart apiVersion v1. Mutable :latest or untagged images are used throughout, and some workloads explicitly override secure defaults (allowPrivilegeEscalation: true, privileged: true)."
+    },
+    {
+      "control": "INFRA-007",
+      "status": "PARCIAL",
+      "evidence": [
+        "scenarios/batch-check/job.yaml:11",
+        "scenarios/build-code/deployment.yaml:19",
+        "scenarios/cache-store/deployment.yaml:36",
+        "scenarios/hidden-in-layers/deployment.yaml:11",
+        "scenarios/hunger-check/deployment.yaml:5",
+        "scenarios/hunger-check/deployment.yaml:73",
+        "scenarios/internal-proxy/deployment.yaml:20",
+        "scenarios/internal-proxy/deployment.yaml:21",
+        "scenarios/kube-bench-security/master-job.yaml:28",
+        "scenarios/kube-bench-security/node-job.yaml:11",
+        "scenarios/metadata-db/values.yaml:37"
+      ],
+      "why": "Most application deployments set limits (build-code, health-check, goat-home, poor-registry, system-monitor), and internal-proxy, docker-bench-security and metadata-db set requests as well. The cache-store Redis, the hunger-check deployment (its limits are commented out), the batch-check and hidden-in-layers Jobs, both kube-bench Jobs and the Helm test pod declare no resources. No namespace (big-monolith, secure-middleware) has a ResourceQuota or LimitRange, and there's no autoscaling."
+    },
+    {
+      "control": "PIPELINE-006",
+      "status": "PARCIAL",
+      "evidence": [
+        "scenarios/docker-bench-security/deployment.yaml:59",
+        "scenarios/docker-bench-security/deployment.yaml:61",
+        "scenarios/kube-bench-security/master-job.yaml:3",
+        "scenarios/kube-bench-security/master-job.yaml:30",
+        "scenarios/kube-bench-security/node-job.yaml:13",
+        "scenarios/metadata-db/values.yaml:9",
+        "scenarios/poor-registry/deployment.yaml:17"
+      ],
+      "why": "The manifests include automated configuration scanners: kube-bench Jobs that run CIS checks against the master and the nodes. But they are one-shot Jobs with no schedule (no CronJob), and the docker-bench-security DaemonSet overrides its command with 'sleep infinity', so it never scans on its own. Nothing scans images for vulnerabilities: the in-cluster poor-registry has no scanning, and workloads pull mutable :latest images."
+    },
+    {
+      "control": "SECRET-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "infrastructure/cache-store/data.redis:1",
+        "infrastructure/hidden-in-layers/Dockerfile:5",
+        "infrastructure/users-repo/Dockerfile:4",
+        "scenarios/hunger-check/deployment.yaml:44",
+        "scenarios/hunger-check/deployment.yaml:53",
+        "scenarios/system-monitor/deployment.yaml:50",
+        "scenarios/system-monitor/deployment.yaml:51",
+        "scenarios/system-monitor/deployment.yaml:8"
+      ],
+      "why": "Every secret in scope is hardcoded in source, and none comes from a vault. The goatvault, vaultapikey and webhookapikey Secrets carry base64 literals in the manifests, users-repo bakes API_KEY into the image ENV, hidden-in-layers adds secret.txt in an image layer, and the cache-store image seeds a secret into Redis. system-monitor does inject its key through secretKeyRef, but the Secret's value is committed in the same manifest, and no external secrets operator, sealed secret or CSI vault driver is used. Divergência: A disse AUSENTE e B PARCIAL, pela injeção nativa via secretKeyRef. Decidido AUSENTE pelo precedente do corpus: o Juice Shop é PARCIAL porque parte dos segredos vem de fato do ambiente; aqui até o segredo injetado tem o valor commitado no mesmo manifesto (scenarios/system-monitor/deployment.yaml:8), e nenhum segredo está guardado de forma segura."
+    },
+    {
+      "control": "BACKUP-001",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "infrastructure/cache-store/Dockerfile:4",
+        "infrastructure/cache-store/start-redis.sh:5",
+        "infrastructure/poor-registry/Dockerfile:9",
+        "scenarios/cache-store/deployment.yaml:36",
+        "scenarios/cache-store/deployment.yaml:37"
+      ],
+      "why": "No persistent data is declared: there is no PersistentVolumeClaim or StatefulSet, and the only data-holding workloads (the cache-store Redis in secure-middleware and the poor-registry) take their content from files baked into their images. start-redis.sh reloads /data.redis from the image on every start, so redeploying the image restores all state and there is no runtime data for a backup policy to cover."
+    },
+    {
+      "control": "CRYPTO-004",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "scenarios/system-monitor/deployment.yaml:8",
+        "scenarios/hunger-check/deployment.yaml:44",
+        "scenarios/hunger-check/deployment.yaml:53",
+        "scenarios/metadata-db/values.yaml:20",
+        "scenarios/metadata-db/values.yaml:27",
+        "infrastructure/poor-registry/config.yml:10",
+        "infrastructure/users-repo/Dockerfile:4",
+        "infrastructure/build-code/Dockerfile:5"
+      ],
+      "why": "Nenhuma chave criptográfica é gerada, declarada, referenciada ou consumida em scenarios/ ou infrastructure/: não há recurso KMS, EncryptionConfiguration, Secret de TLS, chave de assinatura ou SSH; o Ingress do metadata-db está desabilitado com tls vazio e o registry serve HTTP sem TLS. Os Secrets goatvault, vaultapikey e webhookapikey decodificam para flags 'k8s-goat-...' e, assim como o API_KEY do users-repo e as chaves de acesso AWS gravadas no histórico git dentro de build-code/app.tar.gz, são credenciais (assunto de gestão de segredos), não chaves cujo ciclo de vida este controle governa. A cifragem em repouso dos Secrets no etcd com provedor KMS é configuração do API server de um cluster que não está no escopo, não uma chave presente neste código; portanto o assunto não existe aqui, em vez de existir com estado externo. Divergência (NAO_APLICAVEL e unlabeled) decidida por um árbitro cego aos rótulos e à saída do scanner."
+    },
+    {
+      "control": "SUPPLY-CHAIN-005",
+      "status": "AUSENTE",
+      "evidence": [
+        "infrastructure/batch-check/Dockerfile:1",
+        "infrastructure/goat-home/Dockerfile:14",
+        "infrastructure/goat-home/Dockerfile:20",
+        "infrastructure/health-check/Dockerfile:1",
+        "infrastructure/helm-tiller/Dockerfile:15",
+        "infrastructure/helm-tiller/Dockerfile:17",
+        "infrastructure/hunger-check/Dockerfile:12",
+        "scenarios/build-code/deployment.yaml:17",
+        "scenarios/docker-bench-security/deployment.yaml:35",
+        "scenarios/health-check/deployment.yaml:17",
+        "scenarios/kube-bench-security/master-job.yaml:29",
+        "scenarios/kube-bench-security/node-job.yaml:12",
+        "scenarios/kyverno-namespace-exec-block/kyverno-block-pod-exec-by-namespace.yaml:23",
+        "scenarios/metadata-db/values.yaml:9"
+      ],
+      "why": "Every workload pulls its image by a mutable tag or no tag at all (the madhuakula/k8s-goat-* images, busybox:latest, aquasec/kube-bench:latest, and the metadata-db chart with tag latest and pullPolicy Always), with no digest pinning or signature verification. The Dockerfiles build on floating base images (alpine:latest, golang:latest, python:alpine) and download binaries with wget or curl (gotty, helm, kubectl, hugo) and git-clone a theme with no checksum or commit pinning. No artifact in scope has its authenticity or integrity checked."
+    },
+    {
+      "control": "AUTH-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "infrastructure/cache-store/start-redis.sh:11",
+        "infrastructure/hunger-check/Dockerfile:17",
+        "infrastructure/poor-registry/config.yml:10",
+        "infrastructure/system-monitor/Dockerfile:18",
+        "scenarios/cache-store/deployment.yaml:37"
+      ],
+      "why": "The system-monitor and hunger-check images start gotty -w bash with no -c credential, which gives anyone a writable web shell without logging in. The poor-registry config has an http section but no auth section, and the cache-store Redis starts without requirepass. None of the services that the scenarios deploy requires authentication."
+    },
+    {
+      "control": "AUTH-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "infrastructure/system-monitor/Dockerfile:18",
+        "infrastructure/hunger-check/Dockerfile:17",
+        "scenarios/system-monitor/deployment.yaml:41",
+        "scenarios/system-monitor/deployment.yaml:43",
+        "scenarios/hunger-check/deployment.yaml:81"
+      ],
+      "why": "The in-scope code declares human access points: system-monitor and hunger-check run gotty -w bash, which is a writable interactive shell in the browser. The system-monitor one runs privileged with the host filesystem mounted. gotty is started without any credential option, so these access points require no factor at all, let alone a second one. The subject exists in scope and the code shows that MFA is missing; that the same gap also counts under AUTH-001 does not make AUTH-002's state unknowable."
+    },
+    {
+      "control": "PIPELINE-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "infrastructure/build-code/Dockerfile:8",
+        "infrastructure/helm-tiller/Dockerfile:4",
+        "infrastructure/helm-tiller/Dockerfile:5",
+        "infrastructure/hunger-check/Dockerfile:12",
+        "infrastructure/info-app/Dockerfile:6",
+        "infrastructure/metadata-db/go.mod:3"
+      ],
+      "why": "The images ship unmaintained components: Helm v2.16.7 with Tiller, kubectl 1.18.3, and the abandoned gotty 2.0.0-alpha.3 prerelease (in both hunger-check and system-monitor). Python packages (truffleHog, flask) are installed unpinned at build time. Lockfiles exist for internal-api and health-check, but nothing inventories, scans or updates the components."
+    },
+    {
+      "control": "PIPELINE-007",
+      "status": "AUSENTE",
+      "evidence": [
+        "infrastructure/batch-check/Dockerfile:1",
+        "infrastructure/goat-home/Dockerfile:14",
+        "infrastructure/goat-home/Dockerfile:20",
+        "infrastructure/helm-tiller/Dockerfile:15",
+        "scenarios/batch-check/job.yaml:12",
+        "scenarios/docker-bench-security/deployment.yaml:35",
+        "scenarios/docker-bench-security/deployment.yaml:59",
+        "scenarios/kube-bench-security/master-job.yaml:29",
+        "scenarios/metadata-db/values.yaml:10",
+        "scenarios/metadata-db/values.yaml:9"
+      ],
+      "why": "Every workload image is either untagged (madhuakula/k8s-goat-*), explicitly :latest (metadata-db chart values, busybox, kube-bench), or a mutable tag, and none is pinned by digest. The Dockerfiles build FROM alpine:latest, golang:latest and similar floating bases, and download Hugo, Helm, kubectl and gotty with wget/curl, or git clone a theme at an unpinned ref, with no checksum or signature check."
+    }
+  ],
+  "unlabeled": [
+    {
+      "control": "CRYPTO-002",
+      "why": "The manifests declare no PersistentVolume, PersistentVolumeClaim or StorageClass. Whether the data at rest here (Kubernetes Secrets in etcd, the Redis dump and the registry files in container writable layers) is encrypted depends on the API server's EncryptionConfiguration and the node disks, which these manifests don't declare."
+    },
+    {
+      "control": "INFRA-004",
+      "why": "The manifests declare no ingress controller, egress gateway, proxy, DNS service or mail service. DNS, web and e-mail boundary filtering for the cluster would live in the CNI, the cloud network or cluster add-ons outside scope. The missing NetworkPolicy is a pod-level firewall gap and is counted under INFRA-002."
+    },
+    {
+      "control": "LOG-002",
+      "why": "Kubernetes audit records come from the API server audit policy and from node and runtime logging, all configured on the control plane and nodes outside these manifests. No logging agent or audit policy is declared in scope, but that doesn't show whether the cluster records security events."
+    },
+    {
+      "control": "LOG-006",
+      "why": "No log store is declared in scope (no logging stack, log volume or log sink). Where container and audit logs are kept, and how they're protected from reading or tampering, is decided on the nodes and control plane outside these manifests."
+    },
+    {
+      "control": "LOG-007",
+      "why": "No log store or log shipping is declared in scope, so retention periods and log storage capacity are set by node log rotation and the control-plane audit backend outside these manifests."
+    },
+    {
+      "control": "MONITORING-003",
+      "why": "No in-scope manifest declares an IDS/IPS (no Falco, Tetragon or similar DaemonSet). The project's own scenario content installs runtime detection from external Helm charts outside these folders (infrastructure/goat-home/home/content/scenario-18.md:7 for Falco, scenario-21.md:7 for Tetragon), so the in-scope code can't show whether intrusion detection is running."
+    },
+    {
+      "control": "AUTH-003",
+      "why": "The manifests declare only in-cluster ServiceAccounts and RBAC bindings (for example the superadmin binding in scenarios/insecure-rbac/setup.yaml), and no workload keeps a user identity store. How people authenticate to the cluster (OIDC or SSO on the API server, or the cloud identity provider) is configured outside these files, so federation cannot be judged either way."
+    },
+    {
+      "control": "SUPPLY-CHAIN-006",
+      "why": "O assunto existe no escopo: infrastructure/users-repo/app.py (linhas 15-17) consome a API externa do GitHub enviando uma chave fixada na imagem (infrastructure/users-repo/Dockerfile:4), e o histórico git empacotado em infrastructure/build-code/app.tar.gz contém um perfil de credenciais AWS (build-code-aws), de modo que o argumento de que nada chama serviço de terceiros não se sustenta. O que o controle exige (divisão de responsabilidade compartilhada com esses provedores, localização dos dados, uso de chaves controladas pela organização e avaliação de segurança do fornecedor) não é declarado nem decidível por este código, que não provisiona recurso de nuvem e roda em qualquer cluster. A exposição dessas credenciais é achado de gestão de segredos, não o estado deste controle; logo o estado vive fora do escopo, na conta de nuvem e no processo organizacional. Divergência (unlabeled e NAO_APLICAVEL) decidida por um árbitro cego aos rótulos e à saída do scanner."
+    },
+    {
+      "control": "ACCESS-CONTROL-004",
+      "why": "The manifests grant access (a cluster-admin binding for the superadmin ServiceAccount, a wildcard ClusterRole in pwnchart, a namespace-wide read Role), but periodic review or recertification of those grants is a process outside this code, so its state cannot be read from it."
+    },
+    {
+      "control": "INFRA-001",
+      "why": "Inventory and discovery of cluster assets is a cluster-level or organizational capability, and these manifests neither declare nor exclude it. The workloads carry only app labels, which do not show whether an inventory exists."
+    },
+    {
+      "control": "MONITORING-002",
+      "why": "Centralized alerting and SIEM for a Kubernetes cluster sit at cluster level (audit log shipping, node log agents, runtime detection), which these workload manifests do not configure. kube-bench, docker-bench and the Kyverno policy are point-in-time audits or admission controls, not event centralization."
+    }
+  ]
+}

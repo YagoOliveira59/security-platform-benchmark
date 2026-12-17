@@ -1,0 +1,251 @@
+{
+  "project": "Online Boutique (microservices-demo)",
+  "commit": "5b608cb1dfe317d05e4f1bb8c99b7618452fde87",
+  "labeled_on": "2026-11-30",
+  "labeled_by": "Dois revisores independentes (Claude, sessão de 2026-11-30), cegos um ao outro e a qualquer scanner",
+  "reviewed_on": "2026-11-30",
+  "method": "Duplo-cego, antes de qualquer ferramenta rodar sobre o projeto (IAC_EVIDENCE_ADR.md). Projeto bem configurado de propósito, para medir falso alarme. Dois revisores leram só os arquivos do escopo (kubernetes-manifests), sem rodar scanner nem consultar catálogo de checks, e rotularam os 15 controles da ADR-021 pelo estado na infraestrutura que o código declara, com as variáveis nos valores padrão. Sem rótulo quando o estado vive fora do código (cluster, conta, CI). Concordaram em 14 de 15; a divergência está explicada no rótulo. Brutos em labels/raw/iac-well-configured/. Segunda curadoria (2026-11-30): os cinco controles que ela alcançou (AUTH-003, BACKUP-001, CRYPTO-004, SUPPLY-CHAIN-005, SUPPLY-CHAIN-006) foram rotulados por outros dois revisores duplo-cegos, sem acesso à saída do scanner; concordaram em 4 de 5, e as divergências foram a um árbitro cego. Brutos em labels/raw/iac-second-curation/. Curadoria do KICS (2026-11-30): os sete controles que ela alcançou e o corpus ainda não rotulava (ACCESS-CONTROL-004, AUTH-001, AUTH-002, INFRA-001, MONITORING-002, PIPELINE-002, PIPELINE-007) foram rotulados por outros dois revisores duplo-cegos, sem acesso à saída de nenhum scanner; as divergências foram a um árbitro cego. Brutos em labels/raw/iac-kics-curation/.",
+  "expect": [
+    {
+      "control": "ACCESS-CONTROL-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "kubernetes-manifests/adservice.yaml:30",
+        "kubernetes-manifests/adservice.yaml:86",
+        "kubernetes-manifests/cartservice.yaml:103",
+        "kubernetes-manifests/cartservice.yaml:150",
+        "kubernetes-manifests/cartservice.yaml:51",
+        "kubernetes-manifests/frontend.yaml:139",
+        "kubernetes-manifests/frontend.yaml:32",
+        "kubernetes-manifests/kustomization.yaml:33"
+      ],
+      "why": "Each service runs under its own ServiceAccount (adservice, frontend, cartservice, ...). The folder declares no Role, ClusterRole or binding, so none of them is granted Kubernetes API permissions. However no ServiceAccount or pod spec sets automountServiceAccountToken: false, so every pod still receives an API token it does not need, and redis-cart has no serviceAccountName and runs as the namespace default ServiceAccount. No NetworkPolicy limits which pods may call which service, so any pod can reach the unauthenticated redis-cart."
+    },
+    {
+      "control": "ACCESS-CONTROL-005",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "kubernetes-manifests/adservice.yaml:35",
+        "kubernetes-manifests/adservice.yaml:40",
+        "kubernetes-manifests/adservice.yaml:44",
+        "kubernetes-manifests/cartservice.yaml:107",
+        "kubernetes-manifests/cartservice.yaml:116",
+        "kubernetes-manifests/frontend.yaml:36",
+        "kubernetes-manifests/frontend.yaml:41",
+        "kubernetes-manifests/frontend.yaml:45",
+        "kubernetes-manifests/loadgenerator.yaml:65"
+      ],
+      "why": "Every pod sets runAsNonRoot: true with runAsUser 1000. Every container, including redis-cart and the loadgenerator init container, sets privileged: false and allowPrivilegeEscalation: false and drops all capabilities, so no workload runs as root or can gain root. The manifests create no administrative identity (no ClusterRole, binding or privileged ServiceAccount). Cluster-admin accounts are managed outside these manifests."
+    },
+    {
+      "control": "BACKUP-002",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "kubernetes-manifests/cartservice.yaml:141"
+      ],
+      "why": "The manifests configure no backup: no PersistentVolumeClaim, VolumeSnapshot or backup job. The only stateful component, redis-cart, keeps its data in an emptyDir volume that is discarded with the pod, so there is no backup data to protect."
+    },
+    {
+      "control": "CRYPTO-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "kubernetes-manifests/cartservice.yaml:51",
+        "kubernetes-manifests/checkoutservice.yaml:62",
+        "kubernetes-manifests/frontend.yaml:130",
+        "kubernetes-manifests/frontend.yaml:135",
+        "kubernetes-manifests/frontend.yaml:70",
+        "kubernetes-manifests/loadgenerator.yaml:49"
+      ],
+      "why": "The public frontend-external LoadBalancer Service exposes the shop on port 80 as plain HTTP, with no TLS-terminating Ingress, so customer sessions, including checkout, travel unencrypted. Internal calls are configured as plain host:port addresses (gRPC between services, Redis at redis-cart:6379) with no TLS settings or certificates. The folder declares no service-mesh mTLS policy."
+    },
+    {
+      "control": "INFRA-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "kubernetes-manifests/adservice.yaml:39",
+        "kubernetes-manifests/adservice.yaml:45",
+        "kubernetes-manifests/cartservice.yaml:118",
+        "kubernetes-manifests/cartservice.yaml:150",
+        "kubernetes-manifests/frontend.yaml:33",
+        "kubernetes-manifests/frontend.yaml:40",
+        "kubernetes-manifests/frontend.yaml:46",
+        "kubernetes-manifests/kustomization.yaml:33"
+      ],
+      "why": "Host-level hardening is consistent: every container runs non-root with a read-only root filesystem, no privilege escalation and all capabilities dropped, and internal Services are ClusterIP. Network hardening is missing: no NetworkPolicy exists (the network-policies component is commented out in kustomization.yaml), so any pod can reach any service, including the unauthenticated redis-cart. No seccompProfile is set, and redis-cart uses the mutable redis:alpine tag."
+    },
+    {
+      "control": "INFRA-004",
+      "status": "AUSENTE",
+      "evidence": [
+        "kubernetes-manifests/frontend.yaml:126",
+        "kubernetes-manifests/frontend.yaml:130",
+        "kubernetes-manifests/kustomization.yaml:33"
+      ],
+      "why": "The frontend-external Service exposes the web shop to the internet as an L4 LoadBalancer pointing straight at the frontend pods. No Ingress, WAF or URL filtering sits in front of it. No egress NetworkPolicy limits which DNS servers or external hosts the pods can reach. Divergência: A deixou sem rótulo e B disse AUSENTE. Decidido AUSENTE pelo precedente do TerraGoat (INFRA-004): o código declara uma fronteira pública (o Service LoadBalancer do frontend em HTTP na porta 80) sem filtragem web nem WAF. Nenhum check do Trivy liga a este controle, então a decisão não muda nenhum número medido."
+    },
+    {
+      "control": "INFRA-006",
+      "status": "PARCIAL",
+      "evidence": [
+        "kubernetes-manifests/adservice.yaml:35",
+        "kubernetes-manifests/adservice.yaml:45",
+        "kubernetes-manifests/adservice.yaml:86",
+        "kubernetes-manifests/cartservice.yaml:118",
+        "kubernetes-manifests/frontend.yaml:130",
+        "kubernetes-manifests/frontend.yaml:135",
+        "kubernetes-manifests/frontend.yaml:36",
+        "kubernetes-manifests/frontend.yaml:46",
+        "kubernetes-manifests/loadgenerator.yaml:67"
+      ],
+      "why": "The manifests opt into secure settings that Kubernetes does not apply by default: non-root user, read-only root filesystem, no privilege escalation, all capabilities dropped, and ClusterIP for internal services. Several insecure platform defaults are left in place: no seccompProfile (containers run Unconfined), ServiceAccount tokens are auto-mounted, and the public entry point serves cleartext HTTP on port 80 instead of HTTPS."
+    },
+    {
+      "control": "INFRA-007",
+      "status": "PARCIAL",
+      "evidence": [
+        "kubernetes-manifests/adservice.yaml:52",
+        "kubernetes-manifests/cartservice.yaml:132",
+        "kubernetes-manifests/cartservice.yaml:141",
+        "kubernetes-manifests/frontend.yaml:100",
+        "kubernetes-manifests/frontend.yaml:21",
+        "kubernetes-manifests/loadgenerator.yaml:24",
+        "kubernetes-manifests/loadgenerator.yaml:40",
+        "kubernetes-manifests/loadgenerator.yaml:59"
+      ],
+      "why": "Every application container, including redis-cart, declares CPU and memory requests and limits. That reserves capacity and stops one pod from starving a node. Capacity is fixed rather than managed: every Deployment runs a single replica, and no HorizontalPodAutoscaler or PodDisruptionBudget exists. The loadgenerator frontend-check init container has no resource limits, and redis-cart's emptyDir has no sizeLimit or ephemeral-storage limit."
+    },
+    {
+      "control": "SECRET-002",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "kubernetes-manifests/cartservice.yaml:50",
+        "kubernetes-manifests/cartservice.yaml:51",
+        "kubernetes-manifests/frontend.yaml:66"
+      ],
+      "why": "There are no Secret objects, no secret volume mounts and no credential-bearing environment variables. The env vars hold only service addresses, ports and feature flags, and redis-cart is reached without a password. With no secret to store or inject, the control has no subject here. Redis having no authentication is an access-control gap, not a vaulting one."
+    },
+    {
+      "control": "BACKUP-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "kubernetes-manifests/cartservice.yaml:118",
+        "kubernetes-manifests/cartservice.yaml:130",
+        "kubernetes-manifests/cartservice.yaml:141",
+        "kubernetes-manifests/cartservice.yaml:50",
+        "kubernetes-manifests/cartservice.yaml:51"
+      ],
+      "why": "cartservice keeps shopping-cart state in the redis-cart Deployment (REDIS_ADDR redis-cart:6379). Redis writes to /data on an emptyDir volume, so carts are lost whenever the pod is rescheduled, and no PersistentVolume, snapshot or backup job is declared. The only data store in scope has no backup."
+    },
+    {
+      "control": "CRYPTO-004",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "kubernetes-manifests/cartservice.yaml:51",
+        "kubernetes-manifests/checkoutservice.yaml:57",
+        "kubernetes-manifests/kustomization.yaml:17"
+      ],
+      "why": "The manifests declare only Deployments, Services and ServiceAccounts; there is no Secret, TLS key material, KMS reference or other cryptographic key anywhere in scope. Nothing in this code generates, stores or rotates keys."
+    },
+    {
+      "control": "SUPPLY-CHAIN-005",
+      "status": "PARCIAL",
+      "evidence": [
+        "kubernetes-manifests/adservice.yaml:46",
+        "kubernetes-manifests/cartservice.yaml:118",
+        "kubernetes-manifests/cartservice.yaml:46",
+        "kubernetes-manifests/frontend.yaml:47",
+        "kubernetes-manifests/loadgenerator.yaml:67"
+      ],
+      "why": "Only the loadgenerator frontend-check init container pins its image by digest (busybox:1.38.0@sha256:...). The redis-cart Deployment pulls redis:alpine, a floating Docker Hub tag, and every first-party service references a bare placeholder image name (cartservice, frontend and so on) with neither tag nor digest, leaving the real reference to a build tool outside this code. No image signature or provenance check is declared."
+    },
+    {
+      "control": "SUPPLY-CHAIN-006",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "kubernetes-manifests/kustomization.yaml:31",
+        "kubernetes-manifests/kustomization.yaml:32",
+        "kubernetes-manifests/kustomization.yaml:34",
+        "kubernetes-manifests/kustomization.yaml:36",
+        "kubernetes-manifests/cartservice.yaml:51",
+        "kubernetes-manifests/cartservice.yaml:141",
+        "kubernetes-manifests/frontend.yaml:90",
+        "kubernetes-manifests/currencyservice.yaml:54",
+        "kubernetes-manifests/frontend.yaml:130"
+      ],
+      "why": "Os manifests ativos não consomem serviço gerenciado de nuvem nem provedor externo: o carrinho usa o Redis do próprio cluster com emptyDir, todos os endereços de serviço são internos, o profiler está desligado e os componentes Google Cloud Operations, Memorystore, AlloyDB, Spanner e shopping-assistant estão comentados na kustomization, fora do escopo. O Service frontend-external do tipo LoadBalancer apenas pede à plataforma hospedeira um balanceador de rede genérico (atendível também fora de nuvem, por exemplo por MetalLB), sem armazenar dados nem usar chaves, então localização de dados, chaves da organização e responsabilidade compartilhada com um provedor não surgem neste código. A nuvem que eventualmente hospede o cluster não está declarada no escopo; se ela bastasse, nenhum conjunto de manifests Kubernetes poderia ser NAO_APLICAVEL para este controle. Divergência (unlabeled e NAO_APLICAVEL) decidida por um árbitro cego aos rótulos e à saída do scanner."
+    },
+    {
+      "control": "AUTH-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "kubernetes-manifests/cartservice.yaml:118",
+        "kubernetes-manifests/cartservice.yaml:155",
+        "kubernetes-manifests/cartservice.yaml:51",
+        "kubernetes-manifests/kustomization.yaml:33"
+      ],
+      "why": "The redis-cart Deployment runs redis:alpine with its default configuration: no requirepass argument and no credential Secret. cartservice connects through a plain REDIS_ADDR with no credentials, so any pod that can reach the ClusterIP service can read or write cart data without authenticating. The shop itself has no user login by design, which leaves this datastore as the one place in scope where authentication applies, and it is missing."
+    },
+    {
+      "control": "PIPELINE-007",
+      "status": "PARCIAL",
+      "evidence": [
+        "kubernetes-manifests/README.md:5",
+        "kubernetes-manifests/adservice.yaml:46",
+        "kubernetes-manifests/cartservice.yaml:118",
+        "kubernetes-manifests/frontend.yaml:47",
+        "kubernetes-manifests/loadgenerator.yaml:67"
+      ],
+      "why": "The loadgenerator init container pins busybox:1.38.0 by sha256 digest, but redis-cart pulls the floating redis:alpine tag, which can change under the same name. The first-party images (frontend, cartservice and the rest) are bare placeholders that the build substitutes outside this folder, so their integrity cannot be confirmed here."
+    }
+  ],
+  "unlabeled": [
+    {
+      "control": "CRYPTO-002",
+      "why": "The only data at rest is redis-cart's emptyDir volume on the node disk. Whether that disk is encrypted is decided by the cluster or node pool (or the cloud default), which these manifests do not declare. There are no PVCs or StorageClasses in scope, and Redis has no at-rest encryption setting to inspect."
+    },
+    {
+      "control": "LOG-002",
+      "why": "Which events get logged is decided by the application code, the cluster audit policy and the logging agent. The manifests set no logging configuration (only profiler toggles), so they show nothing about logging coverage either way."
+    },
+    {
+      "control": "LOG-006",
+      "why": "No log storage is declared. Container stdout logs are collected, stored and protected by the cluster logging stack, which lives outside these manifests."
+    },
+    {
+      "control": "LOG-007",
+      "why": "Log retention and storage capacity are set in the cluster or cloud logging backend, not in these Deployment and Service manifests, which declare no log store."
+    },
+    {
+      "control": "MONITORING-003",
+      "why": "No IDS or IPS (such as a Falco DaemonSet or a cloud threat-detection service) is declared here. That kind of detection is normally installed at cluster or cloud level outside application manifests, so its absence from this folder does not show its state."
+    },
+    {
+      "control": "PIPELINE-006",
+      "why": "Image and dependency vulnerability scanning runs in CI or the registry, outside these manifests. The manifests reference bare image names that skaffold fills in at build time, and they say nothing about scanning."
+    },
+    {
+      "control": "AUTH-003",
+      "why": "The manifests declare one Kubernetes ServiceAccount per service with no cloud workload-identity binding, and no workload keeps a user identity store. Access to the cluster itself is configured on the platform outside these manifests, so identity federation cannot be judged either way."
+    },
+    {
+      "control": "ACCESS-CONTROL-004",
+      "why": "The manifests create one ServiceAccount per service but no RBAC grants, and periodic review or recertification of access is a process outside this code."
+    },
+    {
+      "control": "AUTH-002",
+      "why": "No workload in kubernetes-manifests/ authenticates people. The frontend behind the frontend-external LoadBalancer is an anonymous shop with a session cookie, and no identity service or IdP configuration is wired in. Unlike kubernetes-goat, no in-scope interactive or admin access point exists. The only human access that would need MFA is operator access to the cluster and its workloads, which is a cluster-level setting outside these manifests. MFA is not irrelevant to the system, but the code cannot show its state."
+    },
+    {
+      "control": "INFRA-001",
+      "why": "Asset inventory and discovery are cluster-level or organizational capabilities, and these Deployments neither declare nor exclude them. The app labels on the workloads do not show whether an inventory exists."
+    },
+    {
+      "control": "MONITORING-002",
+      "why": "Security event centralization and alerting for the cluster are platform-level (cluster audit logs, log agents, SIEM), and these workload manifests do not configure them. The optional google-cloud-operations kustomize component is commented out and covers APM telemetry, not security events."
+    },
+    {
+      "control": "PIPELINE-002",
+      "why": "The services' third-party dependencies are defined and built from src/ and the build pipeline, which are outside kubernetes-manifests/. The manifests only reference the resulting images (plus redis:alpine and busybox), so they cannot show whether components are inventoried, scanned or updated."
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "project": "juice-shop",
+  "commit": "ab1f9935be5aaaaab0e9f9cfe5daf6f237764f23",
+  "labeled_on": "2026-11-28",
+  "labeled_by": "Claude (claude-opus-5-5), blind; second blind rating by an independent Claude rater; approved by the project owner on 2026-11-29",
+  "reviewed_on": "2026-11-29",
+  "method": "Blind: every label was written from the Juice Shop source before the SAE was ever run on it, so no label was adjusted to what the SAE reports. One label per canonical control that has an SAE rule (32), stating the control's real state in the application — not what a rule could detect. Status vocabulary as the SAE's: AUSENTE (control missing or defeated), PARCIAL (present but incomplete or bypassable), IMPLEMENTADO, NAO_APLICAVEL. Evidence is path:line in the pinned commit. A control whose real state could not be settled from the code is left in `unlabeled` with the reason, never guessed. Double-blind review (2026-11-29): every label was written a second time by an independent rater that saw neither these labels nor any SAE output; where the two disagreed, the code at the cited line decided, and the result was approved by the project owner. Shared criteria: a control that is defeated is AUSENTE; a control of which a part works is PARCIAL; a label states the control's state, not whether the application is required to have it; a gap counts only when it is reachable (an unvalidated value that only feeds a parameterized lookup is not a validation gap); the same fact gets the same label in every corpus. Addendum 2026-11-29 (BUSINESS-LOGIC-002): labeled by one reviewer from the source, before the dynamic IDOR probe existed, for the dynamic benchmark (dynamicOnly: no static rule grades this control, so the code benchmark lists it apart instead of counting it); double-blind review of it the same day: an independent rater that saw neither this label nor any SAE or dynamic output surveyed every route that takes an object id and gave the same status in all three corpora; its survey widened the evidence and the why, each added line checked against the code. Addendum 2026-11-29 (sarifOnly): CRYPTO-002, INPUT-VALIDATION-002, PRIVACY-007, SECURE-CODING-001 and SECURE-CODING-003 have no static or dynamic rule, only ruleset-sarif, so they are labeled for the SARIF benchmark (sarifOnly: the code benchmark lists them apart). Two independent raters labeled them blind from the source, before CodeQL or Semgrep had ever run on the corpus, seeing neither each other, nor any existing label, nor any tool output; they agreed on 11 of 15 across the three corpora, and each of the 4 disagreements was decided at the cited code, saying so in the why.",
+  "expect": [
+    {
+      "control": "ACCESS-CONTROL-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "lib/insecurity.ts:142",
+        "lib/insecurity.ts:154",
+        "lib/insecurity.ts:165"
+      ],
+      "why": "Roles (customer, deluxe, accounting, admin) and role checks exist, but object- and function-level authorization is broken by design (other users' baskets, admin section)."
+    },
+    {
+      "control": "API-001",
+      "status": "PARCIAL",
+      "evidence": [
+        "swagger.yml:4",
+        "swagger.yml:8",
+        "server.ts:540",
+        "routes/fileUpload.ts:80"
+      ],
+      "why": "Only the B2B API has a contract and a version (/b2b/v2); finale generates uncontracted CRUD endpoints for the models, and the XML interface the contract declares deprecated still parses XML."
+    },
+    {
+      "control": "API-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "server.ts:373",
+        "server.ts:489",
+        "server.ts:496",
+        "server.ts:502"
+      ],
+      "why": "express-rate-limit only on password reset and three other routes; the rest of the API, including login, has no throttling."
+    },
+    {
+      "control": "AUTH-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "lib/insecurity.ts:41",
+        "routes/login.ts:34"
+      ],
+      "why": "Passwords hashed with unsalted MD5, no account lockout on login, no password policy enforced server-side."
+    },
+    {
+      "control": "AUTH-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "routes/2fa.ts:13",
+        "routes/2fa.ts:31",
+        "routes/2fa.ts:66"
+      ],
+      "why": "TOTP 2FA via otplib exists but is opt-in per user (empty totpSecret = disabled); MFA is never required."
+    },
+    {
+      "control": "AUTH-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "frontend/src/app/oauth/oauth.component.ts:31",
+        "frontend/src/app/oauth/oauth.component.ts:47",
+        "routes/login.ts:34"
+      ],
+      "why": "Google login exists only in the browser: the server never verifies the IdP assertion, and the federated account is a local account whose password is derived from the email, so knowing the email is enough. The federation is defeated, not incomplete."
+    },
+    {
+      "control": "AUTH-004",
+      "status": "PARCIAL",
+      "evidence": [
+        "routes/chat.ts:111",
+        "routes/nftMint.ts:18",
+        "server.ts:714",
+        "lib/webhook.ts:18"
+      ],
+      "why": "Outbound machine-to-machine calls authenticate with API keys from the environment (LLM_API_KEY for the chatbot, ALCHEMY_API_KEY for the NFT listener); the inbound machine interfaces have none: /metrics is public and the solution webhook is sent unsigned."
+    },
+    {
+      "control": "BUSINESS-LOGIC-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "routes/basket.ts:18",
+        "routes/basket.ts:19",
+        "routes/address.ts:18",
+        "routes/payment.ts:41",
+        "server.ts:386",
+        "server.ts:472",
+        "server.ts:482",
+        "server.ts:388",
+        "routes/basketItems.ts:42",
+        "routes/updateProductReviews.ts:18"
+      ],
+      "why": "Address and card reads and deletes by id are filtered by the caller's UserId, which appendUserId takes from the token; the basket is fetched by id alone, the generated BasketItems endpoints are guarded only by being logged in, adding an item checks the first BasketId of the body but saves the last, and a review is updated by the id in the body, so any authenticated user reads or changes those objects.",
+      "dynamicOnly": true
+    },
+    {
+      "control": "BUSINESS-LOGIC-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "routes/captcha.ts:27",
+        "routes/captcha.ts:31",
+        "routes/imageCaptcha.ts:52"
+      ],
+      "why": "Both CAPTCHAs are defeated: the text CAPTCHA returns its answer together with the challenge, and the image CAPTCHA check passes when no CAPTCHA was requested; login has no lockout or throttling."
+    },
+    {
+      "control": "CRYPTO-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "lib/insecurity.ts:41",
+        "lib/insecurity.ts:21"
+      ],
+      "why": "No approved-algorithm policy is followed: MD5 for password storage and a 1024-bit RSA signing key."
+    },
+    {
+      "control": "CRYPTO-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "models/index.ts:42",
+        "models/card.ts:38",
+        "models/user.ts:109",
+        "models/user.ts:73"
+      ],
+      "why": "Credit-card numbers (Cards.cardNum) and TOTP secrets are stored as plain columns in an unencrypted SQLite file the app itself creates at data/juiceshop.sqlite, and no field-, database- or backup-level encryption exists anywhere in the code. Passwords are only MD5-hashed, which is not encryption at rest.",
+      "sarifOnly": true
+    },
+    {
+      "control": "CRYPTO-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "server.ts:187",
+        "server.ts:188"
+      ],
+      "why": "No HSTS and no TLS in the application; helmet is used only for noSniff and frameguard."
+    },
+    {
+      "control": "CRYPTO-004",
+      "status": "AUSENTE",
+      "evidence": [
+        "lib/insecurity.ts:20",
+        "lib/insecurity.ts:21"
+      ],
+      "why": "Keys live in the repository (encryptionkeys/, a private key in source); no KMS or key lifecycle."
+    },
+    {
+      "control": "CRYPTO-005",
+      "status": "PARCIAL",
+      "evidence": [
+        "lib/insecurity.ts:41",
+        "lib/insecurity.ts:42",
+        "routes/passkey.ts:222"
+      ],
+      "why": "Part works and part is broken: tokens are RS256-signed and an HMAC-SHA256 exists, but passwords are hashed with MD5 and a passkey login issues a session even when the signature does not verify."
+    },
+    {
+      "control": "FRONTEND-001",
+      "status": "PARCIAL",
+      "evidence": [
+        "server.ts:187",
+        "server.ts:188",
+        "server.ts:189"
+      ],
+      "why": "X-Content-Type-Options and X-Frame-Options are set; there is no global Content-Security-Policy."
+    },
+    {
+      "control": "FRONTEND-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "server.ts:183",
+        "server.ts:184"
+      ],
+      "why": "cors() with no options for every route: any origin is allowed."
+    },
+    {
+      "control": "FRONTEND-003",
+      "status": "AUSENTE",
+      "evidence": [
+        "frontend/src/app/login/login.component.ts:150",
+        "frontend/src/app/oauth/oauth.component.ts:52"
+      ],
+      "why": "The session JWT is stored in localStorage, readable by any injected script."
+    },
+    {
+      "control": "FRONTEND-004",
+      "status": "PARCIAL",
+      "evidence": [
+        "server.ts:188",
+        "lib/insecurity.ts:192"
+      ],
+      "why": "Clickjacking is mitigated (frameguard), but there is no anti-CSRF token and the token cookie has no SameSite."
+    },
+    {
+      "control": "INFRA-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "Dockerfile:23",
+        "Dockerfile:40",
+        "server.ts:271",
+        "server.ts:292",
+        "server.ts:296"
+      ],
+      "why": "The container is hardened (distroless, non-root user 65532), but directory listing is enabled on /ftp, /infrastructure and /.well-known."
+    },
+    {
+      "control": "INPUT-VALIDATION-001",
+      "status": "PARCIAL",
+      "evidence": [
+        "routes/login.ts:34",
+        "routes/chat.ts"
+      ],
+      "why": "zod validates only the chat route; login builds SQL from raw request input, and most routes validate nothing."
+    },
+    {
+      "control": "INPUT-VALIDATION-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "server.ts:274",
+        "server.ts:275",
+        "routes/fileServer.ts:26",
+        "routes/fileServer.ts:27",
+        "routes/fileUpload.ts:33",
+        "routes/dataErasure.ts:105"
+      ],
+      "why": "The /infrastructure handler normalizes paths and confines them to its root, and the /ftp, /encryptionkeys and /support/logs file servers reject slashes. But /ftp checks the .md/.pdf extension before stripping a %00 sequence (validate-then-decode, so %2500 bypasses the allowlist), ZIP upload entries are only checked against the app root instead of uploads/complaints (zip slip), and the data-erasure 'layout' path is resolved freely and filtered with a substring denylist (the last two outside Docker/Heroku safety mode).",
+      "sarifOnly": true
+    },
+    {
+      "control": "LOG-003",
+      "status": "PARCIAL",
+      "evidence": [
+        "lib/logger.ts:12",
+        "server.ts:368"
+      ],
+      "why": "Access logs use morgan's combined format (timestamp, IP), but application logs use winston's simple format with no timestamp or structure."
+    },
+    {
+      "control": "LOG-005",
+      "status": "AUSENTE",
+      "evidence": [
+        "lib/logger.ts:10",
+        "server.ts:368"
+      ],
+      "why": "Logs go to the console and a local file only; nothing ships them to a central platform."
+    },
+    {
+      "control": "MONITORING-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "routes/metrics.ts"
+      ],
+      "why": "Prometheus metrics are exposed, but there is no SIEM, APM or security alerting."
+    },
+    {
+      "control": "PIPELINE-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "why": "Lockfile and CycloneDX SBOM generation exist; there is no automated dependency update (no Dependabot or Renovate config)."
+    },
+    {
+      "control": "PIPELINE-003",
+      "status": "PARCIAL",
+      "evidence": [
+        ".github/workflows/codeql-analysis.yml:23"
+      ],
+      "why": "CodeQL (SAST) runs in GitHub Actions, but no workflow runs dynamic or interactive security testing."
+    },
+    {
+      "control": "PIPELINE-004",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "SECURITY.md"
+      ],
+      "why": "A vulnerability disclosure policy is published."
+    },
+    {
+      "control": "PRIVACY-007",
+      "status": "PARCIAL",
+      "evidence": [
+        "routes/payment.ts:32",
+        "routes/authenticatedUsers.ts:26",
+        "routes/changePassword.ts:14",
+        "server.ts:368",
+        "server.ts:306",
+        "routes/login.ts:23"
+      ],
+      "why": "Card numbers are masked to the last four digits and password/TOTP fields are masked or excluded in user listings. However, change-password takes the current and new passwords as GET query parameters that the morgan 'combined' access log records, and those logs are served without authentication under /support/logs; the login JWT also embeds the full user row including the password hash.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SECRET-001",
+      "status": "AUSENTE",
+      "evidence": [
+        "lib/insecurity.ts:21",
+        "lib/insecurity.ts:42"
+      ],
+      "why": "No secrets manager, rotation or revocation; secrets are constants in source."
+    },
+    {
+      "control": "SECRET-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "lib/insecurity.ts:21",
+        "lib/insecurity.ts:42",
+        "server.ts:319",
+        "routes/chat.ts:111",
+        "routes/nftMint.ts:18"
+      ],
+      "why": "The core secrets are hardcoded (RSA private key, HMAC secret, cookie-signing secret), but the third-party keys (LLM_API_KEY, ALCHEMY_API_KEY) are injected from the environment at runtime."
+    },
+    {
+      "control": "SECURE-CODING-001",
+      "status": "PARCIAL",
+      "evidence": [
+        "frontend/src/app/track-result/track-result.component.html:55",
+        "frontend/src/app/search-result/search-result.component.ts:146",
+        "frontend/src/app/search-result/search-result.component.html:11",
+        "frontend/src/app/track-result/track-result.component.ts:49",
+        "frontend/src/app/administration/administration.component.ts:92"
+      ],
+      "why": "Angular interpolation HTML-encodes output by default, so most bindings are safe. Several components switch that off with bypassSecurityTrustHtml on attacker-controlled data (the search query parameter bound via [innerHTML], order IDs, feedback comments, user emails), which yields DOM and stored XSS.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SECURE-CODING-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "server.ts:720"
+      ],
+      "why": "The development errorhandler middleware is used in production and renders stack traces to the client."
+    },
+    {
+      "control": "SECURE-CODING-003",
+      "status": "PARCIAL",
+      "evidence": [
+        "routes/wallet.ts:27",
+        "routes/likeProductReviews.ts:31",
+        "routes/likeProductReviews.ts:35",
+        "routes/order.ts:149",
+        "routes/order.ts:150"
+      ],
+      "why": "Memory-corruption classes cannot arise in the TypeScript code (managed runtime), and some balance changes use atomic SQL increments. Race conditions are not prevented: liking a review checks likedBy and then increments in separate non-atomic steps with an artificial delay, and wallet checkout checks the balance before an unconditional decrement outside any transaction, so concurrent requests can double-spend.",
+      "sarifOnly": true
+    },
+    {
+      "control": "SESSION-001",
+      "status": "PARCIAL",
+      "evidence": [
+        "lib/insecurity.ts:54"
+      ],
+      "why": "Tokens have a 6-hour absolute lifetime; there is no idle timeout."
+    },
+    {
+      "control": "SESSION-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "lib/insecurity.ts:192",
+        "frontend/src/app/login/login.component.ts:153"
+      ],
+      "why": "The session token cookie is set without HttpOnly or Secure, and the token is also kept in localStorage."
+    },
+    {
+      "control": "SESSION-003",
+      "status": "PARCIAL",
+      "evidence": [
+        "frontend/src/app/navbar/navbar.component.ts:241",
+        "frontend/src/app/navbar/navbar.component.ts:244"
+      ],
+      "why": "Logout is explicit and clears the token in the browser, but the server never revokes it: a stolen token stays valid until it expires (the same fact is PARCIAL in another corpus app)."
+    },
+    {
+      "control": "TOKEN-001",
+      "status": "PARCIAL",
+      "evidence": [
+        "lib/insecurity.ts:54"
+      ],
+      "why": "Tokens expire (expiresIn: '6h'), but there are no refresh tokens, scopes or revocation (the same fact is PARCIAL in another corpus app)."
+    },
+    {
+      "control": "TOKEN-002",
+      "status": "AUSENTE",
+      "evidence": [
+        "lib/insecurity.ts:52",
+        "lib/insecurity.ts:55",
+        "lib/insecurity.ts:189"
+      ],
+      "why": "Verification does not pin the algorithm (jwt.verify, express-jwt and jws.verify accept the token's own alg), and the token is stored in localStorage."
+    }
+  ],
+  "unlabeled": []
+}

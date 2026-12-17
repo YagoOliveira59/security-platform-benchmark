@@ -1,0 +1,5857 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "KICS",
+          "version": "2.2.1",
+          "fullName": "Keeping Infrastructure as Code Secure",
+          "informationUri": "https://www.kics.io/",
+          "rules": [
+            {
+              "id": "35113e6f-2c6b-414d-beec-7a9482d3b2d1",
+              "name": "RDS DB Instance Publicly Accessible",
+              "shortDescription": {
+                "text": "RDS DB Instance Publicly Accessible"
+              },
+              "fullDescription": {
+                "text": "RDS must not be defined with public interface, which means the field 'publicly_accessible' should not be set to 'true' (default is 'false')."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#publicly_accessible",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 8,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "8.7"
+              }
+            },
+            {
+              "id": "1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+              "name": "Aurora With Disabled at Rest Encryption",
+              "shortDescription": {
+                "text": "Aurora With Disabled at Rest Encryption"
+              },
+              "fullDescription": {
+                "text": "Amazon Aurora does not have encryption for data at rest enabled. To prevent such a scenario, update the attribute 'StorageEncrypted' to 'true'."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster#storage_encrypted",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.1"
+              }
+            },
+            {
+              "id": "08bd0760-8752-44e1-9779-7bb369b2b4e4",
+              "name": "DB Instance Storage Not Encrypted",
+              "shortDescription": {
+                "text": "DB Instance Storage Not Encrypted"
+              },
+              "fullDescription": {
+                "text": "AWS DB Instance should have its storage encrypted by setting the parameter to 'true'. The storage_encrypted default value is 'false'."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#storage_encrypted",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.1"
+              }
+            },
+            {
+              "id": "cc997676-481b-4e93-aa81-d19f8c5e9b12",
+              "name": "EBS Volume Encryption Disabled",
+              "shortDescription": {
+                "text": "EBS Volume Encryption Disabled"
+              },
+              "fullDescription": {
+                "text": "EBS volumes should be encrypted"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_volume#encrypted",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.1"
+              }
+            },
+            {
+              "id": "e6b4b943-6883-47a9-9739-7ada9568f8ca",
+              "name": "EBS Volume Snapshot Not Encrypted",
+              "shortDescription": {
+                "text": "EBS Volume Snapshot Not Encrypted"
+              },
+              "fullDescription": {
+                "text": "The value on AWS EBS Volume Snapshot Encryptation must be true"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/ebs_snapshot#encrypted",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.2"
+              }
+            },
+            {
+              "id": "63ebcb19-2739-4d3f-aa5c-e8bbb9b85281",
+              "name": "EKS Cluster Encryption Disabled",
+              "shortDescription": {
+                "text": "EKS Cluster Encryption Disabled"
+              },
+              "fullDescription": {
+                "text": "EKS Cluster should be encrypted"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_cluster#encryption_config",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.4"
+              }
+            },
+            {
+              "id": "24e16922-4330-4e9d-be8a-caa90299466a",
+              "name": "ElasticSearch Not Encrypted At Rest",
+              "shortDescription": {
+                "text": "ElasticSearch Not Encrypted At Rest"
+              },
+              "fullDescription": {
+                "text": "Check if ElasticSearch encryption is disabled at Rest"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elasticsearch_domain",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.1"
+              }
+            },
+            {
+              "id": "d7b9d850-3e06-4a75-852f-c46c2e92240b",
+              "name": "Hardcoded AWS Access Key",
+              "shortDescription": {
+                "text": "Hardcoded AWS Access Key"
+              },
+              "fullDescription": {
+                "text": "AWS Access Key should not be hardcoded"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT012",
+                    "index": 6,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "8.4"
+              }
+            },
+            {
+              "id": "1402afd8-a95c-4e84-8b0b-6fb43758e6ce",
+              "name": "Hardcoded AWS Access Key In Lambda",
+              "shortDescription": {
+                "text": "Hardcoded AWS Access Key In Lambda"
+              },
+              "fullDescription": {
+                "text": "Lambda access/secret keys should not be hardcoded"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_function",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT012",
+                    "index": 6,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "8.4"
+              }
+            },
+            {
+              "id": "575a2155-6af1-4026-b1af-d5bc8fe2a904",
+              "name": "IAM Policy Grants Full Permissions",
+              "shortDescription": {
+                "text": "IAM Policy Grants Full Permissions"
+              },
+              "fullDescription": {
+                "text": "IAM policy should not grant full permissions to resources from the get-go, instead of granting permissions gradually as necessary."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT001",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "8.0"
+              }
+            },
+            {
+              "id": "7ebc9038-0bde-479a-acc4-6ed7b6758899",
+              "name": "KMS Key With Vulnerable Policy",
+              "shortDescription": {
+                "text": "KMS Key With Vulnerable Policy"
+              },
+              "fullDescription": {
+                "text": "Checks if the policy is vulnerable and needs updating."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 8,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.1"
+              }
+            },
+            {
+              "id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+              "name": "Missing User Instruction",
+              "shortDescription": {
+                "text": "Missing User Instruction"
+              },
+              "fullDescription": {
+                "text": "Always set a user in the runtime stage of your Dockerfile. Without it, the container defaults to root, even if earlier build stages define a user."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.docker.com/engine/reference/builder/#user",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT005",
+                    "index": 2,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.7"
+              }
+            },
+            {
+              "id": "c91d7ea0-d4d1-403b-8fe1-c9961ac082c5",
+              "name": "Neptune Cluster With IAM Database Authentication Disabled",
+              "shortDescription": {
+                "text": "Neptune Cluster With IAM Database Authentication Disabled"
+              },
+              "fullDescription": {
+                "text": "Neptune Cluster should have IAM Database Authentication enabled"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/neptune_cluster#storage_encrypted",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT001",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.8"
+              }
+            },
+            {
+              "id": "98d59056-f745-4ef5-8613-32bca8d40b7e",
+              "name": "Neptune Database Cluster Encryption Disabled",
+              "shortDescription": {
+                "text": "Neptune Database Cluster Encryption Disabled"
+              },
+              "fullDescription": {
+                "text": "Neptune database cluster storage should have encryption enabled"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/neptune_cluster#storage_encrypted",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.1"
+              }
+            },
+            {
+              "id": "76c0bcde-903d-456e-ac13-e58c34987852",
+              "name": "Passwords And Secrets - AWS Access Key",
+              "shortDescription": {
+                "text": "Passwords And Secrets - AWS Access Key"
+              },
+              "fullDescription": {
+                "text": "Query to find passwords and secrets in infrastructure code."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.kics.io/latest/secrets/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT012",
+                    "index": 6,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.8"
+              }
+            },
+            {
+              "id": "83ab47ff-381d-48cd-bac5-fb32222f54af",
+              "name": "Passwords And Secrets - AWS Secret Key",
+              "shortDescription": {
+                "text": "Passwords And Secrets - AWS Secret Key"
+              },
+              "fullDescription": {
+                "text": "Query to find passwords and secrets in infrastructure code."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.kics.io/latest/secrets/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT012",
+                    "index": 6,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.8"
+              }
+            },
+            {
+              "id": "7f370dd5-eea3-4e5f-8354-3cb2506f9f13",
+              "name": "Passwords And Secrets - Generic Access Key",
+              "shortDescription": {
+                "text": "Passwords And Secrets - Generic Access Key"
+              },
+              "fullDescription": {
+                "text": "Query to find passwords and secrets in infrastructure code."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.kics.io/latest/secrets/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT012",
+                    "index": 6,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.8"
+              }
+            },
+            {
+              "id": "3e2d3b2f-c22a-4df1-9cc6-a7a0aebb0c99",
+              "name": "Passwords And Secrets - Generic Secret",
+              "shortDescription": {
+                "text": "Passwords And Secrets - Generic Secret"
+              },
+              "fullDescription": {
+                "text": "Query to find passwords and secrets in infrastructure code."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.kics.io/latest/secrets/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT012",
+                    "index": 6,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.8"
+              }
+            },
+            {
+              "id": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+              "name": "RDS Storage Not Encrypted",
+              "shortDescription": {
+                "text": "RDS Storage Not Encrypted"
+              },
+              "fullDescription": {
+                "text": "RDS Storage should be encrypted, which means the attribute 'storage_encrypted' should be set to 'true'"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster#storage_encrypted",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.1"
+              }
+            },
+            {
+              "id": "5fb49a69-8d46-4495-a2f8-9c8c622b2b6e",
+              "name": "S3 Bucket Object Not Encrypted",
+              "shortDescription": {
+                "text": "S3 Bucket Object Not Encrypted"
+              },
+              "fullDescription": {
+                "text": "S3 Bucket Object should have server-side encryption enabled"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_object#server_side_encryption",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.1"
+              }
+            },
+            {
+              "id": "381c3f2a-ef6f-4eff-99f7-b169cda3422c",
+              "name": "Sensitive Port Is Exposed To Entire Network",
+              "shortDescription": {
+                "text": "Sensitive Port Is Exposed To Entire Network"
+              },
+              "fullDescription": {
+                "text": "A sensitive port, such as port 23 or port 110, is open for the whole network in either TCP or UDP protocol"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT009",
+                    "index": 14,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.7"
+              }
+            },
+            {
+              "id": "4728cd65-a20c-49da-8b31-9c08b423e4db",
+              "name": "Unrestricted Security Group Ingress",
+              "shortDescription": {
+                "text": "Unrestricted Security Group Ingress"
+              },
+              "fullDescription": {
+                "text": "Security groups allow ingress from 0.0.0.0:0 and/or ::/0"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://www.terraform.io/docs/providers/aws/r/security_group.html",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT009",
+                    "index": 14,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "7.2"
+              }
+            },
+            {
+              "id": "5a2486aa-facf-477d-a5c1-b010789459ce",
+              "name": "EC2 Instance Has Public IP",
+              "shortDescription": {
+                "text": "EC2 Instance Has Public IP"
+              },
+              "fullDescription": {
+                "text": "EC2 Instance should not have a public IP address."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance#associate_public_ip_address",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT009",
+                    "index": 14,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.1"
+              }
+            },
+            {
+              "id": "23b70e32-032e-4fa6-ba5c-82f56b9980e6",
+              "name": "EC2 Instance Monitoring Disabled",
+              "shortDescription": {
+                "text": "EC2 Instance Monitoring Disabled"
+              },
+              "fullDescription": {
+                "text": "EC2 Instance should have detailed monitoring enabled. With detailed monitoring enabled data is available in 1-minute periods"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance#monitoring",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.1"
+              }
+            },
+            {
+              "id": "d1846b12-20c5-4d45-8798-fc35b79268eb",
+              "name": "ECR Image Tag Not Immutable",
+              "shortDescription": {
+                "text": "ECR Image Tag Not Immutable"
+              },
+              "fullDescription": {
+                "text": "ECR should have an image tag be immutable. This prevents image tags from being overwritten."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecr_repository",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 8,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "6.2"
+              }
+            },
+            {
+              "id": "37304d3f-f852-40b8-ae3f-725e87a7cedf",
+              "name": "EKS cluster logging is not enabled",
+              "shortDescription": {
+                "text": "EKS cluster logging is not enabled"
+              },
+              "fullDescription": {
+                "text": "Amazon EKS control plane logging is not enabled"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_cluster#enabled_cluster_log_types",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.1"
+              }
+            },
+            {
+              "id": "20018359-6fd7-4d05-ab26-d4dffccbdf79",
+              "name": "ELB Access Log Disabled",
+              "shortDescription": {
+                "text": "ELB Access Log Disabled"
+              },
+              "fullDescription": {
+                "text": "ELB should have logging enabled to help on error investigation"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elb#enabled",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "6.4"
+              }
+            },
+            {
+              "id": "967eb3e6-26fc-497d-8895-6428beb6e8e2",
+              "name": "Elasticsearch Domain Not Encrypted Node To Node",
+              "shortDescription": {
+                "text": "Elasticsearch Domain Not Encrypted Node To Node"
+              },
+              "fullDescription": {
+                "text": "Elasticsearch Domain encryption should be enabled node to node"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elasticsearch_domain#node_to_node_encryption",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.5"
+              }
+            },
+            {
+              "id": "16c4216a-50d3-4785-bfb2-4adb5144a8ba",
+              "name": "Elasticsearch Domain With Vulnerable Policy",
+              "shortDescription": {
+                "text": "Elasticsearch Domain With Vulnerable Policy"
+              },
+              "fullDescription": {
+                "text": "Elasticsearch Domain policy should avoid wildcard in 'Action' and 'Principal'."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elasticsearch_domain_policy#access_policies",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT001",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "6.5"
+              }
+            },
+            {
+              "id": "acb6b4e2-a086-4f35-aefd-4db6ea51ada2",
+              "name": "Elasticsearch Log Disabled",
+              "shortDescription": {
+                "text": "Elasticsearch Log Disabled"
+              },
+              "fullDescription": {
+                "text": "AWS Elasticsearch should have logs enabled"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/elasticsearch_domain#log_publishing_options",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "6.4"
+              }
+            },
+            {
+              "id": "ffac8a12-322e-42c1-b9b9-81ff85c39ef7",
+              "name": "HTTP Port Open To Internet",
+              "shortDescription": {
+                "text": "HTTP Port Open To Internet"
+              },
+              "fullDescription": {
+                "text": "The HTTP port is open to the internet in a Security Group"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT009",
+                    "index": 14,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "4.9"
+              }
+            },
+            {
+              "id": "88fd05e0-ac0e-43d2-ba6d-fc0ba60ae1a6",
+              "name": "IAM Database Auth Not Enabled",
+              "shortDescription": {
+                "text": "IAM Database Auth Not Enabled"
+              },
+              "fullDescription": {
+                "text": "IAM Database Auth Enabled should be configured to true when using compatible engine and version"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#iam_database_authentication_enabled",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.9"
+              }
+            },
+            {
+              "id": "b4378389-a9aa-44ee-91e7-ef183f11079e",
+              "name": "IAM Policies Attached To User",
+              "shortDescription": {
+                "text": "IAM Policies Attached To User"
+              },
+              "fullDescription": {
+                "text": "IAM policies should be attached only to groups or roles"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy_attachment",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT001",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "4.9"
+              }
+            },
+            {
+              "id": "ba2ed23b-52d3-45ca-be25-f6c358d45abd",
+              "name": "IAM policy allows for data exfiltration",
+              "shortDescription": {
+                "text": "IAM policy allows for data exfiltration"
+              },
+              "fullDescription": {
+                "text": "This policy contains actions that can retrieve information unrestricted and could lead to data exfiltration"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cloudsplaining.readthedocs.io/en/latest/glossary/data-exfiltration/",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT011",
+                    "index": 15,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "3.0"
+              }
+            },
+            {
+              "id": "45cff7b6-3b80-40c1-ba7b-2cf480678bb8",
+              "name": "Neptune Logging Is Disabled",
+              "shortDescription": {
+                "text": "Neptune Logging Is Disabled"
+              },
+              "fullDescription": {
+                "text": "Neptune logging should be enabled"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/neptune_cluster#enable_cloudwatch_logs_exports",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.1"
+              }
+            },
+            {
+              "id": "1dc73fb4-5b51-430c-8c5f-25dcf9090b02",
+              "name": "RDS With Backup Disabled",
+              "shortDescription": {
+                "text": "RDS With Backup Disabled"
+              },
+              "fullDescription": {
+                "text": "Make sure the AWS RDS configuration has automatic backup configured. If the retention period is equal to 0 there is no backup"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT003",
+                    "index": 7,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.4"
+              }
+            },
+            {
+              "id": "8d7f7b8c-6c7c-40f8-baa6-62006c6c7b56",
+              "name": "RDS Without Logging",
+              "shortDescription": {
+                "text": "RDS Without Logging"
+              },
+              "fullDescription": {
+                "text": "RDS does not have any kind of logger"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#enabled_cloudwatch_logs_exports",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.1"
+              }
+            },
+            {
+              "id": "f861041c-8c9f-4156-acfc-5e6e524f5884",
+              "name": "S3 Bucket Logging Disabled",
+              "shortDescription": {
+                "text": "S3 Bucket Logging Disabled"
+              },
+              "fullDescription": {
+                "text": "Server Access Logging should be enabled on S3 Buckets so that all changes are logged and trackable"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.1"
+              }
+            },
+            {
+              "id": "568a4d22-3517-44a6-a7ad-6a7eed88722c",
+              "name": "S3 Bucket Without Versioning",
+              "shortDescription": {
+                "text": "S3 Bucket Without Versioning"
+              },
+              "fullDescription": {
+                "text": "S3 bucket should have versioning enabled"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket#versioning",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT003",
+                    "index": 7,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.7"
+              }
+            },
+            {
+              "id": "65905cec-d691-4320-b320-2000436cb696",
+              "name": "Security Group With Unrestricted Access To SSH",
+              "shortDescription": {
+                "text": "Security Group With Unrestricted Access To SSH"
+              },
+              "fullDescription": {
+                "text": "'SSH' (TCP:22) should not be public in AWS Security Group"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT009",
+                    "index": 14,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.2"
+              }
+            },
+            {
+              "id": "f83121ea-03da-434f-9277-9cd247ab3047",
+              "name": "VPC FlowLogs Disabled",
+              "shortDescription": {
+                "text": "VPC FlowLogs Disabled"
+              },
+              "fullDescription": {
+                "text": "Every VPC resource should have an associated Flow Log"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.1"
+              }
+            },
+            {
+              "id": "52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+              "name": "VPC Subnet Assigns Public IP",
+              "shortDescription": {
+                "text": "VPC Subnet Assigns Public IP"
+              },
+              "fullDescription": {
+                "text": "VPC Subnet should not assign public IP"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/subnet#map_public_ip_on_launch",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT009",
+                    "index": 14,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.2"
+              }
+            },
+            {
+              "id": "fd632aaf-b8a1-424d-a4d1-0de22fd3247a",
+              "name": "VPC Without Network Firewall",
+              "shortDescription": {
+                "text": "VPC Without Network Firewall"
+              },
+              "fullDescription": {
+                "text": "VPC should have a Network Firewall associated"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/networkfirewall_firewall#vpc_id",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT009",
+                    "index": 14,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "5.2"
+              }
+            },
+            {
+              "id": "3ddfa124-6407-4845-a501-179f90c65097",
+              "name": "Authentication Without MFA",
+              "shortDescription": {
+                "text": "Authentication Without MFA"
+              },
+              "fullDescription": {
+                "text": "Users should authenticate with MFA (Multi-factor Authentication) to ensure an extra layer of protection when authenticating"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_user_policy",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT001",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "4.3"
+              }
+            },
+            {
+              "id": "22fbfeac-7b5a-421a-8a27-7a2178bb910b",
+              "name": "CMK Rotation Disabled",
+              "shortDescription": {
+                "text": "CMK Rotation Disabled"
+              },
+              "fullDescription": {
+                "text": "Customer Master Keys (CMK) must have rotation enabled, which means the attribute 'enable_key_rotation' must be set to 'true' when the key is enabled."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key#enable_key_rotation",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "1.4"
+              }
+            },
+            {
+              "id": "0b93729a-d882-4803-bdc3-ac429a21f158",
+              "name": "EC2 Instance Using API Keys",
+              "shortDescription": {
+                "text": "EC2 Instance Using API Keys"
+              },
+              "fullDescription": {
+                "text": "EC2 instances should use roles to be granted access to other AWS services"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance#iam_instance_profile",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT001",
+                    "index": 1,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "2.2"
+              }
+            },
+            {
+              "id": "0e32d561-4b5a-4664-a6e3-a3fa85649157",
+              "name": "ECR Repository Not Encrypted With CMK",
+              "shortDescription": {
+                "text": "ECR Repository Not Encrypted With CMK"
+              },
+              "fullDescription": {
+                "text": "ECR repositories should be encrypted with customer-managed keys to meet stricter security and compliance requirements on access control, monitoring, and key rotation"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecr_repository#encryption_configuration",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT006",
+                    "index": 13,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "3.6"
+              }
+            },
+            {
+              "id": "69e7c320-b65d-41bb-be02-d63ecc0bcc9d",
+              "name": "ECR Repository Without Policy",
+              "shortDescription": {
+                "text": "ECR Repository Without Policy"
+              },
+              "fullDescription": {
+                "text": "ECR Repository should have Policies attached to it"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecr_repository_policy",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "4.2"
+              }
+            },
+            {
+              "id": "b03a748a-542d-44f4-bb86-9199ab4fd2d5",
+              "name": "Healthcheck Instruction Missing",
+              "shortDescription": {
+                "text": "Healthcheck Instruction Missing"
+              },
+              "fullDescription": {
+                "text": "Ensure that HEALTHCHECK is being used. The HEALTHCHECK instruction tells Docker how to test a container to check that it is still working"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://docs.docker.com/engine/reference/builder/#healthcheck",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 8,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "3.6"
+              }
+            },
+            {
+              "id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+              "name": "IAM Access Analyzer Not Enabled",
+              "shortDescription": {
+                "text": "IAM Access Analyzer Not Enabled"
+              },
+              "fullDescription": {
+                "text": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "3.5"
+              }
+            },
+            {
+              "id": "c306ac53-ee5b-41d3-86a9-0fd2722b4e67",
+              "name": "Instance Uses Metadata Service IMDSv1",
+              "shortDescription": {
+                "text": "Instance Uses Metadata Service IMDSv1"
+              },
+              "fullDescription": {
+                "text": "Instance metadata can be accessed with both IMDSv1 or IMDSv2. Although, IMDSv2 service is a session-oriented service, granting additional protection against exposure of metadata information. That version should be used instead of IMDSv1 in order to mitigate those situations."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance.html?lang=typescript#metadata-options",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 8,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "1.0"
+              }
+            },
+            {
+              "id": "720f44cf-285e-4b69-8f72-835e6bc1dceb",
+              "name": "Lambda Function Without Dead Letter Queue",
+              "shortDescription": {
+                "text": "Lambda Function Without Dead Letter Queue"
+              },
+              "fullDescription": {
+                "text": "AWS Lambda Function should be configured for a Dead Letter Queue(DLQ)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_function#dead_letter_config",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 8,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "1.0"
+              }
+            },
+            {
+              "id": "8152e0cf-d2f0-47ad-96d5-d003a76eabd1",
+              "name": "Lambda Functions Without X-Ray Tracing",
+              "shortDescription": {
+                "text": "Lambda Functions Without X-Ray Tracing"
+              },
+              "fullDescription": {
+                "text": "AWS Lambda functions should have TracingConfig enabled. For this, property 'tracing_Config.mode' should have the value 'Active'"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_function#tracing_config",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "3.3"
+              }
+            },
+            {
+              "id": "0ca1017d-3b80-423e-bb9c-6cd5898d34bd",
+              "name": "Lambda IAM InvokeFunction Misconfigured",
+              "shortDescription": {
+                "text": "Lambda IAM InvokeFunction Misconfigured"
+              },
+              "fullDescription": {
+                "text": "Lambda permission may be misconfigured if the action field is not filled in by 'lambda:InvokeFunction'"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_permission",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "2.3"
+              }
+            },
+            {
+              "id": "820882c4-0c07-4686-b1ca-c69241c57470",
+              "name": "Postgres RDS logging disabled",
+              "shortDescription": {
+                "text": "Postgres RDS logging disabled"
+              },
+              "fullDescription": {
+                "text": "Logging of executed database queries should be enabled to help assess performance impact and detect potential malicious activity.Note that these logs might contain password information and other credentials if provided in cleartext. More Information: https://repost.aws/knowledge-center/rds-postgresql-cleartext-logging"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_parameter_group?q=log_statement#argument-reference",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "1.0"
+              }
+            },
+            {
+              "id": "c5b31ab9-0f26-4a49-b8aa-4cc064392f4d",
+              "name": "S3 Bucket Without Enabled MFA Delete",
+              "shortDescription": {
+                "text": "S3 Bucket Without Enabled MFA Delete"
+              },
+              "fullDescription": {
+                "text": "S3 bucket without MFA Delete Enabled. MFA delete cannot be enabled through Terraform, it can be done by adding a MFA device (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable.html) and enabling versioning and MFA delete by using AWS CLI: 'aws s3api put-bucket-versioning --versioning-configuration=Status=Enabled,MFADelete=Enabled --bucket=<BUCKET_NAME> --mfa=<MFA_SERIAL_NUMBER>'. Please, also notice that MFA delete can not be used with lifecycle configurations"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket#mfa_delete",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT007",
+                    "index": 8,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "3.8"
+              }
+            },
+            {
+              "id": "e39f87f5-0abf-488b-864c-63ee1f588140",
+              "name": "S3 bucket notifications disabled",
+              "shortDescription": {
+                "text": "S3 bucket notifications disabled"
+              },
+              "fullDescription": {
+                "text": "S3 bucket notifications provide alerts triggered when certain operations are performed, which might be a helpful indicator for detecting unintended operations that might compromise your infrastructure or even malicious activity."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_notification",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "1.0"
+              }
+            },
+            {
+              "id": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+              "name": "Tags Not Copied to RDS Cluster Snapshot",
+              "shortDescription": {
+                "text": "Tags Not Copied to RDS Cluster Snapshot"
+              },
+              "fullDescription": {
+                "text": "Tags of the RDS Cluster should be copied to the respective snapshots to ensure that snapshots retain important metadata for identification, cost allocation, and resource management"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster#copy_tags_to_snapshot",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT003",
+                    "index": 7,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "1.0"
+              }
+            },
+            {
+              "id": "9630336b-3fed-4096-8173-b9afdfe346a7",
+              "name": "Unscanned ECR Image",
+              "shortDescription": {
+                "text": "Unscanned ECR Image"
+              },
+              "fullDescription": {
+                "text": "Checks if the ECR Image has been scanned"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecr_repository#scan_on_push",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT010",
+                    "index": 10,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "2.3"
+              }
+            },
+            {
+              "id": "60224630-175a-472a-9e23-133827040766",
+              "name": "EC2 Not EBS Optimized",
+              "shortDescription": {
+                "text": "EC2 Not EBS Optimized"
+              },
+              "fullDescription": {
+                "text": "It's considered a best practice for an EC2 instance to use an EBS optimized instance. This provides the best performance for your EBS volumes by minimizing contention between Amazon EBS I/O and other traffic from your instance"
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance#ebs_optimized",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            },
+            {
+              "id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+              "name": "Name Is Not Snake Case",
+              "shortDescription": {
+                "text": "Name Is Not Snake Case"
+              },
+              "fullDescription": {
+                "text": "All names should follow snake case pattern."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://www.terraform.io/docs/extend/best-practices/naming.html#naming",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            },
+            {
+              "id": "59312e8a-a64e-41e7-a252-618533dd1ea8",
+              "name": "Output Without Description",
+              "shortDescription": {
+                "text": "Output Without Description"
+              },
+              "fullDescription": {
+                "text": "All outputs should contain a valid description."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://www.terraform.io/docs/language/values/outputs.html#description-output-value-documentation",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            },
+            {
+              "id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+              "name": "Resource Not Using Tags",
+              "shortDescription": {
+                "text": "Resource Not Using Tags"
+              },
+              "fullDescription": {
+                "text": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'"
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            },
+            {
+              "id": "68eb4bf3-f9bf-463d-b5cf-e029bb446d2e",
+              "name": "Security Group Rule Without Description",
+              "shortDescription": {
+                "text": "Security Group Rule Without Description"
+              },
+              "fullDescription": {
+                "text": "It's considered a best practice for all rules in AWS Security Group to have a description"
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group#description",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            },
+            {
+              "id": "cb3f5ed6-0d18-40de-a93d-b3538db31e8c",
+              "name": "Security Group Without Description",
+              "shortDescription": {
+                "text": "Security Group Without Description"
+              },
+              "fullDescription": {
+                "text": "It's considered a best practice for AWS Security Group to have a description"
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group#description",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            },
+            {
+              "id": "2a153952-2544-4687-bcc9-cc8fea814a9b",
+              "name": "Variable Without Description",
+              "shortDescription": {
+                "text": "Variable Without Description"
+              },
+              "fullDescription": {
+                "text": "All variables should contain a valid description."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://www.terraform.io/docs/language/values/variables.html#input-variable-documentation",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            },
+            {
+              "id": "fc5109bf-01fd-49fb-8bde-4492b543c34a",
+              "name": "Variable Without Type",
+              "shortDescription": {
+                "text": "Variable Without Type"
+              },
+              "fullDescription": {
+                "text": "All variables should contain a valid type."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "helpUri": "https://www.terraform.io/docs/language/values/variables.html#input-variable-documentation",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CAT004",
+                    "index": 5,
+                    "toolComponent": {
+                      "name": "Categories",
+                      "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "riskScore": "0.0"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "35113e6f-2c6b-414d-beec-7a9482d3b2d1",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "message": {
+            "text": "'publicly_accessible' is set to true",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "8.7"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 97
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 113
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 81
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 130
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "08bd0760-8752-44e1-9779-7bb369b2b4e4",
+          "ruleIndex": 2,
+          "kind": "fail",
+          "message": {
+            "text": "'storage_encrypted' is set to false",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cc997676-481b-4e93-aa81-d19f8c5e9b12",
+          "ruleIndex": 3,
+          "kind": "fail",
+          "message": {
+            "text": "One of 'aws_ebs_volume.encrypted' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e6b4b943-6883-47a9-9739-7ada9568f8ca",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_ebs_volume[web_host_storage].encrypted' associated with aws_ebs_snapshot[example_snapshot] is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 53
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "63ebcb19-2739-4d3f-aa5c-e8bbb9b85281",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "message": {
+            "text": "'encryption_config' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.4"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 118
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "24e16922-4330-4e9d-be8a-caa90299466a",
+          "ruleIndex": 6,
+          "kind": "fail",
+          "message": {
+            "text": "'encrypt_at_rest' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/es.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "d7b9d850-3e06-4a75-852f-c46c2e92240b",
+          "ruleIndex": 7,
+          "kind": "fail",
+          "message": {
+            "text": "'user_data' contains hardcoded access key",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "8.4"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1402afd8-a95c-4e84-8b0b-6fb43758e6ce",
+          "ruleIndex": 8,
+          "kind": "fail",
+          "message": {
+            "text": "'environment.variables' contains AWS Access Key",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "8.4"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/lambda.tf"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "575a2155-6af1-4026-b1af-d5bc8fe2a904",
+          "ruleIndex": 9,
+          "kind": "fail",
+          "message": {
+            "text": "'statement.resources' and 'statement.actions' contain '*'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "8.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/es.tf"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7ebc9038-0bde-479a-acc4-6ed7b6758899",
+          "ruleIndex": 10,
+          "kind": "fail",
+          "message": {
+            "text": "aws_kms_key[logs_key].policy is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/kms.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+          "ruleIndex": 11,
+          "kind": "fail",
+          "message": {
+            "text": "The 'Dockerfile' does not contain any 'USER' instruction",
+            "properties": {
+              "platform": "Dockerfile",
+              "riskScore": "7.7"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/resources/Dockerfile"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "c91d7ea0-d4d1-403b-8fe1-c9961ac082c5",
+          "ruleIndex": 12,
+          "kind": "fail",
+          "message": {
+            "text": "'iam_database_authentication_enabled' is set to false",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/neptune.tf"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "98d59056-f745-4ef5-8613-32bca8d40b7e",
+          "ruleIndex": 13,
+          "kind": "fail",
+          "message": {
+            "text": "'storage_encrypted' is false",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/neptune.tf"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "76c0bcde-903d-456e-ac13-e58c34987852",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "Hardcoded secret key appears in source",
+            "properties": {
+              "platform": "Common",
+              "riskScore": "7.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/providers.tf"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "76c0bcde-903d-456e-ac13-e58c34987852",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "Hardcoded secret key appears in source",
+            "properties": {
+              "platform": "Common",
+              "riskScore": "7.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/lambda.tf"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "76c0bcde-903d-456e-ac13-e58c34987852",
+          "ruleIndex": 14,
+          "kind": "fail",
+          "message": {
+            "text": "Hardcoded secret key appears in source",
+            "properties": {
+              "platform": "Common",
+              "riskScore": "7.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "83ab47ff-381d-48cd-bac5-fb32222f54af",
+          "ruleIndex": 15,
+          "kind": "fail",
+          "message": {
+            "text": "Hardcoded secret key appears in source",
+            "properties": {
+              "platform": "Common",
+              "riskScore": "7.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7f370dd5-eea3-4e5f-8354-3cb2506f9f13",
+          "ruleIndex": 16,
+          "kind": "fail",
+          "message": {
+            "text": "Hardcoded secret key appears in source",
+            "properties": {
+              "platform": "Common",
+              "riskScore": "7.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/lambda.tf"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "7f370dd5-eea3-4e5f-8354-3cb2506f9f13",
+          "ruleIndex": 16,
+          "kind": "fail",
+          "message": {
+            "text": "Hardcoded secret key appears in source",
+            "properties": {
+              "platform": "Common",
+              "riskScore": "7.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/providers.tf"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3e2d3b2f-c22a-4df1-9cc6-a7a0aebb0c99",
+          "ruleIndex": 17,
+          "kind": "fail",
+          "message": {
+            "text": "Hardcoded secret key appears in source",
+            "properties": {
+              "platform": "Common",
+              "riskScore": "7.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/lambda.tf"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3e2d3b2f-c22a-4df1-9cc6-a7a0aebb0c99",
+          "ruleIndex": 17,
+          "kind": "fail",
+          "message": {
+            "text": "Hardcoded secret key appears in source",
+            "properties": {
+              "platform": "Common",
+              "riskScore": "7.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/providers.tf"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+          "ruleIndex": 18,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 81
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+          "ruleIndex": 18,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+          "ruleIndex": 18,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+          "ruleIndex": 18,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+          "ruleIndex": 18,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+          "ruleIndex": 18,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 97
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+          "ruleIndex": 18,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 130
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+          "ruleIndex": 18,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 113
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+          "ruleIndex": 18,
+          "kind": "fail",
+          "message": {
+            "text": "aws_rds_cluster.storage_encrypted is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "5fb49a69-8d46-4495-a2f8-9c8c622b2b6e",
+          "ruleIndex": 19,
+          "kind": "fail",
+          "message": {
+            "text": "aws_s3_bucket_object.server_side_encryption is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/s3.tf"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "381c3f2a-ef6f-4eff-99f7-b169cda3422c",
+          "ruleIndex": 20,
+          "kind": "fail",
+          "message": {
+            "text": "SSH (TCP:22) is allowed",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.7"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 90
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "381c3f2a-ef6f-4eff-99f7-b169cda3422c",
+          "ruleIndex": 20,
+          "kind": "fail",
+          "message": {
+            "text": "HTTP (TCP:80) is allowed",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.7"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 83
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4728cd65-a20c-49da-8b31-9c08b423e4db",
+          "ruleIndex": 21,
+          "kind": "fail",
+          "message": {
+            "text": "aws_security_group[web-node].ingress[1].cidr_blocks contains '0.0.0.0/0'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 94
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "4728cd65-a20c-49da-8b31-9c08b423e4db",
+          "ruleIndex": 21,
+          "kind": "fail",
+          "message": {
+            "text": "aws_security_group[web-node].ingress[0].cidr_blocks contains '0.0.0.0/0'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "7.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 87
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "5a2486aa-facf-477d-a5c1-b010789459ce",
+          "ruleIndex": 22,
+          "kind": "fail",
+          "message": {
+            "text": "'associate_public_ip_address' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "5a2486aa-facf-477d-a5c1-b010789459ce",
+          "ruleIndex": 22,
+          "kind": "fail",
+          "message": {
+            "text": "'associate_public_ip_address' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 243
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "23b70e32-032e-4fa6-ba5c-82f56b9980e6",
+          "ruleIndex": 23,
+          "kind": "fail",
+          "message": {
+            "text": "'monitoring' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "23b70e32-032e-4fa6-ba5c-82f56b9980e6",
+          "ruleIndex": 23,
+          "kind": "fail",
+          "message": {
+            "text": "'monitoring' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 243
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "d1846b12-20c5-4d45-8798-fc35b79268eb",
+          "ruleIndex": 24,
+          "kind": "fail",
+          "message": {
+            "text": "aws_ecr_repository.repository.image_tag_mutability is 'MUTABLE'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "6.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ecr.tf"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "37304d3f-f852-40b8-ae3f-725e87a7cedf",
+          "ruleIndex": 25,
+          "kind": "fail",
+          "message": {
+            "text": "'enabled_cluster_log_types' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 118
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "20018359-6fd7-4d05-ab26-d4dffccbdf79",
+          "ruleIndex": 26,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_elb[{{weblb}}].access_logs' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "6.4"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/elb.tf"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "967eb3e6-26fc-497d-8895-6428beb6e8e2",
+          "ruleIndex": 27,
+          "kind": "fail",
+          "message": {
+            "text": "The attribute 'node_to_node_encryption' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/es.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "16c4216a-50d3-4785-bfb2-4adb5144a8ba",
+          "ruleIndex": 28,
+          "kind": "fail",
+          "message": {
+            "text": "aws_elasticsearch_domain_policy[monitoring-framework-policy].access_policies has wildcard in 'Action' or 'Principal'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "6.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/es.tf"
+                },
+                "region": {
+                  "startLine": 43
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "acb6b4e2-a086-4f35-aefd-4db6ea51ada2",
+          "ruleIndex": 29,
+          "kind": "fail",
+          "message": {
+            "text": "'log_publishing_options' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "6.4"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/es.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ffac8a12-322e-42c1-b9b9-81ff85c39ef7",
+          "ruleIndex": 30,
+          "kind": "fail",
+          "message": {
+            "text": "aws_security_group[web-node].ingress[0] opens the HTTP port (80)",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 83
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "88fd05e0-ac0e-43d2-ba6d-fc0ba60ae1a6",
+          "ruleIndex": 31,
+          "kind": "fail",
+          "message": {
+            "text": "'iam_database_authentication_enabled' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "b4378389-a9aa-44ee-91e7-ef183f11079e",
+          "ruleIndex": 32,
+          "kind": "fail",
+          "message": {
+            "text": "'user' exists",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "4.9"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/iam.tf"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ba2ed23b-52d3-45ca-be25-f6c358d45abd",
+          "ruleIndex": 33,
+          "kind": "fail",
+          "message": {
+            "text": "'ec2policy.policy.Statement.Action[0]' contains [s3:*]",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 210
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ba2ed23b-52d3-45ca-be25-f6c358d45abd",
+          "ruleIndex": 33,
+          "kind": "fail",
+          "message": {
+            "text": "'userpolicy.policy.Statement.Action[0]' contains [s3:*]",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/iam.tf"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "45cff7b6-3b80-40c1-ba7b-2cf480678bb8",
+          "ruleIndex": 34,
+          "kind": "fail",
+          "message": {
+            "text": "aws_neptune_cluster.enable_cloudwatch_logs_exports is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/neptune.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1dc73fb4-5b51-430c-8c5f-25dcf9090b02",
+          "ruleIndex": 35,
+          "kind": "fail",
+          "message": {
+            "text": "'backup_retention_period' is equal '0'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.4"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8d7f7b8c-6c7c-40f8-baa6-62006c6c7b56",
+          "ruleIndex": 36,
+          "kind": "fail",
+          "message": {
+            "text": "'enabled_cloudwatch_logs_exports' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f861041c-8c9f-4156-acfc-5e6e524f5884",
+          "ruleIndex": 37,
+          "kind": "fail",
+          "message": {
+            "text": "'logging' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/s3.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f861041c-8c9f-4156-acfc-5e6e524f5884",
+          "ruleIndex": 37,
+          "kind": "fail",
+          "message": {
+            "text": "'logging' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 271
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f861041c-8c9f-4156-acfc-5e6e524f5884",
+          "ruleIndex": 37,
+          "kind": "fail",
+          "message": {
+            "text": "'logging' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/s3.tf"
+                },
+                "region": {
+                  "startLine": 113
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f861041c-8c9f-4156-acfc-5e6e524f5884",
+          "ruleIndex": 37,
+          "kind": "fail",
+          "message": {
+            "text": "'logging' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/s3.tf"
+                },
+                "region": {
+                  "startLine": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f861041c-8c9f-4156-acfc-5e6e524f5884",
+          "ruleIndex": 37,
+          "kind": "fail",
+          "message": {
+            "text": "'logging' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/s3.tf"
+                },
+                "region": {
+                  "startLine": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "568a4d22-3517-44a6-a7ad-6a7eed88722c",
+          "ruleIndex": 38,
+          "kind": "fail",
+          "message": {
+            "text": "'versioning' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.7"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/s3.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "568a4d22-3517-44a6-a7ad-6a7eed88722c",
+          "ruleIndex": 38,
+          "kind": "fail",
+          "message": {
+            "text": "'versioning' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.7"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/s3.tf"
+                },
+                "region": {
+                  "startLine": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "568a4d22-3517-44a6-a7ad-6a7eed88722c",
+          "ruleIndex": 38,
+          "kind": "fail",
+          "message": {
+            "text": "'versioning' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.7"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 271
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "65905cec-d691-4320-b320-2000436cb696",
+          "ruleIndex": 39,
+          "kind": "fail",
+          "message": {
+            "text": "aws_security_group[web-node].ingress[1] 'SSH' (Port:22) is open",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 90
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "f83121ea-03da-434f-9277-9cd247ab3047",
+          "ruleIndex": 40,
+          "kind": "fail",
+          "message": {
+            "text": "aws_vpc[eks_vpc] is not the same as Flow Logs VPC id",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.1"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+          "ruleIndex": 41,
+          "kind": "fail",
+          "message": {
+            "text": "aws_subnet[eks_subnet2].map_public_ip_on_launch is set to true",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 94
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+          "ruleIndex": 41,
+          "kind": "fail",
+          "message": {
+            "text": "aws_subnet[web_subnet2].map_public_ip_on_launch is set to true",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 159
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+          "ruleIndex": 41,
+          "kind": "fail",
+          "message": {
+            "text": "aws_subnet[eks_subnet1].map_public_ip_on_launch is set to true",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 66
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+          "ruleIndex": 41,
+          "kind": "fail",
+          "message": {
+            "text": "aws_subnet[web_subnet].map_public_ip_on_launch is set to true",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 139
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "fd632aaf-b8a1-424d-a4d1-0de22fd3247a",
+          "ruleIndex": 42,
+          "kind": "fail",
+          "message": {
+            "text": "aws_vpc[web_vpc] does not have an 'aws_networkfirewall_firewall' associated",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 117
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "fd632aaf-b8a1-424d-a4d1-0de22fd3247a",
+          "ruleIndex": 42,
+          "kind": "fail",
+          "message": {
+            "text": "aws_vpc[eks_vpc] does not have an 'aws_networkfirewall_firewall' associated",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "5.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "3ddfa124-6407-4845-a501-179f90c65097",
+          "ruleIndex": 43,
+          "kind": "fail",
+          "message": {
+            "text": "The attribute(s) 'policy.Statement.Condition' or/and 'policy.Statement.Condition.BoolIfExists' or/and 'policy.Statement.Condition.BoolIfExists.aws:MultiFactorAuthPresent' is/are undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "4.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/iam.tf"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "22fbfeac-7b5a-421a-8a27-7a2178bb910b",
+          "ruleIndex": 44,
+          "kind": "fail",
+          "message": {
+            "text": "aws_kms_key[logs_key].enable_key_rotation is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.4"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/kms.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "0b93729a-d882-4803-bdc3-ac429a21f158",
+          "ruleIndex": 45,
+          "kind": "fail",
+          "message": {
+            "text": "aws_instance[web_host].user_data is being used to configure AWS API keys",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "2.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "0e32d561-4b5a-4664-a6e3-a3fa85649157",
+          "ruleIndex": 46,
+          "kind": "fail",
+          "message": {
+            "text": "'encryption_configuration' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ecr.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "69e7c320-b65d-41bb-be02-d63ecc0bcc9d",
+          "ruleIndex": 47,
+          "kind": "fail",
+          "message": {
+            "text": "aws_ecr_repository[repository] doesn't have policies attached",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "4.2"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ecr.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "b03a748a-542d-44f4-bb86-9199ab4fd2d5",
+          "ruleIndex": 48,
+          "kind": "fail",
+          "message": {
+            "text": "Dockerfile doesn't contain instruction 'HEALTHCHECK'",
+            "properties": {
+              "platform": "Dockerfile",
+              "riskScore": "3.6"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/resources/Dockerfile"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/neptune.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/lambda.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/iam.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/s3.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/elb.tf"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/es.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ecr.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/kms.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+          "ruleIndex": 49,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_accessanalyzer_analyzer' is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.5"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "c306ac53-ee5b-41d3-86a9-0fd2722b4e67",
+          "ruleIndex": 50,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_instance[web_host].metadata_options' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "c306ac53-ee5b-41d3-86a9-0fd2722b4e67",
+          "ruleIndex": 50,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_instance[db_app].metadata_options' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 243
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "720f44cf-285e-4b69-8f72-835e6bc1dceb",
+          "ruleIndex": 51,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_lambda_function[analysis_lambda].dead_letter_config' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/lambda.tf"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "8152e0cf-d2f0-47ad-96d5-d003a76eabd1",
+          "ruleIndex": 52,
+          "kind": "fail",
+          "message": {
+            "text": "aws_lambda_function[analysis_lambda].tracing_config is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/lambda.tf"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "0ca1017d-3b80-423e-bb9c-6cd5898d34bd",
+          "ruleIndex": 53,
+          "kind": "fail",
+          "message": {
+            "text": "[userpolicy].policy allows access to function (unqualified ARN) and its sub-resources, add another statement with \":*\" to function name",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "2.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/iam.tf"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "820882c4-0c07-4686-b1ca-c69241c57470",
+          "ruleIndex": 54,
+          "kind": "fail",
+          "message": {
+            "text": "aws_db_parameter_group's log_statement and log_min_duration_statement are undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "c5b31ab9-0f26-4a49-b8aa-4cc064392f4d",
+          "ruleIndex": 55,
+          "kind": "fail",
+          "message": {
+            "text": "'mfa_delete' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/s3.tf"
+                },
+                "region": {
+                  "startLine": 93
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "c5b31ab9-0f26-4a49-b8aa-4cc064392f4d",
+          "ruleIndex": 55,
+          "kind": "fail",
+          "message": {
+            "text": "'mfa_delete' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/s3.tf"
+                },
+                "region": {
+                  "startLine": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "c5b31ab9-0f26-4a49-b8aa-4cc064392f4d",
+          "ruleIndex": 55,
+          "kind": "fail",
+          "message": {
+            "text": "'mfa_delete' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "3.8"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/s3.tf"
+                },
+                "region": {
+                  "startLine": 116
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e39f87f5-0abf-488b-864c-63ee1f588140",
+          "ruleIndex": 56,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_s3_bucket_notification' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/lambda.tf"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+          "ruleIndex": 57,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_rds_cluster[app1-rds-cluster].copy_tags_to_snapshot' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+          "ruleIndex": 57,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_rds_cluster[app6-rds-cluster].copy_tags_to_snapshot' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 81
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+          "ruleIndex": 57,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_db_instance[default].copy_tags_to_snapshot' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+          "ruleIndex": 57,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_rds_cluster[app9-rds-cluster].copy_tags_to_snapshot' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 130
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+          "ruleIndex": 57,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_rds_cluster[app5-rds-cluster].copy_tags_to_snapshot' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+          "ruleIndex": 57,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_rds_cluster[app4-rds-cluster].copy_tags_to_snapshot' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+          "ruleIndex": 57,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_rds_cluster[app3-rds-cluster].copy_tags_to_snapshot' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+          "ruleIndex": 57,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_rds_cluster[app2-rds-cluster].copy_tags_to_snapshot' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+          "ruleIndex": 57,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_rds_cluster[app7-rds-cluster].copy_tags_to_snapshot' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 97
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "6d3dead4-c6b2-4db7-81bd-3a83eae8f255",
+          "ruleIndex": 57,
+          "kind": "fail",
+          "message": {
+            "text": "'aws_rds_cluster[app8-rds-cluster].copy_tags_to_snapshot' is not defined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "1.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 113
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "9630336b-3fed-4096-8173-b9afdfe346a7",
+          "ruleIndex": 58,
+          "kind": "fail",
+          "message": {
+            "text": "aws_ecr_repository[repository].image_scanning_configuration is undefined",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "2.3"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ecr.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "60224630-175a-472a-9e23-133827040766",
+          "ruleIndex": 59,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_optimized' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 243
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "60224630-175a-472a-9e23-133827040766",
+          "ruleIndex": 59,
+          "kind": "informational",
+          "message": {
+            "text": "'ebs_optimized' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'app5-rds-cluster' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'app2-rds-cluster' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'web-eni' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 231
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'app1-rds-cluster' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'app6-rds-cluster' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 81
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'app3-rds-cluster' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'policy_attachment-AmazonEKSClusterPolicy' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'app8-rds-cluster' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 113
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'policy_attachment-AmazonEKSServicePolicy' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'web-node' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 77
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'app7-rds-cluster' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 97
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'monitoring-framework' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/es.tf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'app9-rds-cluster' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 130
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'monitoring-framework-policy' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/es.tf"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+          "ruleIndex": 60,
+          "kind": "informational",
+          "message": {
+            "text": "'app4-rds-cluster' is not in snake case",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/rds.tf"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "59312e8a-a64e-41e7-a252-618533dd1ea8",
+          "ruleIndex": 61,
+          "kind": "informational",
+          "message": {
+            "text": "'description' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/iam.tf"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "59312e8a-a64e-41e7-a252-618533dd1ea8",
+          "ruleIndex": 61,
+          "kind": "informational",
+          "message": {
+            "text": "'description' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/iam.tf"
+                },
+                "region": {
+                  "startLine": 52
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "59312e8a-a64e-41e7-a252-618533dd1ea8",
+          "ruleIndex": 61,
+          "kind": "informational",
+          "message": {
+            "text": "'description' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 143
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "59312e8a-a64e-41e7-a252-618533dd1ea8",
+          "ruleIndex": 61,
+          "kind": "informational",
+          "message": {
+            "text": "'description' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 147
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 62,
+          "kind": "informational",
+          "message": {
+            "text": "aws_subnet[{{eks_subnet2}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 95
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+          "ruleIndex": 62,
+          "kind": "informational",
+          "message": {
+            "text": "aws_subnet[{{eks_subnet1}}].tags does not have additional tags defined other than 'Name'",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/eks.tf"
+                },
+                "region": {
+                  "startLine": 67
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "68eb4bf3-f9bf-463d-b5cf-e029bb446d2e",
+          "ruleIndex": 63,
+          "kind": "informational",
+          "message": {
+            "text": "aws_security_group[web-node].egress.description is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 97
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "68eb4bf3-f9bf-463d-b5cf-e029bb446d2e",
+          "ruleIndex": 63,
+          "kind": "informational",
+          "message": {
+            "text": "aws_security_group[web-node].ingress[0].description is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 83
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "68eb4bf3-f9bf-463d-b5cf-e029bb446d2e",
+          "ruleIndex": 63,
+          "kind": "informational",
+          "message": {
+            "text": "aws_security_group[web-node].ingress[1].description is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/ec2.tf"
+                },
+                "region": {
+                  "startLine": 90
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "68eb4bf3-f9bf-463d-b5cf-e029bb446d2e",
+          "ruleIndex": 63,
+          "kind": "informational",
+          "message": {
+            "text": "aws_security_group_rule[egress].description is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 145
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "68eb4bf3-f9bf-463d-b5cf-e029bb446d2e",
+          "ruleIndex": 63,
+          "kind": "informational",
+          "message": {
+            "text": "aws_security_group_rule[ingress].description is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 136
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cb3f5ed6-0d18-40de-a93d-b3538db31e8c",
+          "ruleIndex": 64,
+          "kind": "informational",
+          "message": {
+            "text": "aws_security_group[default] description is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/db-app.tf"
+                },
+                "region": {
+                  "startLine": 117
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "2a153952-2544-4687-bcc9-cc8fea814a9b",
+          "ruleIndex": 65,
+          "kind": "informational",
+          "message": {
+            "text": "'description' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/consts.tf"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "2a153952-2544-4687-bcc9-cc8fea814a9b",
+          "ruleIndex": 65,
+          "kind": "informational",
+          "message": {
+            "text": "'description' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/consts.tf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "2a153952-2544-4687-bcc9-cc8fea814a9b",
+          "ruleIndex": 65,
+          "kind": "informational",
+          "message": {
+            "text": "'description' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/consts.tf"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "2a153952-2544-4687-bcc9-cc8fea814a9b",
+          "ruleIndex": 65,
+          "kind": "informational",
+          "message": {
+            "text": "'description' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/consts.tf"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "2a153952-2544-4687-bcc9-cc8fea814a9b",
+          "ruleIndex": 65,
+          "kind": "informational",
+          "message": {
+            "text": "'description' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/consts.tf"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "fc5109bf-01fd-49fb-8bde-4492b543c34a",
+          "ruleIndex": 66,
+          "kind": "informational",
+          "message": {
+            "text": "'type' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/consts.tf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "fc5109bf-01fd-49fb-8bde-4492b543c34a",
+          "ruleIndex": 66,
+          "kind": "informational",
+          "message": {
+            "text": "'type' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/consts.tf"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "fc5109bf-01fd-49fb-8bde-4492b543c34a",
+          "ruleIndex": 66,
+          "kind": "informational",
+          "message": {
+            "text": "'type' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/consts.tf"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "fc5109bf-01fd-49fb-8bde-4492b543c34a",
+          "ruleIndex": 66,
+          "kind": "informational",
+          "message": {
+            "text": "'type' is undefined or null",
+            "properties": {
+              "platform": "Terraform",
+              "riskScore": "0.0"
+            }
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/aws/consts.tf"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "taxonomies": [
+        {
+          "guid": "58cdcc6f-fe41-4724-bfb3-131a93df4c3f",
+          "name": "Categories",
+          "fullDescription": {
+            "text": "This taxonomy contains the types an issue can assume"
+          },
+          "shortDescription": {
+            "text": "Vulnerabilities categories"
+          },
+          "taxa": [
+            {
+              "name": "Undefined Category",
+              "id": "CAT000",
+              "shortDescription": {
+                "text": "Category is not defined"
+              },
+              "fullDescription": {
+                "text": "Category is not defined"
+              }
+            },
+            {
+              "name": "Access Control",
+              "id": "CAT001",
+              "shortDescription": {
+                "text": "Service permission and identity management"
+              },
+              "fullDescription": {
+                "text": "Service permission and identity management"
+              }
+            },
+            {
+              "name": "Build Process",
+              "id": "CAT005",
+              "shortDescription": {
+                "text": "Insecure configurations when building/deploying"
+              },
+              "fullDescription": {
+                "text": "Insecure configurations when building/deploying"
+              }
+            },
+            {
+              "name": "Supply-Chain",
+              "id": "CAT013",
+              "shortDescription": {
+                "text": "Dependency version management"
+              },
+              "fullDescription": {
+                "text": "Dependency version management"
+              }
+            },
+            {
+              "name": "Bill Of Materials",
+              "id": "CAT015",
+              "shortDescription": {
+                "text": "List of resources provisioned"
+              },
+              "fullDescription": {
+                "text": "List of resources provisioned"
+              }
+            },
+            {
+              "name": "Best Practices",
+              "id": "CAT004",
+              "shortDescription": {
+                "text": "Metadata management"
+              },
+              "fullDescription": {
+                "text": "Metadata management"
+              }
+            },
+            {
+              "name": "Secret Management",
+              "id": "CAT012",
+              "shortDescription": {
+                "text": "Secret and Key management"
+              },
+              "fullDescription": {
+                "text": "Secret and Key management"
+              }
+            },
+            {
+              "name": "Backup",
+              "id": "CAT003",
+              "shortDescription": {
+                "text": "Survivability and Recovery"
+              },
+              "fullDescription": {
+                "text": "Survivability and Recovery"
+              }
+            },
+            {
+              "name": "Insecure Configurations",
+              "id": "CAT007",
+              "shortDescription": {
+                "text": "Configurations which expose the application unnecessarily"
+              },
+              "fullDescription": {
+                "text": "Configurations which expose the application unnecessarily"
+              }
+            },
+            {
+              "name": "Insecure Defaults",
+              "id": "CAT008",
+              "shortDescription": {
+                "text": "Configurations that are insecure by default"
+              },
+              "fullDescription": {
+                "text": "Configurations that are insecure by default"
+              }
+            },
+            {
+              "name": "Observability",
+              "id": "CAT010",
+              "shortDescription": {
+                "text": "Logging and Monitoring"
+              },
+              "fullDescription": {
+                "text": "Logging and Monitoring"
+              }
+            },
+            {
+              "name": "Structure and Semantics",
+              "id": "CAT014",
+              "shortDescription": {
+                "text": "Malformed document structure or inadequate semantics"
+              },
+              "fullDescription": {
+                "text": "Malformed document structure or inadequate semantics"
+              }
+            },
+            {
+              "name": "Availability",
+              "id": "CAT002",
+              "shortDescription": {
+                "text": "Reliability and Scalability"
+              },
+              "fullDescription": {
+                "text": "Reliability and Scalability"
+              }
+            },
+            {
+              "name": "Encryption",
+              "id": "CAT006",
+              "shortDescription": {
+                "text": "Data Security and Encryption configuration"
+              },
+              "fullDescription": {
+                "text": "Data Security and Encryption configuration"
+              }
+            },
+            {
+              "name": "Networking and Firewall",
+              "id": "CAT009",
+              "shortDescription": {
+                "text": "Network port exposure and firewall configuration"
+              },
+              "fullDescription": {
+                "text": "Network port exposure and firewall configuration"
+              }
+            },
+            {
+              "name": "Resource Management",
+              "id": "CAT011",
+              "shortDescription": {
+                "text": "Resource and privilege limit configuration"
+              },
+              "fullDescription": {
+                "text": "Resource and privilege limit configuration"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

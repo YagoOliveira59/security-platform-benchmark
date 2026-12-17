@@ -1,0 +1,1422 @@
+{
+  "project": "microservices-demo",
+  "commit": "5b608cb1dfe317d05e4f1bb8c99b7618452fde87",
+  "suite": "iac",
+  "generatedOn": "2026-12-17",
+  "engine": {
+    "commit": "5b75030",
+    "sae": "1.0.0",
+    "rulesets": {
+      "ruleset-baseline": "0.8.0",
+      "ruleset-session-token": "0.8.0",
+      "ruleset-access-control": "0.3.0",
+      "ruleset-business-logic": "0.1.0",
+      "ruleset-monitoring": "0.1.0",
+      "ruleset-pipeline-observability": "0.4.0",
+      "ruleset-secrets-crypto": "0.4.0",
+      "ruleset-iac": "0.3.0"
+    },
+    "run": "SARIF plugin and ruleset-iac only, over the scanner output in scanner-output/microservices-demo/",
+    "scanners": {
+      "trivy": "0.76.2",
+      "kics": "2.2.1"
+    }
+  },
+  "assessments": [
+    {
+      "controlId": "ACCESS-CONTROL-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-002",
+        "contributingEvidences": [
+          {
+            "id": "8c04ea93-5371-490f-a012-d24c210fe340",
+            "source": "CORR-IAC-ACCESS-CONTROL-002",
+            "location": "kubernetes-manifests/adservice.yaml:29",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "ACCESS-CONTROL-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 39,
+              "firingChecks": [
+                "kics:48471392-d4d0-47c0-b135-cdec95eb3eef"
+              ],
+              "coveredTools": [
+                "kics"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/adservice.yaml:29",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/frontend.yaml:31",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/checkoutservice.yaml:29",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/cartservice.yaml:29",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/recommendationservice.yaml:29",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:31",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/cartservice.yaml:103",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/productcatalogservice.yaml:29",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/emailservice.yaml:29",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/shippingservice.yaml:29",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/paymentservice.yaml:29",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:48471392-d4d0-47c0-b135-cdec95eb3eef",
+                  "location": "kubernetes-manifests/currencyservice.yaml:29",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-002"
+            },
+            "derivedFrom": [
+              "ded28ee7-c116-4f7f-8250-f3a2412b67c7"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is ACCESS-CONTROL-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "ACCESS-CONTROL-004",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-004",
+        "contributingEvidences": [
+          {
+            "id": "d4b14734-9663-4256-a78a-43196833f35d",
+            "source": "CORR-IAC-ACCESS-CONTROL-004",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_004",
+            "confidence": 0,
+            "metadata": {
+              "control": "ACCESS-CONTROL-004",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-004"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-004' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "ACCESS-CONTROL-005",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-ACCESS-CONTROL-005",
+        "contributingEvidences": [
+          {
+            "id": "7b913532-a8cc-40cb-aa49-3db16cd508f9",
+            "source": "CORR-IAC-ACCESS-CONTROL-005",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_access_control_005",
+            "confidence": 0,
+            "metadata": {
+              "control": "ACCESS-CONTROL-005",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-ACCESS-CONTROL-005"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-ACCESS-CONTROL-005' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "AUTH-001",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-001",
+        "contributingEvidences": [
+          {
+            "id": "3d92f545-fba3-4189-97db-82769cd32376",
+            "source": "CORR-IAC-AUTH-001",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_001",
+            "confidence": 0,
+            "metadata": {
+              "control": "AUTH-001",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-AUTH-001"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-001' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "AUTH-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-002",
+        "contributingEvidences": [
+          {
+            "id": "d8479b52-0821-4168-aba4-1d62c7ab055a",
+            "source": "CORR-IAC-AUTH-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "AUTH-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-AUTH-002"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "AUTH-003",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-AUTH-003",
+        "contributingEvidences": [
+          {
+            "id": "144da916-c553-4cd9-b3e6-cb78cc4eefa6",
+            "source": "CORR-IAC-AUTH-003",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_auth_003",
+            "confidence": 0,
+            "metadata": {
+              "control": "AUTH-003",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 3,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-AUTH-003"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-AUTH-003' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "BACKUP-001",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-BACKUP-001",
+        "contributingEvidences": [
+          {
+            "id": "8fe3a06f-e419-4df8-8a9f-1434d806e31f",
+            "source": "CORR-IAC-BACKUP-001",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_backup_001",
+            "confidence": 0,
+            "metadata": {
+              "control": "BACKUP-001",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 4,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-BACKUP-001"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-BACKUP-001' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "CRYPTO-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-002",
+        "contributingEvidences": [
+          {
+            "id": "c85296f3-b1f9-448d-a466-b2eb4e0ee67b",
+            "source": "CORR-IAC-CRYPTO-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "CRYPTO-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 16,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-CRYPTO-002"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "CRYPTO-003",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-003",
+        "contributingEvidences": [
+          {
+            "id": "167dc363-1437-4e31-9613-8d595231cb0a",
+            "source": "CORR-IAC-CRYPTO-003",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_003",
+            "confidence": 0,
+            "metadata": {
+              "control": "CRYPTO-003",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 4,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-CRYPTO-003"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-003' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "CRYPTO-004",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-CRYPTO-004",
+        "contributingEvidences": [
+          {
+            "id": "7a38c6e6-271a-41c9-a8a9-94a00fb458c3",
+            "source": "CORR-IAC-CRYPTO-004",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_crypto_004",
+            "confidence": 0,
+            "metadata": {
+              "control": "CRYPTO-004",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-CRYPTO-004"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-CRYPTO-004' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "INFRA-001",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-001",
+        "contributingEvidences": [
+          {
+            "id": "93d4ddb9-00ae-4ec1-9ede-a9af88e9b767",
+            "source": "CORR-IAC-INFRA-001",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_001",
+            "confidence": 0,
+            "metadata": {
+              "control": "INFRA-001",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-INFRA-001"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-001' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "INFRA-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-002",
+        "contributingEvidences": [
+          {
+            "id": "24353317-bf1b-4566-8440-ac2d1e6ee152",
+            "source": "CORR-IAC-INFRA-002",
+            "location": "kubernetes-manifests/shippingservice.yaml:35 & kubernetes-manifests/frontend.yaml:40 & kubernetes-manifests/frontend.yaml:126 & kubernetes-manifests/productcatalogservice.yaml:86 & kubernetes-manifests/currencyservice.yaml:26 & adservice.yaml:38 & adservice.yaml:38 & adservice.yaml:38 & adservice.yaml:38 & adservice.yaml:17",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "INFRA-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 51,
+              "firingChecks": [
+                "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                "kics:26763a1c-5dda-4772-b507-5fca7fb5f165",
+                "kics:611ab018-c4aa-4ba2-b0f6-a448337509a6",
+                "kics:8b36775e-183d-4d46-b0f7-96a6f34a723f",
+                "trivy:KSV-0020",
+                "trivy:KSV-0021",
+                "trivy:KSV-0030",
+                "trivy:KSV-0104",
+                "trivy:KSV-0110"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/shippingservice.yaml:35",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/emailservice.yaml:36",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/checkoutservice.yaml:35",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/paymentservice.yaml:36",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/currencyservice.yaml:36",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/frontend.yaml:37",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:39",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/recommendationservice.yaml:36",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/cartservice.yaml:108",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/cartservice.yaml:36",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/productcatalogservice.yaml:36",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+                  "location": "kubernetes-manifests/adservice.yaml:36",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/frontend.yaml:40",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/paymentservice.yaml:39",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:73",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:60",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/emailservice.yaml:39",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/currencyservice.yaml:39",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/checkoutservice.yaml:38",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/recommendationservice.yaml:39",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/adservice.yaml:39",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/cartservice.yaml:111",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/shippingservice.yaml:38",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/cartservice.yaml:39",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:f377b83e-bd07-4f48-a591-60c82b14a78b",
+                  "location": "kubernetes-manifests/productcatalogservice.yaml:39",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-INFRA-002"
+            },
+            "derivedFrom": [
+              "8dc8395b-58de-4de7-a51f-389850a26a5f",
+              "c92c67a7-f64c-4054-bae4-3b77e953ede4",
+              "3703927b-cafc-490b-8b5a-3ff05590214f",
+              "80a1dc16-f703-4e36-9175-bad44b05c9d1",
+              "d3cca499-4866-4637-a6c9-846a97523ccc",
+              "7c09dcf7-1154-4656-a4dc-bc5ef44d97ff",
+              "35bdcc12-994c-4abe-969a-1c8063bdaef9",
+              "29f2d019-a67a-4662-a82e-8a4fbc640485",
+              "e0aadbaa-182d-45a2-b0c1-4d7a75272f3f",
+              "e99233b0-9f53-462a-8687-248963428ffe"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is INFRA-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "INFRA-006",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-006",
+        "contributingEvidences": [
+          {
+            "id": "38de422e-206d-4ed1-80ce-d75f0f045325",
+            "source": "CORR-IAC-INFRA-006",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_006",
+            "confidence": 0,
+            "metadata": {
+              "control": "INFRA-006",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 2,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-INFRA-006"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-006' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "INFRA-007",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-INFRA-007",
+        "contributingEvidences": [
+          {
+            "id": "e3704762-5cbb-4163-a949-db9f2b1afc27",
+            "source": "CORR-IAC-INFRA-007",
+            "location": "kubernetes-manifests/loadgenerator.yaml:59 & kubernetes-manifests/loadgenerator.yaml:41 & kubernetes-manifests/loadgenerator.yaml:59 & kubernetes-manifests/loadgenerator.yaml:41 & kubernetes-manifests/cartservice.yaml:18 & kubernetes-manifests/currencyservice.yaml:18 & loadgenerator.yaml:41 & loadgenerator.yaml:41 & loadgenerator.yaml:41 & loadgenerator.yaml:41",
+            "type": "Infrastructure",
+            "capability": "iac_control_infra_007",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "INFRA-007",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 10,
+              "firingChecks": [
+                "kics:b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+                "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                "kics:4ac0e2b7-d2d2-4af7-8799-e8de6721ccda",
+                "kics:ca469dd4-c736-448f-8ac1-30a642705e0a",
+                "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                "kics:48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+                "trivy:KSV-0011",
+                "trivy:KSV-0015",
+                "trivy:KSV-0016",
+                "trivy:KSV-0018"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:59",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:229588ef-8fde-40c8-8756-f4f2b5825ded",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:41",
+                  "level": "warning"
+                },
+                {
+                  "check": "kics:4ac0e2b7-d2d2-4af7-8799-e8de6721ccda",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:59",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:ca469dd4-c736-448f-8ac1-30a642705e0a",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:41",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/cartservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/adservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/paymentservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/emailservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/checkoutservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/productcatalogservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/currencyservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/shippingservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/cartservice.yaml:92",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:17",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/recommendationservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:4a20ebac-1060-4c81-95d1-1f7f620e983b",
+                  "location": "kubernetes-manifests/frontend.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+                  "location": "kubernetes-manifests/currencyservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+                  "location": "kubernetes-manifests/paymentservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+                  "location": "kubernetes-manifests/shippingservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+                  "location": "kubernetes-manifests/cartservice.yaml:92",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+                  "location": "kubernetes-manifests/productcatalogservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+                  "location": "kubernetes-manifests/cartservice.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+                  "location": "kubernetes-manifests/frontend.yaml:18",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:17",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:48a5beba-e4c0-4584-a2aa-e6894e4cf424",
+                  "location": "kubernetes-manifests/recommendationservice.yaml:18",
+                  "level": "note"
+                }
+              ],
+              "correlationRule": "CORR-IAC-INFRA-007"
+            },
+            "derivedFrom": [
+              "b087c57b-8ccb-4981-9b96-6bbbfa6d1a4f",
+              "2809b73a-3660-4c67-886d-7402dd098c48",
+              "2195858b-996b-4eeb-aa55-9b55a11c5757",
+              "749715ac-422a-45ca-b6b3-2e0a5351d5ea",
+              "37fbed4a-38fc-4f58-a13a-da64b1389a12",
+              "3d8eceba-7494-43ef-9b0f-da96f4e8e422",
+              "35d16995-9f1e-448f-b0cd-b474a509b7dd",
+              "f69eb5c1-f9d4-4145-af20-b46eeba04357",
+              "e22638d8-123a-415e-a143-dd969ddaaea5",
+              "49a39a87-2e50-4dd8-affb-457723d690e1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-INFRA-007'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is INFRA-007; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "LOG-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-LOG-002",
+        "contributingEvidences": [
+          {
+            "id": "a89d4f80-3343-4f5e-9a17-4b1a44c133de",
+            "source": "CORR-IAC-LOG-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_log_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "LOG-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 12,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-LOG-002"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-LOG-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "LOG-007",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-LOG-007",
+        "contributingEvidences": [
+          {
+            "id": "beb01b2d-acd9-479a-9289-6a6dad8797c1",
+            "source": "CORR-IAC-LOG-007",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_log_007",
+            "confidence": 0,
+            "metadata": {
+              "control": "LOG-007",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-LOG-007"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-LOG-007' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "MONITORING-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-MONITORING-002",
+        "contributingEvidences": [
+          {
+            "id": "25d2d9f7-bcdd-4e55-bd91-dc1935b26acd",
+            "source": "CORR-IAC-MONITORING-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_monitoring_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "MONITORING-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-MONITORING-002"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-MONITORING-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "MONITORING-003",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-MONITORING-003",
+        "contributingEvidences": [
+          {
+            "id": "c87c1aa9-d9b4-4bbe-9269-5a4fa045cc35",
+            "source": "CORR-IAC-MONITORING-003",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_monitoring_003",
+            "confidence": 0,
+            "metadata": {
+              "control": "MONITORING-003",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-MONITORING-003"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-MONITORING-003' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "PIPELINE-002",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-002",
+        "contributingEvidences": [
+          {
+            "id": "da7094e7-8f11-4bdf-bf17-24fa2094f24b",
+            "source": "CORR-IAC-PIPELINE-002",
+            "location": "kubernetes-manifests/emailservice.yaml:46 & adservice.yaml:38",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_002",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "PIPELINE-002",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 8,
+              "firingChecks": [
+                "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                "trivy:KSV-0013"
+              ],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "kubernetes-manifests/emailservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:80",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "kubernetes-manifests/currencyservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "kubernetes-manifests/frontend.yaml:47",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "kubernetes-manifests/productcatalogservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "kubernetes-manifests/paymentservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "kubernetes-manifests/recommendationservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "kubernetes-manifests/cartservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "kubernetes-manifests/shippingservice.yaml:45",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "kubernetes-manifests/adservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:583053b7-e632-46f0-b989-f81ff8045385",
+                  "location": "kubernetes-manifests/checkoutservice.yaml:45",
+                  "level": "note"
+                },
+                {
+                  "check": "trivy:KSV-0013",
+                  "location": "adservice.yaml:38",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0013",
+                  "location": "cartservice.yaml:38",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0013",
+                  "location": "checkoutservice.yaml:37",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0013",
+                  "location": "currencyservice.yaml:38",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0013",
+                  "location": "emailservice.yaml:38",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0013",
+                  "location": "frontend.yaml:39",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0013",
+                  "location": "loadgenerator.yaml:72",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0013",
+                  "location": "paymentservice.yaml:38",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0013",
+                  "location": "productcatalogservice.yaml:38",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0013",
+                  "location": "recommendationservice.yaml:38",
+                  "level": "warning"
+                },
+                {
+                  "check": "trivy:KSV-0013",
+                  "location": "shippingservice.yaml:37",
+                  "level": "warning"
+                }
+              ],
+              "correlationRule": "CORR-IAC-PIPELINE-002"
+            },
+            "derivedFrom": [
+              "e97b9068-be52-4443-907c-76cbe31b707b",
+              "8eedf66e-8baa-48d0-81ae-8b0de8190e00"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-002'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is PIPELINE-002; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "PIPELINE-006",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-006",
+        "contributingEvidences": [
+          {
+            "id": "b96b5f70-742e-4f0d-ab98-6661c0050180",
+            "source": "CORR-IAC-PIPELINE-006",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_006",
+            "confidence": 0,
+            "metadata": {
+              "control": "PIPELINE-006",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 3,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-PIPELINE-006"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-006' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "PIPELINE-007",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-PIPELINE-007",
+        "contributingEvidences": [
+          {
+            "id": "f661f1ff-0cc3-4dad-b756-a5509c29f905",
+            "source": "CORR-IAC-PIPELINE-007",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_pipeline_007",
+            "confidence": 0,
+            "metadata": {
+              "control": "PIPELINE-007",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 1,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-PIPELINE-007"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-PIPELINE-007' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "SECRET-002",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SECRET-002",
+        "contributingEvidences": [
+          {
+            "id": "59db342a-4196-46f2-8de6-4f3cde22256f",
+            "source": "CORR-IAC-SECRET-002",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_secret_002",
+            "confidence": 0,
+            "metadata": {
+              "control": "SECRET-002",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 12,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-SECRET-002"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SECRET-002' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    },
+    {
+      "controlId": "SUPPLY-CHAIN-005",
+      "status": "AUSENTE",
+      "aggregateConfidence": 0.7,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SUPPLY-CHAIN-005",
+        "contributingEvidences": [
+          {
+            "id": "42195b31-6d25-4464-a792-8bd4404fa5d1",
+            "source": "CORR-IAC-SUPPLY-CHAIN-005",
+            "location": "kubernetes-manifests/cartservice.yaml:118",
+            "type": "Infrastructure",
+            "capability": "iac_control_supply_chain_005",
+            "confidence": 0.7,
+            "metadata": {
+              "control": "SUPPLY-CHAIN-005",
+              "violationFound": true,
+              "scanOutcome": "finding",
+              "mappedChecks": 3,
+              "firingChecks": [
+                "kics:7c81d34c-8e5a-402b-9798-9f442630e678"
+              ],
+              "coveredTools": [
+                "kics"
+              ],
+              "occurrences": [
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/cartservice.yaml:118",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/checkoutservice.yaml:45",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/cartservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/paymentservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/emailservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/adservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/recommendationservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/productcatalogservice.yaml:46",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/loadgenerator.yaml:80",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/shippingservice.yaml:45",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/frontend.yaml:47",
+                  "level": "note"
+                },
+                {
+                  "check": "kics:7c81d34c-8e5a-402b-9798-9f442630e678",
+                  "location": "kubernetes-manifests/currencyservice.yaml:46",
+                  "level": "note"
+                }
+              ],
+              "correlationRule": "CORR-IAC-SUPPLY-CHAIN-005"
+            },
+            "derivedFrom": [
+              "cfeac751-3c47-491e-a1ed-ab4313fcf446"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SUPPLY-CHAIN-005'. Quality issues found: An infrastructure-as-code scanner reported a finding in a check whose primary control is SUPPLY-CHAIN-005; the contributing evidence lists the check, tool and location. (Confidence: 70.0%)"
+      }
+    },
+    {
+      "controlId": "SUPPLY-CHAIN-006",
+      "status": "EVIDENCIA_INSUFICIENTE",
+      "aggregateConfidence": 0,
+      "explanation": {
+        "appliedRule": "RULE-IAC-SUPPLY-CHAIN-006",
+        "contributingEvidences": [
+          {
+            "id": "3df77aaa-8e3e-493d-9f75-8bc8806455a8",
+            "source": "CORR-IAC-SUPPLY-CHAIN-006",
+            "location": "(project-wide)",
+            "type": "Infrastructure",
+            "capability": "iac_control_supply_chain_006",
+            "confidence": 0,
+            "metadata": {
+              "control": "SUPPLY-CHAIN-006",
+              "violationFound": false,
+              "scanOutcome": "clean-scan",
+              "mappedChecks": 7,
+              "firingChecks": [],
+              "coveredTools": [
+                "kics",
+                "trivy"
+              ],
+              "occurrences": [],
+              "correlationRule": "CORR-IAC-SUPPLY-CHAIN-006"
+            },
+            "derivedFrom": [
+              "c8644f19-2de2-4ff7-a66d-65530db2dac1"
+            ],
+            "origin": "report"
+          }
+        ],
+        "rationale": "Control verified by rule 'RULE-IAC-SUPPLY-CHAIN-006' using 1 evidence(s) with an aggregate confidence of 0.0%."
+      }
+    }
+  ]
+}

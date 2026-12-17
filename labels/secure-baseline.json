@@ -1,0 +1,378 @@
+{
+  "project": "terraform-aws-secure-baseline",
+  "commit": "7c4a1e5b876495753695786490350741c5fc188b",
+  "labeled_on": "2026-11-30",
+  "labeled_by": "Dois revisores independentes (Claude, sessão de 2026-11-30), cegos um ao outro e a qualquer scanner",
+  "reviewed_on": "2026-11-30",
+  "method": "Duplo-cego, antes de qualquer ferramenta rodar sobre o projeto (IAC_EVIDENCE_ADR.md). Projeto bem configurado de propósito, para medir falso alarme. Dois revisores leram só os arquivos do escopo (., modules, sem examples, docs, .github), sem rodar scanner nem consultar catálogo de checks, e rotularam os 15 controles da ADR-021 pelo estado na infraestrutura que o código declara, com as variáveis nos valores padrão. Sem rótulo quando o estado vive fora do código (cluster, conta, CI). Concordaram em 15 de 15; a divergência está explicada no rótulo. Brutos em labels/raw/iac-well-configured/. Segunda curadoria (2026-11-30): os cinco controles que ela alcançou (AUTH-003, BACKUP-001, CRYPTO-004, SUPPLY-CHAIN-005, SUPPLY-CHAIN-006) foram rotulados por outros dois revisores duplo-cegos, sem acesso à saída do scanner; concordaram em 5 de 5, e as divergências foram a um árbitro cego. Brutos em labels/raw/iac-second-curation/. Curadoria do KICS (2026-11-30): os sete controles que ela alcançou e o corpus ainda não rotulava (ACCESS-CONTROL-004, AUTH-001, AUTH-002, INFRA-001, MONITORING-002, PIPELINE-002, PIPELINE-007) foram rotulados por outros dois revisores duplo-cegos, sem acesso à saída de nenhum scanner; as divergências foram a um árbitro cego. Brutos em labels/raw/iac-kics-curation/.",
+  "expect": [
+    {
+      "control": "ACCESS-CONTROL-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "config_baselines.tf:580",
+        "config_baselines.tf:62",
+        "modules/analyzer-baseline/main.tf:1",
+        "modules/cloudtrail-baseline/main.tf:106",
+        "modules/cloudtrail-baseline/main.tf:43",
+        "modules/iam-baseline/main.tf:47",
+        "variables.tf:39",
+        "vpc_baselines.tf:42",
+        "vpc_baselines.tf:48"
+      ],
+      "why": "Most IAM roles the module creates are narrowly scoped: the CloudTrail delivery role may only write to its own log group, the Config recorder role only to its S3 prefix, and the IAM-Support role gets only AWSSupportAccess. The VPC Flow Logs publisher role (aws_iam_role_policy.flow_logs_publish_policy) gets logs:CreateLogGroup/CreateLogStream/PutLogEvents on Resource \"*\", so it can write into any log group, including the CloudTrail one. No permissions boundary is applied by default (permissions_boundary_arn defaults to \"\"). IAM Access Analyzer and the NoPoliciesWithFullAdminAccess / NoPoliciesAttachedToUser Config rules add detective coverage only."
+    },
+    {
+      "control": "ACCESS-CONTROL-005",
+      "status": "PARCIAL",
+      "evidence": [
+        "config_baselines.tf:471",
+        "config_baselines.tf:580",
+        "modules/alarm-baseline/main.tf:115",
+        "modules/alarm-baseline/main.tf:125",
+        "modules/alarm-baseline/main.tf:8",
+        "modules/alarm-baseline/main.tf:80",
+        "modules/iam-baseline/main.tf:22",
+        "modules/securityhub-baseline/main.tf:46",
+        "variables.tf:39"
+      ],
+      "why": "Privileged use is watched but not constrained: the RootUsage and NoMFAConsoleSignin metric filters and alarms, the MFA_ENABLED_FOR_IAM_CONSOLE_ACCESS and IAM_POLICY_NO_STATEMENTS_WITH_ADMIN_ACCESS Config rules, and the Security Hub CIS standard detect root and admin activity. Nothing preventive is declared: the IAM-Support role trust policy has no MFA condition and no permissions boundary is set by default. The alarms publish to the CISAlarm SNS topic, which has no subscription declared, so a root-usage alarm reaches nobody until a subscriber is added outside the code."
+    },
+    {
+      "control": "BACKUP-002",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "bucket.tf:33",
+        "main.tf:128",
+        "main.tf:40",
+        "main.tf:65",
+        "main.tf:96",
+        "modules/secure-bucket/main.tf:78"
+      ],
+      "why": "The module creates no backup: no AWS Backup vault or plan, no snapshot schedule and no replication. Its only data store, the audit log bucket (module.audit_log_bucket), is the primary store of audit logs, not a backup copy. Its versioning and immutability are judged under LOG-006."
+    },
+    {
+      "control": "CRYPTO-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "modules/alarm-baseline/main.tf:10",
+        "modules/cloudtrail-baseline/main.tf:189",
+        "modules/cloudtrail-baseline/main.tf:204",
+        "modules/cloudtrail-baseline/main.tf:240",
+        "modules/cloudtrail-baseline/main.tf:4",
+        "modules/config-baseline/main.tf:10",
+        "modules/ebs-baseline/main.tf:2",
+        "modules/secure-bucket/main.tf:38",
+        "modules/secure-bucket/main.tf:99",
+        "modules/vpc-baseline/main.tf:21",
+        "variables.tf:301",
+        "variables.tf:441"
+      ],
+      "why": "Both S3 buckets use SSE-S3 (AES256). CloudTrail files are encrypted with a customer-managed KMS key that has rotation turned on, and the CloudTrail SNS topic uses the same key. EBS encryption by default is turned on in every target region. The CISAlarm and ConfigChanges SNS topics take kms_master_key_id from variables that default to null, so they are created without server-side encryption. The CloudTrail and VPC Flow Logs CloudWatch log groups set no kms_key_id, so they get only the service-default encryption."
+    },
+    {
+      "control": "CRYPTO-003",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "bucket.tf:250",
+        "bucket.tf:59",
+        "bucket.tf:66",
+        "modules/secure-bucket/main.tf:11",
+        "modules/secure-bucket/main.tf:61"
+      ],
+      "why": "The audit log bucket policy (aws_s3_bucket_policy.audit_log) and the access log bucket policy both deny every s3:* request where aws:SecureTransport is false, so stored logs can only be read or written over TLS. Everything else (CloudTrail, Config, CloudWatch Logs, and the SNS topics, whose policies admit only AWS service principals) is reached only through AWS service APIs. The module creates no load balancer, endpoint or subscription that would carry data in plaintext."
+    },
+    {
+      "control": "INFRA-002",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "modules/alarm-baseline/main.tf:346",
+        "modules/config-baseline/main.tf:43",
+        "modules/iam-baseline/main.tf:8",
+        "modules/s3-baseline/main.tf:1",
+        "modules/secure-bucket/main.tf:146",
+        "modules/securityhub-baseline/main.tf:46",
+        "modules/vpc-baseline/main.tf:57",
+        "modules/vpc-baseline/main.tf:65",
+        "modules/vpc-baseline/main.tf:77",
+        "modules/vpc-baseline/main.tf:90"
+      ],
+      "why": "In every target region the module adopts the default security group and default network ACL without declaring any rules, so Terraform removes all existing rules and the default VPC admits no traffic. Default subnets stop auto-assigning public IPs. The account-wide S3 public access block and a strict IAM password policy are set. AWS Config records all supported resource types, Security Hub runs the CIS and AWS Foundational benchmarks, and CloudWatch alarms fire on security group, NACL, gateway, route table and VPC changes, which gives configuration change control."
+    },
+    {
+      "control": "INFRA-004",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "modules/vpc-baseline/main.tf:46",
+        "modules/vpc-baseline/main.tf:65",
+        "modules/vpc-baseline/main.tf:77",
+        "modules/vpc-baseline/main.tf:90"
+      ],
+      "why": "The module deploys no workload, proxy, mail service or traffic path. The only network it manages is the default VPC in each region, whose default NACL and security group are left with no rules. No web, DNS or e-mail traffic crosses a boundary in the infrastructure it creates, so DNS, URL and e-mail filtering have nothing to apply to. GuardDuty's DNS-based threat detection is counted under MONITORING-003."
+    },
+    {
+      "control": "INFRA-006",
+      "status": "PARCIAL",
+      "evidence": [
+        "bucket.tf:106",
+        "modules/alarm-baseline/main.tf:10",
+        "modules/cloudtrail-baseline/main.tf:189",
+        "modules/cloudtrail-baseline/main.tf:236",
+        "modules/ebs-baseline/main.tf:2",
+        "modules/s3-baseline/main.tf:2",
+        "modules/secure-bucket/main.tf:142",
+        "modules/secure-bucket/main.tf:30",
+        "modules/secure-bucket/main.tf:91",
+        "modules/vpc-baseline/main.tf:57",
+        "variables.tf:39",
+        "variables.tf:441"
+      ],
+      "why": "Secure defaults dominate: every baseline is on by default, EBS encryption by default and the account S3 public access block are enabled, default subnets stop assigning public IPs, and CloudTrail log validation is on. The S3 buckets still rely on legacy ACLs instead of disabling them with BucketOwnerEnforced ownership: the access log bucket gets the log-delivery-write ACL, the content bucket the private ACL, and the delivery statements require the bucket-owner-full-control ACL. Some protections default to off, namely SNS topic encryption (null key) and the IAM permissions boundary."
+    },
+    {
+      "control": "INFRA-007",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "bucket.tf:33",
+        "modules/cloudtrail-baseline/main.tf:4",
+        "modules/cloudtrail-baseline/main.tf:8",
+        "modules/secure-bucket/main.tf:78",
+        "modules/vpc-baseline/main.tf:25"
+      ],
+      "why": "The module creates no compute, no network appliances and no storage with provisioned capacity. Its data goes to S3 and CloudWatch Logs, which scale without a capacity ceiling, and the log groups are capped by 365-day retention. No resource here can run out of capacity or needs sizing or capacity monitoring."
+    },
+    {
+      "control": "LOG-002",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "main.tf:32",
+        "modules/cloudtrail-baseline/main.tf:237",
+        "modules/cloudtrail-baseline/main.tf:238",
+        "modules/cloudtrail-baseline/main.tf:246",
+        "modules/cloudtrail-baseline/main.tf:250",
+        "modules/cloudtrail-baseline/main.tf:260",
+        "modules/cloudtrail-baseline/main.tf:265",
+        "modules/cloudtrail-baseline/main.tf:271",
+        "modules/config-baseline/main.tf:43",
+        "modules/secure-bucket/main.tf:105",
+        "modules/vpc-baseline/main.tf:37",
+        "variables.tf:401"
+      ],
+      "why": "A multi-region CloudTrail trail records all read and write management events, including global services. It also records data events for all S3 objects, DynamoDB tables and Lambda invocations, plus API-rate Insights. VPC Flow Logs capture ALL traffic in the default VPC of every region, the audit bucket has S3 server access logging, and AWS Config records every supported resource type. The CloudWatch metric filters then turn sign-in failures, root use, unauthorized calls and IAM and policy changes into alarms."
+    },
+    {
+      "control": "LOG-006",
+      "status": "PARCIAL",
+      "evidence": [
+        "modules/alarm-baseline/main.tf:181",
+        "modules/cloudtrail-baseline/main.tf:106",
+        "modules/cloudtrail-baseline/main.tf:236",
+        "modules/cloudtrail-baseline/main.tf:240",
+        "modules/cloudtrail-baseline/main.tf:4",
+        "modules/secure-bucket/main.tf:139",
+        "modules/secure-bucket/main.tf:142",
+        "modules/secure-bucket/main.tf:21",
+        "modules/secure-bucket/main.tf:78"
+      ],
+      "why": "CloudTrail log file validation (digest files) and KMS encryption protect the trail's integrity and confidentiality. The audit bucket is versioned, private, TLS-only and not force-destroyable, and alarms fire on CloudTrail and S3 bucket policy changes. There is no WORM protection: the audit bucket has no S3 Object Lock and MFA delete is commented out, so a privileged principal can still delete object versions. The access log bucket has no versioning, and the CloudTrail and flow log CloudWatch log groups have no customer-managed key."
+    },
+    {
+      "control": "LOG-007",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "modules/cloudtrail-baseline/main.tf:8",
+        "modules/secure-bucket/main.tf:113",
+        "modules/secure-bucket/main.tf:139",
+        "modules/vpc-baseline/main.tf:25",
+        "variables.tf:103",
+        "variables.tf:109",
+        "variables.tf:242",
+        "variables.tf:353"
+      ],
+      "why": "The CloudTrail and VPC Flow Logs CloudWatch log groups keep events for 365 days by default, within the 90-day to 12-month target. The audit S3 bucket has no expiration rule; its only lifecycle rule, a Glacier transition, is off by default. CloudTrail, Config and access logs are therefore kept indefinitely in versioned storage that is not force-destroyed. S3 and CloudWatch Logs grow elastically, so storage capacity is not a constraint."
+    },
+    {
+      "control": "MONITORING-003",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "guardduty_baselines.tf:13",
+        "modules/alarm-baseline/main.tf:46",
+        "modules/cloudtrail-baseline/main.tf:271",
+        "modules/guardduty-baseline/main.tf:11",
+        "modules/guardduty-baseline/main.tf:2",
+        "modules/securityhub-baseline/main.tf:13",
+        "modules/vpc-baseline/main.tf:37"
+      ],
+      "why": "GuardDuty detectors are enabled with S3 protection in all 17 target regions. They analyse CloudTrail, VPC flow and DNS logs for network and host intrusion indicators. VPC Flow Logs record all traffic in the default VPCs, CloudWatch alarms flag unauthorized API calls and sign-in failures, and Security Hub aggregates findings across regions. The account baseline runs no workload that would need an inline IPS."
+    },
+    {
+      "control": "PIPELINE-006",
+      "status": "PARCIAL",
+      "evidence": [
+        "config_baselines.tf:464",
+        "config_baselines.tf:580",
+        "modules/analyzer-baseline/main.tf:1",
+        "modules/analyzer-baseline/main.tf:3",
+        "modules/securityhub-baseline/main.tf:46",
+        "modules/securityhub-baseline/main.tf:54",
+        "modules/securityhub-baseline/main.tf:7",
+        "securityhub_baselines.tf:11"
+      ],
+      "why": "Security Hub is enabled in every region with the CIS AWS Foundations and AWS Foundational Security Best Practices standards. These scan account resources continuously and automatically for insecure configurations, and IAM Access Analyzer flags externally exposed resources. Nothing scans for outdated or vulnerable software, because Amazon Inspector (EC2, ECR, Lambda) is not enabled anywhere in the module."
+    },
+    {
+      "control": "SECRET-002",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "main.tf:40",
+        "modules/cloudtrail-baseline/main.tf:186",
+        "modules/iam-baseline/main.tf:32",
+        "variables.tf:27"
+      ],
+      "why": "The module neither creates nor consumes secrets. Its inputs are account IDs, e-mail addresses, names and ARNs, and it declares and outputs no password, access key, token or secret string. The only key material is the CloudTrail KMS key, which stays inside KMS."
+    },
+    {
+      "control": "BACKUP-001",
+      "status": "PARCIAL",
+      "evidence": [
+        "bucket.tf:33",
+        "modules/secure-bucket/main.tf:135",
+        "modules/secure-bucket/main.tf:139",
+        "modules/secure-bucket/main.tf:142",
+        "modules/secure-bucket/main.tf:21",
+        "variables.tf:109"
+      ],
+      "why": "The data this code stores is audit logs. The audit-log bucket (aws_s3_bucket.content) has versioning enabled and force_destroy defaults to false, so overwritten or deleted log objects stay recoverable, but MFA delete is commented out and there is no replication, Object Lock or backup plan that keeps a separate copy. The companion access-log bucket (aws_s3_bucket.access_log) has no versioning at all."
+    },
+    {
+      "control": "CRYPTO-004",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "modules/alarm-baseline/main.tf:247",
+        "modules/cloudtrail-baseline/main.tf:186",
+        "modules/cloudtrail-baseline/main.tf:188",
+        "modules/cloudtrail-baseline/main.tf:189",
+        "modules/cloudtrail-baseline/main.tf:190",
+        "variables.tf:371"
+      ],
+      "why": "The only customer-managed key, aws_kms_key.cloudtrail, enables automatic rotation, has a 10-day deletion window by default and carries an explicit key policy scoped to the account and the CloudTrail encryption context. The alarm baseline adds a metric filter and alarm on DisableKey and ScheduleKeyDeletion, so destructive lifecycle events are watched. The other encrypted resources use AWS-managed keys (SSE-S3, the default EBS key), whose lifecycle AWS runs."
+    },
+    {
+      "control": "SUPPLY-CHAIN-005",
+      "status": "NAO_APLICAVEL",
+      "evidence": [
+        "main.tf:42",
+        "main.tf:6",
+        "modules/ebs-baseline/main.tf:1"
+      ],
+      "why": "The code deploys only AWS account services (CloudTrail, Config, GuardDuty, Security Hub, Access Analyzer, CloudWatch alarms and log buckets); it ships no container image, function package, machine image or remote module, and every module source is a local ./modules path. The only external component is the hashicorp/aws provider, a dependency of the Terraform tooling rather than an artifact this infrastructure runs."
+    },
+    {
+      "control": "SUPPLY-CHAIN-006",
+      "status": "PARCIAL",
+      "evidence": [
+        "modules/alarm-baseline/main.tf:10",
+        "modules/alarm-baseline/variables.tf:117",
+        "modules/cloudtrail-baseline/main.tf:204",
+        "modules/cloudtrail-baseline/main.tf:240",
+        "modules/cloudtrail-baseline/main.tf:4",
+        "modules/config-baseline/main.tf:10",
+        "modules/ebs-baseline/main.tf:2",
+        "modules/guardduty-baseline/main.tf:2",
+        "modules/secure-bucket/main.tf:38",
+        "modules/secure-bucket/main.tf:99",
+        "variables.tf:301",
+        "variables.tf:441"
+      ],
+      "why": "The baseline covers much of the customer side of the shared-responsibility model, turning on GuardDuty, Security Hub, Config, Access Analyzer, EBS default encryption and the account-level S3 public access block in every target region. Organization-controlled keys are used only for the CloudTrail trail and its SNS topic (aws_kms_key.cloudtrail). The audit-log buckets use SSE-S3 (AES256), the Config and alarm SNS topics leave kms_master_key_id at its null default, the CloudTrail CloudWatch log group sets no kms_key_id, and EBS default encryption uses the AWS-managed key."
+    },
+    {
+      "control": "ACCESS-CONTROL-004",
+      "status": "PARCIAL",
+      "evidence": [
+        "analyzer_baselines.tf:2",
+        "variables.tf:643",
+        "modules/analyzer-baseline/main.tf:3",
+        "config_baselines.tf:498",
+        "config_baselines.tf:502",
+        "config_baselines.tf:533",
+        "config_baselines.tf:573",
+        "modules/securityhub-baseline/main.tf:46"
+      ],
+      "why": "With default variables the baseline runs a real automated access review. It puts an IAM Access Analyzer in every target region and adds Config rules for IAM user credentials unused for 90 days, for policies attached directly to users and for full-admin policies, plus the Security Hub CIS 1.4.0 standard. The review is incomplete, though. The analyzer is of type ACCOUNT/ORGANIZATION, so it reports external access only and does not review unused internal permissions. The unused-credentials rule covers IAM users but not roles, and nothing in the code supports recertification of granted access, which the control names."
+    },
+    {
+      "control": "AUTH-001",
+      "status": "PARCIAL",
+      "evidence": [
+        "modules/iam-baseline/main.tf:5",
+        "modules/iam-baseline/main.tf:15",
+        "variables.tf:131",
+        "variables.tf:154",
+        "variables.tf:160",
+        "variables.tf:166",
+        "variables.tf:172",
+        "modules/alarm-baseline/main.tf:214"
+      ],
+      "why": "By default the iam-baseline creates an account password policy with a 14-character minimum, all four character classes required and reuse of the last 24 passwords blocked, so complexity and history are covered. max_password_age defaults to 0, so passwords never expire. Expiry is named in the control's own text, so it counts here whatever NIST or CIS recommends. Lockout is also missing: the console_signin_failures alarm detects failed logins but locks nothing out, so the policy covers the control only in part."
+    },
+    {
+      "control": "AUTH-002",
+      "status": "PARCIAL",
+      "evidence": [
+        "config_baselines.tf:471",
+        "modules/alarm-baseline/main.tf:104",
+        "modules/alarm-baseline/main.tf:80",
+        "modules/iam-baseline/main.tf:22",
+        "modules/secure-bucket/main.tf:142",
+        "variables.tf:453"
+      ],
+      "why": "MFA is only detected: by default the NoMFAConsoleSignin metric filter and alarm notify the CISAlarm SNS topic whenever a console login happens without MFA. Nothing enforces it. The support role trust policy (support_assume_policy) lets the listed principals assume it with no aws:MultiFactorAuthPresent condition, and mfa_delete on the audit-log bucket versioning is commented out."
+    },
+    {
+      "control": "INFRA-001",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "config_baselines.tf:104",
+        "config_baselines.tf:117",
+        "config_baselines.tf:647",
+        "modules/config-baseline/main.tf:38",
+        "modules/config-baseline/main.tf:43",
+        "modules/config-baseline/main.tf:48",
+        "modules/config-baseline/main.tf:63",
+        "variables.tf:265"
+      ],
+      "why": "config_baseline_enabled defaults to true, and the code then creates an AWS Config recorder in each of the 17 target regions with all_supported = true. Global resource types are recorded in the home region. Each recorder is enabled and delivers hourly snapshots to the central audit-log bucket with SNS change notifications, so every supported resource in every managed region is inventoried continuously."
+    },
+    {
+      "control": "MONITORING-002",
+      "status": "IMPLEMENTADO",
+      "evidence": [
+        "guardduty_baselines.tf:13",
+        "main.tf:97",
+        "modules/alarm-baseline/main.tf:68",
+        "modules/cloudtrail-baseline/main.tf:234",
+        "modules/cloudtrail-baseline/main.tf:238",
+        "modules/guardduty-baseline/main.tf:2",
+        "modules/securityhub-baseline/main.tf:13",
+        "modules/securityhub-baseline/main.tf:7",
+        "securityhub_baselines.tf:18"
+      ],
+      "why": "By default GuardDuty is enabled in every target region and Security Hub is enabled in every region with the CIS 1.4 and AWS Foundational standards. A finding aggregator in the home region with linking_mode ALL_REGIONS centralizes the findings. The multi-region CloudTrail streams to CloudWatch Logs, where 15 CIS metric filters and alarms publish to the CISAlarm SNS topic. Subscriptions to that topic are not declared and are left to whoever operates the account."
+    }
+  ],
+  "unlabeled": [
+    {
+      "control": "AUTH-003",
+      "why": "The code creates no IAM users, no identity provider and no IAM Identity Center configuration; it only sets the account password policy and a support role assumable by caller-supplied principals (modules/iam-baseline/main.tf). Whether people reach the account through federation or SSO is decided in AWS Organizations and IAM Identity Center, which this module does not manage; it even exposes mfa_console_signin_allow_sso to accommodate SSO logins configured elsewhere."
+    },
+    {
+      "control": "PIPELINE-002",
+      "why": "There is a third-party component in scope: the hashicorp/aws provider, declared in required_providers with only a minimum version. It is open-source code pulled in at the code/build level, so the control's subject is present and NAO_APLICAVEL does not fit. Whether that dependency is inventoried, scanned or kept up to date would live in CI or in the caller's root configuration and lock file, none of which is in scope. The in-scope .tf files cannot show the state either way."
+    },
+    {
+      "control": "PIPELINE-007",
+      "why": "The declared infrastructure builds and distributes no artifacts: there is no registry, function package or image, and every submodule comes from a local path. The subject of the control is still there, though, because the module's own code has to be kept intact through version control, review and release, and that lives in the git host and .github, which are out of scope. AWS Config, CloudTrail log validation and the change alarms track runtime configuration, not the integrity of code or build artifacts, so they do not decide this label."
+    }
+  ]
+}

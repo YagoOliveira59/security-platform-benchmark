@@ -1,0 +1,96 @@
+[
+  {
+    "id": "juice-shop",
+    "name": "OWASP Juice Shop",
+    "suite": "app",
+    "repo": "https://github.com/juice-shop/juice-shop.git",
+    "tag": "v20.5.0",
+    "commit": "ab1f9935be5aaaaab0e9f9cfe5daf6f237764f23",
+    "license": "MIT",
+    "why": "Express + TypeScript server (the stack the SAE parses), with its vulnerabilities documented by the project itself, so ground truth can be read from the code with citations."
+  },
+  {
+    "id": "nodegoat",
+    "name": "OWASP NodeGoat",
+    "suite": "app",
+    "repo": "https://github.com/OWASP/NodeGoat.git",
+    "ref": "master",
+    "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+    "license": "Apache-2.0",
+    "why": "Express + JavaScript (CommonJS) server — the first JavaScript project in the corpus — with each OWASP Top 10 vulnerability documented by the project and its fix left commented out next to the vulnerable code. Pinned to the master head of 2023-06-21: the last tag, v1.4 (2019), is 118 commits behind."
+  },
+  {
+    "id": "dvpwa",
+    "name": "DVPWA (Damn Vulnerable Python Web Application)",
+    "suite": "app",
+    "repo": "https://github.com/anxolerd/dvpwa.git",
+    "ref": "master",
+    "commit": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+    "license": "MIT",
+    "why": "The first project outside Node: an aiohttp + PostgreSQL + Redis application in Python, vulnerable by design, small enough to label every control exhaustively. The SAE reads no Python, so its controls are graded through SARIF (CodeQL, Semgrep, osv-scanner on requirements.txt) and the providers that do not read source (Dockerfile, manifests, CI). It measures what the platform says about a stack it does not parse. Pinned to the master head of 2026-11-09; the project publishes no tags."
+  },
+  {
+    "id": "voting-app",
+    "name": "Example Voting App (Docker)",
+    "suite": "app",
+    "repo": "https://github.com/dockersamples/example-voting-app.git",
+    "ref": "main",
+    "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+    "license": "Apache-2.0",
+    "why": "The first project that mixes languages: an Express + Socket.io service in Node (result), a Flask service in Python (vote) and a .NET worker in C#, with Redis and PostgreSQL, the canonical polyglot sample of Docker. The SAE reads the Node service and not the other two, so it measures what ADR-019 keeps (a defect found in the code read) and what it turns into an abstention (anything resting on not finding something). Not vulnerable by design and not hardened either. Pinned to the main head of 2024-10-10; the project publishes no tags."
+  },
+  {
+    "id": "terragoat",
+    "name": "TerraGoat",
+    "suite": "iac",
+    "repo": "https://github.com/bridgecrewio/terragoat.git",
+    "ref": "master",
+    "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+    "license": "Apache-2.0",
+    "scope": [
+      "terraform/aws"
+    ],
+    "why": "Terraform vulnerable by design (Bridgecrew), the first infrastructure-as-code project (IAC_EVIDENCE_ADR.md). Only terraform/aws is in scope for now: 14 files, small enough to label every control in scope exhaustively. Bridgecrew also makes Checkov, so Checkov is not the scanner measured on it. Pinned to the master head of 2026-11-30; the project publishes no tags."
+  },
+  {
+    "id": "kubernetes-goat",
+    "name": "Kubernetes Goat",
+    "suite": "iac",
+    "repo": "https://github.com/madhuakula/kubernetes-goat.git",
+    "ref": "master",
+    "commit": "723a0db478f050d173d23b4ce5044b65bce0bdd0",
+    "license": "MIT",
+    "scope": [
+      "scenarios",
+      "infrastructure"
+    ],
+    "why": "Kubernetes manifests and Helm charts vulnerable by design, maintained independently of any scanner vendor (IAC_EVIDENCE_ADR.md). The scenarios and the infrastructure charts are in scope. Pinned to the master head of 2026-11-30; the project publishes no tags."
+  },
+  {
+    "id": "secure-baseline",
+    "name": "terraform-aws-secure-baseline",
+    "suite": "iac",
+    "repo": "https://github.com/nozaq/terraform-aws-secure-baseline.git",
+    "tag": "v2.1.0",
+    "commit": "7c4a1e5b876495753695786490350741c5fc188b",
+    "license": "MIT",
+    "scope": [
+      ".",
+      "modules"
+    ],
+    "why": "Terraform that sets up an AWS account to the CIS AWS Foundations Benchmark: CloudTrail, AWS Config, GuardDuty, Security Hub, VPC flow logs, IAM password policy and a protected audit log bucket. Well configured on purpose, it is the counterpoint to TerraGoat: it measures false alarms (IAC_EVIDENCE_ADR.md). The root module and modules/ are in scope; examples/ only calls them. Pinned to v2.1.0, the latest version published to the Terraform registry, which is what a user installs."
+  },
+  {
+    "id": "microservices-demo",
+    "name": "Online Boutique (microservices-demo)",
+    "suite": "iac",
+    "repo": "https://github.com/GoogleCloudPlatform/microservices-demo.git",
+    "tag": "v0.10.7",
+    "commit": "5b608cb1dfe317d05e4f1bb8c99b7618452fde87",
+    "license": "Apache-2.0",
+    "scope": [
+      "kubernetes-manifests"
+    ],
+    "why": "Google's eleven-service demo, whose Kubernetes manifests set security contexts, resource limits and service accounts: the well-configured counterpoint to Kubernetes Goat, to measure false alarms (IAC_EVIDENCE_ADR.md). Only kubernetes-manifests/ is in scope; the Helm chart and kustomize variants render the same workloads. Pinned to release v0.10.7."
+  }
+]
