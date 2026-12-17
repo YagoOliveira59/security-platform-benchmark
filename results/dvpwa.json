@@ -4,10 +4,10 @@
   "suite": "app",
   "generatedOn": "2026-12-17",
   "engine": {
-    "commit": "aeb4fe8",
+    "commit": "b921fd4",
     "sae": "1.0.0",
     "rulesets": {
-      "ruleset-baseline": "0.8.0",
+      "ruleset-baseline": "0.9.0",
       "ruleset-session-token": "0.8.0",
       "ruleset-access-control": "0.3.0",
       "ruleset-business-logic": "0.1.0",
@@ -29,7 +29,7 @@
         "appliedRule": "RULE-FRONTEND-001",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -100,7 +100,7 @@
         "appliedRule": "RULE-INFRA-002",
         "contributingEvidences": [
           {
-            "id": "e76b0be6-2e10-4a6a-ba40-c21e5b2cd1ae",
+            "id": "43bd7409-e01d-4b52-a08b-88e2be90a372",
             "source": "docker-detector",
             "location": "Dockerfile.app",
             "type": "Infrastructure",
@@ -113,7 +113,7 @@
             "origin": "code"
           },
           {
-            "id": "c7bfb63d-73cc-4730-9a0a-1a4ff945b528",
+            "id": "a269f517-a969-40e9-84f7-8f7307a08f5f",
             "source": "web-hardening-detector",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -127,7 +127,7 @@
             "origin": "code"
           },
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -198,7 +198,7 @@
         "appliedRule": "RULE-AUTH-001",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -269,7 +269,7 @@
         "appliedRule": "RULE-API-001",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -340,7 +340,7 @@
         "appliedRule": "RULE-FRONTEND-002",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -411,7 +411,7 @@
         "appliedRule": "RULE-API-002",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -482,7 +482,7 @@
         "appliedRule": "RULE-CRYPTO-003",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -553,7 +553,7 @@
         "appliedRule": "RULE-AUTH-002",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -624,7 +624,7 @@
         "appliedRule": "RULE-AUTH-003",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -695,7 +695,7 @@
         "appliedRule": "RULE-AUTH-004",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -766,7 +766,7 @@
         "appliedRule": "RULE-FRONTEND-003",
         "contributingEvidences": [
           {
-            "id": "d21ca40c-96b1-4bd2-aef7-882c8b6ed0fc",
+            "id": "93ec547f-46fd-41d5-8c13-5c188a4c1ab1",
             "source": "frontend-storage-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -779,7 +779,7 @@
             "origin": "code"
           },
           {
-            "id": "a7fdf647-fe4c-4eac-90a2-c552fc7ef484",
+            "id": "2a393b33-6830-4404-a2aa-d8ba3395a902",
             "source": "frontend-storage-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -793,7 +793,7 @@
             "origin": "code"
           },
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -863,7 +863,7 @@
         "appliedRule": "RULE-INPUT-VALIDATION-001",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -933,7 +933,7 @@
         "appliedRule": "RULE-SESSION-002",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1003,7 +1003,7 @@
         "appliedRule": "RULE-TOKEN-001",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1073,7 +1073,7 @@
         "appliedRule": "RULE-TOKEN-002",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1143,7 +1143,7 @@
         "appliedRule": "RULE-FRONTEND-004",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1213,7 +1213,7 @@
         "appliedRule": "RULE-SESSION-001",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1283,7 +1283,7 @@
         "appliedRule": "RULE-SESSION-003",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1353,7 +1353,7 @@
         "appliedRule": "RULE-ACCESS-CONTROL-002",
         "contributingEvidences": [
           {
-            "id": "95ec6311-aaf6-493e-a7d4-cfa7690fbbab",
+            "id": "c624aec9-277a-42bc-af09-e44cd68b3541",
             "source": "CORR-AUTHORIZATION",
             "location": "(project-wide) & (project-wide)",
             "type": "Behavior",
@@ -1367,13 +1367,13 @@
               "correlationRule": "CORR-AUTHORIZATION"
             },
             "derivedFrom": [
-              "01331942-4651-44e4-a727-3ac440f1f05b",
-              "ae6196e2-c2fd-48e1-8c66-77153ff3f7cc"
+              "91ce2382-241d-4f02-bf8e-81ee1b0afea2",
+              "b3d49caa-b17a-4dcd-b0bc-10e6697fac5b"
             ],
             "origin": "code"
           },
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1443,7 +1443,7 @@
         "appliedRule": "RULE-BUSINESS-LOGIC-003",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1513,7 +1513,7 @@
         "appliedRule": "RULE-MONITORING-002",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1583,7 +1583,7 @@
         "appliedRule": "RULE-PIPELINE-002",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1653,7 +1653,7 @@
         "appliedRule": "RULE-SECURE-CODING-002",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1723,7 +1723,7 @@
         "appliedRule": "RULE-LOG-003",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1803,7 +1803,7 @@
         "appliedRule": "RULE-PIPELINE-003",
         "contributingEvidences": [
           {
-            "id": "8c2eeb58-d5e7-49a0-9179-438eda88939c",
+            "id": "b1533c96-1dc6-4d00-a35e-861d9bc1b3af",
             "source": "ci-workflow-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1830,7 +1830,7 @@
         "appliedRule": "RULE-LOG-005",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1900,7 +1900,7 @@
         "appliedRule": "RULE-SECRET-002",
         "contributingEvidences": [
           {
-            "id": "e03b4af3-b2e6-48d2-93bb-4e0fd01bcf12",
+            "id": "8885ab5b-313c-4750-bc49-0e25ae7bba67",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -1913,7 +1913,7 @@
             "origin": "code"
           },
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -1983,7 +1983,7 @@
         "appliedRule": "RULE-CRYPTO-005",
         "contributingEvidences": [
           {
-            "id": "839fb407-be01-4c60-a392-c2e6f43bce63",
+            "id": "7e90f463-d056-45ce-ba1b-0160b5cf9a25",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -1996,7 +1996,7 @@
             "origin": "code"
           },
           {
-            "id": "888770b6-301a-4b12-81ae-a66419ed9de6",
+            "id": "637cfbf9-b2a6-4f17-b39b-b29c91fc4dc6",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -2011,7 +2011,7 @@
             "origin": "code"
           },
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -2081,7 +2081,7 @@
         "appliedRule": "RULE-CRYPTO-001",
         "contributingEvidences": [
           {
-            "id": "090b7df9-d337-4dee-b8a0-2a4f49afe864",
+            "id": "a8129dae-5733-40f6-9a8f-8aa2810273f6",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -2094,7 +2094,7 @@
             "origin": "code"
           },
           {
-            "id": "839fb407-be01-4c60-a392-c2e6f43bce63",
+            "id": "7e90f463-d056-45ce-ba1b-0160b5cf9a25",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -2107,7 +2107,7 @@
             "origin": "code"
           },
           {
-            "id": "66e278c7-d465-4c5c-9de3-4ee443facb36",
+            "id": "f6570765-2718-48c8-ac49-924b19f98ea7",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -2123,7 +2123,7 @@
             "origin": "code"
           },
           {
-            "id": "888770b6-301a-4b12-81ae-a66419ed9de6",
+            "id": "637cfbf9-b2a6-4f17-b39b-b29c91fc4dc6",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -2138,7 +2138,7 @@
             "origin": "code"
           },
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -2208,7 +2208,7 @@
         "appliedRule": "RULE-SECRET-001",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -2278,7 +2278,7 @@
         "appliedRule": "RULE-CRYPTO-004",
         "contributingEvidences": [
           {
-            "id": "9978d27a-3fcd-48db-a876-106729f92ad1",
+            "id": "f983cf32-709d-41de-80d1-161b756f3ed2",
             "source": "source-coverage-plugin",
             "location": "(project-wide)",
             "type": "Configuration",

@@ -4,10 +4,10 @@
   "suite": "app",
   "generatedOn": "2026-12-17",
   "engine": {
-    "commit": "aeb4fe8",
+    "commit": "b921fd4",
     "sae": "1.0.0",
     "rulesets": {
-      "ruleset-baseline": "0.8.0",
+      "ruleset-baseline": "0.9.0",
       "ruleset-session-token": "0.8.0",
       "ruleset-access-control": "0.3.0",
       "ruleset-business-logic": "0.1.0",
@@ -40,7 +40,7 @@
         "appliedRule": "RULE-INFRA-002",
         "contributingEvidences": [
           {
-            "id": "e804f359-7c1d-48d5-9e3c-f9db49dec513",
+            "id": "93a8e894-5724-4e4c-a743-c866ea6dacd6",
             "source": "docker-detector",
             "location": "Dockerfile:17",
             "type": "Infrastructure",
@@ -52,7 +52,7 @@
             "origin": "code"
           },
           {
-            "id": "83452652-c1d0-4558-b36e-d3385d570f55",
+            "id": "1ec00c63-bac8-4224-b542-c143bbb0cf08",
             "source": "web-hardening-detector",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -88,7 +88,7 @@
         "appliedRule": "RULE-API-001",
         "contributingEvidences": [
           {
-            "id": "b99decb0-56c8-47eb-b033-8147ff71ba6b",
+            "id": "aeeebd18-0f23-429c-b36c-4ce4b5e65058",
             "source": "route-inventory-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -164,7 +164,7 @@
             "origin": "code"
           },
           {
-            "id": "4a671087-5607-46f2-b50a-6a82fbd3dfa1",
+            "id": "d784f339-6c75-46b2-b4fc-84128f0f118f",
             "source": "http-surface-detector",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -177,7 +177,7 @@
             "origin": "code"
           },
           {
-            "id": "4e9f910a-da91-42ad-b64c-ca4165f28778",
+            "id": "27883ce1-7d96-4c90-a55e-e9832016f00b",
             "source": "manifest-plugin",
             "location": "package.json",
             "type": "Infrastructure",
@@ -209,7 +209,7 @@
         "appliedRule": "RULE-FRONTEND-002",
         "contributingEvidences": [
           {
-            "id": "4e9f910a-da91-42ad-b64c-ca4165f28778",
+            "id": "27883ce1-7d96-4c90-a55e-e9832016f00b",
             "source": "manifest-plugin",
             "location": "package.json",
             "type": "Infrastructure",
@@ -230,7 +230,7 @@
             "origin": "code"
           },
           {
-            "id": "a0000619-01fc-49ac-864e-8858ea81fd76",
+            "id": "8f749636-148a-4b9b-a779-2e3be0b3d3e2",
             "source": "http-surface-detector",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -311,7 +311,7 @@
         "appliedRule": "RULE-FRONTEND-003",
         "contributingEvidences": [
           {
-            "id": "68f200eb-1b0f-4914-8c9c-3da48c1f4b5a",
+            "id": "a1e52fd6-2965-481b-999b-05245c2a26ba",
             "source": "frontend-storage-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -324,7 +324,7 @@
             "origin": "code"
           },
           {
-            "id": "eb7048eb-2e1d-4047-88d9-db5b48877bae",
+            "id": "abd45f9b-d2bc-4cc7-968d-5064c72e9b7e",
             "source": "frontend-storage-plugin",
             "location": "config/env/development.js:11",
             "type": "Behavior",
@@ -365,7 +365,7 @@
         "appliedRule": "RULE-SESSION-002",
         "contributingEvidences": [
           {
-            "id": "7ea1ae8a-ea98-4ae0-b710-806fa622af1d",
+            "id": "5bd1bd52-7b18-4162-8367-34f7f6261485",
             "source": "CORR-SESSION-COOKIE",
             "location": "server.js:78",
             "type": "Configuration",
@@ -379,7 +379,7 @@
               "correlationRule": "CORR-SESSION-COOKIE"
             },
             "derivedFrom": [
-              "487ecbb7-fa10-46b5-8e6a-f633782f45ad"
+              "dc33bf7d-cbad-4354-9e62-dc25e72e66b2"
             ],
             "origin": "code"
           }
@@ -395,7 +395,7 @@
         "appliedRule": "RULE-TOKEN-001",
         "contributingEvidences": [
           {
-            "id": "4e9f910a-da91-42ad-b64c-ca4165f28778",
+            "id": "27883ce1-7d96-4c90-a55e-e9832016f00b",
             "source": "manifest-plugin",
             "location": "package.json",
             "type": "Infrastructure",
@@ -416,7 +416,7 @@
             "origin": "code"
           },
           {
-            "id": "d9e309f3-18dc-4631-9e52-0fe6d2d99e22",
+            "id": "67b5c3da-2e8d-4531-8e28-d6555422dd30",
             "source": "jwt-detector",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -440,7 +440,7 @@
         "appliedRule": "RULE-TOKEN-002",
         "contributingEvidences": [
           {
-            "id": "4e9f910a-da91-42ad-b64c-ca4165f28778",
+            "id": "27883ce1-7d96-4c90-a55e-e9832016f00b",
             "source": "manifest-plugin",
             "location": "package.json",
             "type": "Infrastructure",
@@ -461,7 +461,7 @@
             "origin": "code"
           },
           {
-            "id": "d9e309f3-18dc-4631-9e52-0fe6d2d99e22",
+            "id": "67b5c3da-2e8d-4531-8e28-d6555422dd30",
             "source": "jwt-detector",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -485,7 +485,7 @@
         "appliedRule": "RULE-FRONTEND-004",
         "contributingEvidences": [
           {
-            "id": "487ecbb7-fa10-46b5-8e6a-f633782f45ad",
+            "id": "dc33bf7d-cbad-4354-9e62-dc25e72e66b2",
             "source": "middleware-detector",
             "location": "server.js:78",
             "type": "Behavior",
@@ -514,7 +514,7 @@
         "appliedRule": "RULE-SESSION-001",
         "contributingEvidences": [
           {
-            "id": "487ecbb7-fa10-46b5-8e6a-f633782f45ad",
+            "id": "dc33bf7d-cbad-4354-9e62-dc25e72e66b2",
             "source": "middleware-detector",
             "location": "server.js:78",
             "type": "Behavior",
@@ -543,7 +543,7 @@
         "appliedRule": "RULE-SESSION-003",
         "contributingEvidences": [
           {
-            "id": "9e6928a6-413e-4f8b-96a9-2059295aa602",
+            "id": "feffe601-63dd-4b12-a795-b84c93dd9dbc",
             "source": "session-termination-detector",
             "location": "app/routes/session.js:122",
             "type": "Behavior",
@@ -566,7 +566,7 @@
         "appliedRule": "RULE-ACCESS-CONTROL-002",
         "contributingEvidences": [
           {
-            "id": "9a1edefc-c0e3-43ed-bcbc-30e235b150d2",
+            "id": "87bedc6e-d595-4e0c-9203-332beeeb60b1",
             "source": "CORR-AUTHORIZATION",
             "location": "(project-wide) & app/routes/contributions.js:17",
             "type": "Behavior",
@@ -580,8 +580,8 @@
               "correlationRule": "CORR-AUTHORIZATION"
             },
             "derivedFrom": [
-              "b99decb0-56c8-47eb-b033-8147ff71ba6b",
-              "5301e198-88fb-46ba-8d24-5566c8d84029"
+              "aeeebd18-0f23-429c-b36c-4ce4b5e65058",
+              "9e270831-ecc4-4c29-9e55-b0e7a9d3c062"
             ],
             "origin": "code"
           }
@@ -617,7 +617,7 @@
         "appliedRule": "RULE-PIPELINE-002",
         "contributingEvidences": [
           {
-            "id": "2be18ca9-701a-44f7-bb75-3a4a25e19434",
+            "id": "747f6f7d-96ff-4ca7-875a-0dd39ac06def",
             "source": "manifest-plugin",
             "location": "package-lock.json",
             "type": "Infrastructure",
@@ -629,7 +629,7 @@
             "origin": "code"
           },
           {
-            "id": "ab277458-9039-430c-9e0a-9cf3cf4445ba",
+            "id": "bb96f7a5-2831-4f5b-82f1-5c986350dc45",
             "source": "manifest-plugin",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -652,7 +652,7 @@
         "appliedRule": "RULE-SECURE-CODING-002",
         "contributingEvidences": [
           {
-            "id": "8ab57d54-31ff-40c0-ba54-8b8a1ed529f0",
+            "id": "49193cf2-1626-4daa-9425-7f5d8af20a3a",
             "source": "error-handler-detector",
             "location": "app/routes/index.js:82",
             "type": "Behavior",
@@ -698,7 +698,7 @@
         "appliedRule": "RULE-PIPELINE-003",
         "contributingEvidences": [
           {
-            "id": "944a4287-c2ef-4d85-a13b-b1b107847411",
+            "id": "6fb72f3d-ca45-4c9c-b805-2c105e1ed477",
             "source": "ci-workflow-plugin",
             "location": "(project-wide)",
             "type": "Configuration",
@@ -735,7 +735,7 @@
         "appliedRule": "RULE-SECRET-002",
         "contributingEvidences": [
           {
-            "id": "226d3cfb-32a5-45cc-a77c-f66ad9913c39",
+            "id": "8ba8c2d6-7154-4d3a-aa1f-1c9d1354a7ee",
             "source": "secrets-crypto-plugin",
             "location": "artifacts/db-reset.js:18",
             "type": "Behavior",
@@ -784,7 +784,7 @@
         "appliedRule": "RULE-CRYPTO-005",
         "contributingEvidences": [
           {
-            "id": "8104a7ad-4700-4dc2-a91f-a65f7960b4a8",
+            "id": "57240cf2-fbe5-4d40-9d0c-939e4bd0acd2",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -797,7 +797,7 @@
             "origin": "code"
           },
           {
-            "id": "891a751c-018d-42a6-9e86-9a7001877854",
+            "id": "29d4a49a-a7e1-4760-a8cc-477f7511a233",
             "source": "secrets-crypto-plugin",
             "location": "app/data/user-dao.js:25",
             "type": "Behavior",
@@ -828,7 +828,7 @@
         "appliedRule": "RULE-CRYPTO-001",
         "contributingEvidences": [
           {
-            "id": "1dd9fc08-d086-4903-9536-72df37abb4ac",
+            "id": "b269553b-7c97-4c9c-b760-8199b2b22838",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -841,7 +841,7 @@
             "origin": "code"
           },
           {
-            "id": "8104a7ad-4700-4dc2-a91f-a65f7960b4a8",
+            "id": "57240cf2-fbe5-4d40-9d0c-939e4bd0acd2",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -854,7 +854,7 @@
             "origin": "code"
           },
           {
-            "id": "b3fde907-583c-4fb4-9ffb-9a095c6a7708",
+            "id": "198afcbb-47cb-44bf-96a8-fe0aa9a14b68",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -870,7 +870,7 @@
             "origin": "code"
           },
           {
-            "id": "891a751c-018d-42a6-9e86-9a7001877854",
+            "id": "29d4a49a-a7e1-4760-a8cc-477f7511a233",
             "source": "secrets-crypto-plugin",
             "location": "app/data/user-dao.js:25",
             "type": "Behavior",

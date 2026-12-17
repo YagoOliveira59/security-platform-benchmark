@@ -5,7 +5,7 @@
     "minDetectionRecall": 0.967,
     "minPrecision": 1,
     "maxFalseAlarms": 0,
-    "maxFalseClean": 1,
+    "maxFalseClean": 0,
     "maxSilentZero": 0
   },
   "nodegoat": {

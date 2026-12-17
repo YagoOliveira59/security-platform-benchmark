@@ -4,10 +4,10 @@
   "suite": "app",
   "generatedOn": "2026-12-17",
   "engine": {
-    "commit": "aeb4fe8",
+    "commit": "b921fd4",
     "sae": "1.0.0",
     "rulesets": {
-      "ruleset-baseline": "0.8.0",
+      "ruleset-baseline": "0.9.0",
       "ruleset-session-token": "0.8.0",
       "ruleset-access-control": "0.3.0",
       "ruleset-business-logic": "0.1.0",
@@ -40,7 +40,7 @@
         "appliedRule": "RULE-INFRA-002",
         "contributingEvidences": [
           {
-            "id": "4a083ff8-e189-4806-88ff-2cd25be07280",
+            "id": "6eb4ba12-a620-4fe2-829f-f1cd8b31d563",
             "source": "docker-detector",
             "location": "Dockerfile:40",
             "type": "Infrastructure",
@@ -52,7 +52,7 @@
             "origin": "code"
           },
           {
-            "id": "e41dc72c-5a53-4445-98b4-35fab77c46bc",
+            "id": "8f5b94b2-8e3f-48c5-98ac-b8d0c6228dff",
             "source": "docker-detector",
             "location": "infrastructure/Dockerfile:21",
             "type": "Infrastructure",
@@ -64,7 +64,7 @@
             "origin": "code"
           },
           {
-            "id": "c928c1be-244a-40ac-8ffe-effea1bcfdd9",
+            "id": "46166b63-2fcb-45f2-9d38-67fc0ca0d1d2",
             "source": "web-hardening-detector",
             "location": "server.ts:271",
             "type": "Configuration",
@@ -107,7 +107,7 @@
         "appliedRule": "RULE-API-001",
         "contributingEvidences": [
           {
-            "id": "3515b03b-88e8-436e-9462-51c54a688a75",
+            "id": "2929d4cd-4c3b-41d6-ad83-0176a6e7274c",
             "source": "CORR-API-CONTRACT",
             "location": "swagger.yml & server.ts:319 & lib/insecurity.ts:52 & swagger.yml & (project-wide)",
             "type": "Documentation",
@@ -153,11 +153,11 @@
               "correlationRule": "CORR-API-CONTRACT"
             },
             "derivedFrom": [
-              "ffbf0491-805b-4117-866d-26189bdeea79",
-              "95083560-20fa-4142-93d3-e39cbc7ae9c3",
-              "6bdba347-bea5-47c5-b66d-95efea27664e",
-              "4531ca86-ff36-4639-891e-d29bff7d73a5",
-              "08f9d3a7-88da-4c9f-8a13-860335aeaa1e"
+              "a33e6235-8189-4324-91ad-84efc01b43ac",
+              "ed268228-b8d4-4bd0-ac61-bc5b8d9602e2",
+              "142a9315-390e-49c8-ad4c-390faa38a158",
+              "50cd1e98-b87b-4d9e-babc-9232a041aedc",
+              "658fb45f-a635-4b71-88a0-1496322bce62"
             ],
             "origin": "code"
           }
@@ -174,7 +174,7 @@
         "appliedRule": "RULE-FRONTEND-002",
         "contributingEvidences": [
           {
-            "id": "e8309fed-40fb-4dc0-a9a1-7100e25f7229",
+            "id": "342ac640-8e26-4cbe-a307-bdb781d1ae7e",
             "source": "middleware-detector",
             "location": "server.ts:183",
             "type": "Behavior",
@@ -187,7 +187,7 @@
             "origin": "code"
           },
           {
-            "id": "4b76a3ab-3c92-4f1b-b5b8-b9e6ce188993",
+            "id": "d30b9be1-ccf1-4665-b1b4-c79c05a3c358",
             "source": "middleware-detector",
             "location": "server.ts:184",
             "type": "Behavior",
@@ -212,7 +212,7 @@
         "appliedRule": "RULE-API-002",
         "contributingEvidences": [
           {
-            "id": "93628947-978b-484f-a633-cd53a2bda264",
+            "id": "22fe23e6-150e-459a-90b4-a89704597e75",
             "source": "middleware-detector",
             "location": "server.ts:373",
             "type": "Behavior",
@@ -225,7 +225,7 @@
             "origin": "code"
           },
           {
-            "id": "bdcb8013-7c7f-4352-8695-bb516b2fd834",
+            "id": "5e308b81-728e-41b6-8313-f0735854f9e1",
             "source": "middleware-detector",
             "location": "server.ts:489",
             "type": "Behavior",
@@ -238,7 +238,7 @@
             "origin": "code"
           },
           {
-            "id": "fb56c62e-e781-41ec-a44e-0fbcc0c8de5f",
+            "id": "25a1022b-5362-414a-8586-370bd9a5d21c",
             "source": "middleware-detector",
             "location": "server.ts:496",
             "type": "Behavior",
@@ -251,7 +251,7 @@
             "origin": "code"
           },
           {
-            "id": "c03f95d3-cf69-477f-adf5-ec3a08b72e5d",
+            "id": "f0615a5a-c822-4e89-9707-81fc72e82cbf",
             "source": "middleware-detector",
             "location": "server.ts:502",
             "type": "Behavior",
@@ -264,7 +264,7 @@
             "origin": "code"
           },
           {
-            "id": "b7237e4b-8b1d-40b8-9c90-d5f79ff39331",
+            "id": "a553e1e0-263a-4cf1-b9cb-a2c63ecf948c",
             "source": "route-inventory-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -1027,14 +1027,14 @@
     },
     {
       "controlId": "AUTH-002",
-      "status": "IMPLEMENTADO",
+      "status": "EVIDENCIA_INSUFICIENTE",
       "severity": "ALTA",
-      "aggregateConfidence": 0.8,
+      "aggregateConfidence": 0,
       "explanation": {
         "appliedRule": "RULE-AUTH-002",
         "contributingEvidences": [
           {
-            "id": "fa68a5f6-389b-4c2f-8e86-747bc8cf46f2",
+            "id": "c1295639-465b-4405-b1cf-7a8ec4e6f3a1",
             "source": "mfa-detector",
             "location": "routes/2fa.ts:13",
             "type": "Behavior",
@@ -1047,7 +1047,7 @@
             "origin": "code"
           }
         ],
-        "rationale": "Control verified by rule 'RULE-AUTH-002' using 1 evidence(s) with an aggregate confidence of 80.0%."
+        "rationale": "Rule 'RULE-AUTH-002' found mfa_library_used (1 evidence(s)): the mechanism is present. Presence does not show that a second factor is required at login, for every user or at least for privileged ones (it may be optional per user), so the control is not called in place (ADR-024)."
       }
     },
     {
@@ -1081,7 +1081,7 @@
         "appliedRule": "RULE-FRONTEND-003",
         "contributingEvidences": [
           {
-            "id": "1ba79ae4-1adc-473c-9cf6-648402441fb4",
+            "id": "13e369c5-9760-456c-b1c0-9a2a6b24e6c8",
             "source": "frontend-storage-plugin",
             "location": "frontend/src/app/login/login.component.ts:118",
             "type": "Behavior",
@@ -1115,7 +1115,7 @@
             "origin": "code"
           },
           {
-            "id": "4d3c1a6b-50fb-44f2-97b9-21ae6013d2f7",
+            "id": "88276ddd-2948-47c0-a7c2-cb60d89379ea",
             "source": "frontend-storage-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -1140,7 +1140,7 @@
         "appliedRule": "RULE-INPUT-VALIDATION-001",
         "contributingEvidences": [
           {
-            "id": "f8b6b7bb-b38e-439a-a191-4cd0d59f889b",
+            "id": "18df0944-9792-4303-bb0f-360599f10bf5",
             "source": "validation-detector",
             "location": "lib/config.schema.ts:6",
             "type": "Behavior",
@@ -1152,7 +1152,7 @@
             "origin": "code"
           },
           {
-            "id": "1f24ba78-4c86-4a2c-b685-9b0c05f31080",
+            "id": "b7debc9e-ecfb-42d5-b218-6f44618d0c32",
             "source": "validation-detector",
             "location": "routes/chat.ts:10",
             "type": "Behavior",
@@ -1164,7 +1164,7 @@
             "origin": "code"
           },
           {
-            "id": "b7237e4b-8b1d-40b8-9c90-d5f79ff39331",
+            "id": "a553e1e0-263a-4cf1-b9cb-a2c63ecf948c",
             "source": "route-inventory-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -1922,7 +1922,7 @@
         "appliedRule": "RULE-SESSION-002",
         "contributingEvidences": [
           {
-            "id": "4e9796c8-0672-4ad4-8358-03457ee39643",
+            "id": "e69c74c7-6ea8-4824-b6d8-964185f63c35",
             "source": "CORR-SESSION-COOKIE",
             "location": "lib/insecurity.ts:192",
             "type": "Configuration",
@@ -1937,12 +1937,12 @@
               "correlationRule": "CORR-SESSION-COOKIE"
             },
             "derivedFrom": [
-              "197ed7b1-5499-40f5-a170-b514dcee34d0"
+              "4dba9943-fa33-461a-9e31-7f7a70903e60"
             ],
             "origin": "code"
           },
           {
-            "id": "1b2f83cc-9778-402c-8754-6be1bf942163",
+            "id": "1e708ee9-48f8-407a-bd9c-6f5f88a73f40",
             "source": "CORR-SESSION-COOKIE",
             "location": "routes/updateUserProfile.ts:42",
             "type": "Configuration",
@@ -1957,7 +1957,7 @@
               "correlationRule": "CORR-SESSION-COOKIE"
             },
             "derivedFrom": [
-              "ddbba934-12de-41b1-a53a-8d7aff2c9aa8"
+              "d8ac6e30-1394-4917-a1e9-cd4b0f1a78f0"
             ],
             "origin": "code"
           }
@@ -1973,7 +1973,7 @@
         "appliedRule": "RULE-TOKEN-001",
         "contributingEvidences": [
           {
-            "id": "90e17b83-bfee-46f0-83f0-adae585839bf",
+            "id": "e94fd08c-c2df-4528-a4b0-f309d50ded10",
             "source": "jwt-detector",
             "location": "lib/insecurity.ts:54",
             "type": "Behavior",
@@ -1986,7 +1986,7 @@
             "origin": "code"
           },
           {
-            "id": "b6dcdfeb-98eb-4876-ba59-cd945e8919fb",
+            "id": "125786b6-7679-4aed-ab9a-ee30e7314282",
             "source": "jwt-detector",
             "location": "routes/passkey.ts:46",
             "type": "Behavior",
@@ -1999,7 +1999,7 @@
             "origin": "code"
           },
           {
-            "id": "aede901d-f32f-4812-a168-cb4dba9352f8",
+            "id": "df2beeb9-4fb5-436b-9729-24b96796e3e9",
             "source": "jwt-detector",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -2023,7 +2023,7 @@
         "appliedRule": "RULE-TOKEN-002",
         "contributingEvidences": [
           {
-            "id": "259cf4a8-a208-4c02-98ec-b11d679161e7",
+            "id": "39d8b62a-e309-4da8-816c-bd00c19d9222",
             "source": "CORR-JWT-ALGORITHMS",
             "location": "lib/insecurity.ts:189 & package.json",
             "type": "Behavior",
@@ -2038,13 +2038,13 @@
               "correlationRule": "CORR-JWT-ALGORITHMS"
             },
             "derivedFrom": [
-              "3f213856-d044-449c-a928-28aba7448963",
-              "98411925-be70-4d7b-9724-10a41ca1fc15"
+              "85c081b1-3b49-417c-9c3b-8800fe114493",
+              "4d296fb2-68cc-4ad4-842f-40c5452ddbc1"
             ],
             "origin": "code"
           },
           {
-            "id": "6b825784-4e92-406f-840b-b5434b1c3e96",
+            "id": "a0e37a3a-ac06-46b6-9446-d454b75ee479",
             "source": "CORR-JWT-ALGORITHMS",
             "location": "routes/passkey.ts:53 & package.json",
             "type": "Behavior",
@@ -2059,13 +2059,13 @@
               "correlationRule": "CORR-JWT-ALGORITHMS"
             },
             "derivedFrom": [
-              "b475c1f4-a5cb-4de7-b124-09bf588d7eb3",
-              "98411925-be70-4d7b-9724-10a41ca1fc15"
+              "22f0aac8-54f9-4e4e-b1b6-f5fe504fe02b",
+              "4d296fb2-68cc-4ad4-842f-40c5452ddbc1"
             ],
             "origin": "code"
           },
           {
-            "id": "702819ce-1461-4cb6-8422-d6d2092c4361",
+            "id": "9d8d7fb3-2429-4d0a-acef-55c0f0c33820",
             "source": "CORR-JWT-ALGORITHMS",
             "location": "routes/verify.ts:125 & package.json",
             "type": "Behavior",
@@ -2080,8 +2080,8 @@
               "correlationRule": "CORR-JWT-ALGORITHMS"
             },
             "derivedFrom": [
-              "7d3e639c-c215-407e-beeb-4e3b965a1b04",
-              "98411925-be70-4d7b-9724-10a41ca1fc15"
+              "1fa82780-29d4-484f-a53d-0f8eef1d8bad",
+              "4d296fb2-68cc-4ad4-842f-40c5452ddbc1"
             ],
             "origin": "code"
           }
@@ -2127,7 +2127,7 @@
         "appliedRule": "RULE-ACCESS-CONTROL-002",
         "contributingEvidences": [
           {
-            "id": "57ec89bf-9065-4f38-9858-46fdc00fe444",
+            "id": "0012d539-bacc-471c-a04c-5164e55fc7c0",
             "source": "CORR-AUTHORIZATION",
             "location": "(project-wide) & (project-wide)",
             "type": "Behavior",
@@ -2141,8 +2141,8 @@
               "correlationRule": "CORR-AUTHORIZATION"
             },
             "derivedFrom": [
-              "b7237e4b-8b1d-40b8-9c90-d5f79ff39331",
-              "36faa064-8d5f-4c68-b59e-62e86f3177db"
+              "a553e1e0-263a-4cf1-b9cb-a2c63ecf948c",
+              "6d5ff747-2f56-477d-837d-ac2c4f9d556a"
             ],
             "origin": "code"
           }
@@ -2178,7 +2178,7 @@
         "appliedRule": "RULE-PIPELINE-002",
         "contributingEvidences": [
           {
-            "id": "496b24ee-7e3f-47c7-b468-f020ffdcce0d",
+            "id": "2b6a6e8d-4b03-4d64-b74d-f8f7bfcb58d4",
             "source": "manifest-plugin",
             "location": "package-lock.json",
             "type": "Infrastructure",
@@ -2190,7 +2190,7 @@
             "origin": "code"
           },
           {
-            "id": "50ef28b9-da59-4ad1-86f2-746492f8014f",
+            "id": "2b8f2ae2-770f-4fac-9c4e-302c67a4ba5e",
             "source": "manifest-plugin",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -2223,7 +2223,7 @@
         "appliedRule": "RULE-LOG-003",
         "contributingEvidences": [
           {
-            "id": "19236bec-74cb-4dfa-85e7-fa80a6b18738",
+            "id": "7a36ca3c-3791-492b-a62a-099deb41c0fc",
             "source": "logging-detector",
             "location": "lib/logger.ts:8",
             "type": "Behavior",
@@ -2248,7 +2248,7 @@
         "appliedRule": "RULE-PIPELINE-004",
         "contributingEvidences": [
           {
-            "id": "9ed37790-612a-4220-bc00-4fcf59d102b0",
+            "id": "1beee833-7091-4518-b1a9-9dc2dc4d2f68",
             "source": "manifest-plugin",
             "location": "SECURITY.md",
             "type": "Documentation",
@@ -2271,7 +2271,7 @@
         "appliedRule": "RULE-PIPELINE-003",
         "contributingEvidences": [
           {
-            "id": "9ffe3c40-eb58-475e-82c4-0fd7c7697cbf",
+            "id": "dda62709-2a69-41a3-a299-dce152df4f55",
             "source": "ci-workflow-plugin",
             "location": ".github/workflows/codeql-analysis.yml",
             "type": "Configuration",
@@ -2314,7 +2314,7 @@
         "appliedRule": "RULE-SECRET-002",
         "contributingEvidences": [
           {
-            "id": "c97e1b4e-673e-47f1-a10e-e854a05659d7",
+            "id": "65a15e54-d325-42e7-a50e-cccdfb9774ad",
             "source": "secrets-crypto-plugin",
             "location": "lib/insecurity.ts:21",
             "type": "Behavior",
@@ -2343,7 +2343,7 @@
         "appliedRule": "RULE-CRYPTO-005",
         "contributingEvidences": [
           {
-            "id": "eeedd788-c18c-427b-a2bb-f9db7e329321",
+            "id": "91c8493f-c789-4a4e-bca6-e28afac48b8e",
             "source": "secrets-crypto-plugin",
             "location": "lib/insecurity.ts:41",
             "type": "Behavior",
@@ -2365,7 +2365,7 @@
             "origin": "code"
           },
           {
-            "id": "89783ed8-e7c6-4856-a18c-35fa8f220f88",
+            "id": "d719f141-6580-4abb-b5db-95b77c2ba008",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -2391,7 +2391,7 @@
         "appliedRule": "RULE-CRYPTO-001",
         "contributingEvidences": [
           {
-            "id": "5ed11ead-e6ec-4063-84c2-b8197a23e595",
+            "id": "4483a051-536b-4ecd-9810-86fe04f4ed68",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -2404,7 +2404,7 @@
             "origin": "code"
           },
           {
-            "id": "eeedd788-c18c-427b-a2bb-f9db7e329321",
+            "id": "91c8493f-c789-4a4e-bca6-e28afac48b8e",
             "source": "secrets-crypto-plugin",
             "location": "lib/insecurity.ts:41",
             "type": "Behavior",
@@ -2426,7 +2426,7 @@
             "origin": "code"
           },
           {
-            "id": "2c3baf8a-dbcc-4e3f-8f8c-dff16b3be2ae",
+            "id": "a003eec2-99b8-4998-8346-b424e19e3051",
             "source": "secrets-crypto-plugin",
             "location": "lib/insecurity.ts:42",
             "type": "Behavior",
@@ -2483,7 +2483,7 @@
             "origin": "code"
           },
           {
-            "id": "89783ed8-e7c6-4856-a18c-35fa8f220f88",
+            "id": "d719f141-6580-4abb-b5db-95b77c2ba008",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",

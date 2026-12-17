@@ -12,7 +12,7 @@ This repository holds the evidence behind the benchmark numbers in the [case stu
 
 | App | Gap detection | Exact grade | Precision | False clean | Abstained | Without reading code | Floor |
 |---|---|---|---|---|---|---|---|
-| OWASP Juice Shop | 97% (30 of 31) | 71% | 100% (0 false alarms) | 1 | 0 | 81% | pass |
+| OWASP Juice Shop | 97% (30 of 31) | 71% | 100% (0 false alarms) | 0 | 1 | 81% | pass |
 | OWASP NodeGoat | 100% (27 of 27) | 85% | 100% (0 false alarms) | 0 | 0 | 81% | pass |
 | DVPWA (Damn Vulnerable Python Web Application) | 7% (1 of 14) | 7% | 100% (0 false alarms) | 0 | 14 | 7% | pass |
 | Example Voting App (Docker) | 20% (5 of 25) | 16% | 100% (0 false alarms) | 0 | 27 | 12% | pass |
@@ -21,7 +21,7 @@ This repository holds the evidence behind the benchmark numbers in the [case stu
 - **Exact grade:** the engine also got "missing" vs "partial" right.
 - **Precision:** of the gaps it reports on labeled controls, how many are real.
 - **False clean:** a real gap reported as implemented or not applicable. This is the error that hides a gap.
-- **Abstained:** controls answered "insufficient evidence".
+- **Abstained:** controls answered "insufficient evidence". The engine also abstains where it only sees that a mechanism exists, such as an MFA library imported, without seeing that it is enforced. It never calls that implemented. On Juice Shop that is AUTH-002: two-factor login exists there but is optional per user.
 - **Without reading code:** the same run with the source-code readers switched off. The distance to the first column is what reading the code adds.
 
 DVPWA (Python) and the Voting App (Python and C#) score low on purpose. The engine reads TypeScript and JavaScript only. Where a status would rest on code it cannot read, it abstains instead of calling the control clean. On those two projects the floor guards false clean (0), not detection.
