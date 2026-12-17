@@ -4,7 +4,7 @@
   "suite": "iac",
   "generatedOn": "2026-12-17",
   "engine": {
-    "commit": "5b75030",
+    "commit": "aeb4fe8",
     "sae": "1.0.0",
     "rulesets": {
       "ruleset-baseline": "0.8.0",
@@ -31,7 +31,7 @@
         "appliedRule": "RULE-IAC-ACCESS-CONTROL-002",
         "contributingEvidences": [
           {
-            "id": "24c09d4e-da6b-4dfb-b020-7d6bc3a89728",
+            "id": "9c64251c-e4b0-48fd-bedd-7b2875da3a6e",
             "source": "CORR-IAC-ACCESS-CONTROL-002",
             "location": "scenarios/docker-bench-security/deployment.yaml:56 & infrastructure/users-repo/Dockerfile:1 & scenarios/batch-check/job.yaml:11 & scenarios/hunger-check/deployment.yaml:14 & scenarios/cache-store/deployment.yaml:36 & scenarios/docker-bench-security/deployment.yaml:72 & scenarios/internal-proxy/deployment.yaml:18 & infrastructure/helm-tiller/pwnchart/templates/clusterrole.yaml:8 & scenarios/docker-bench-security/deployment.yaml:26 & scenarios/docker-bench-security/deployment.yaml:71 & scenarios/internal-proxy/deployment.yaml:18 & batch-check/Dockerfile:1 & helm-tiller/pwnchart/templates/clusterrole.yaml:6 & helm-tiller/pwnchart/templates/clusterrole.yaml:6 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & docker-bench-security/deployment.yaml:18 & docker-bench-security/deployment.yaml:58 & docker-bench-security/deployment.yaml:58 & docker-bench-security/deployment.yaml:30 & hunger-check/deployment.yaml:13",
             "type": "Infrastructure",
@@ -202,30 +202,30 @@
               "correlationRule": "CORR-IAC-ACCESS-CONTROL-002"
             },
             "derivedFrom": [
-              "2f472912-3a4e-42e5-a51b-7551a5d4012d",
-              "ef67c4b5-9f22-48af-9984-3dd485d15267",
-              "458faa9d-f9a3-4dc0-9a5d-f47fc6d73ac5",
-              "cb1a7741-5804-42e3-8767-d8c91017f7d7",
-              "6a0b5c41-795f-4e9c-a014-6a985cccd5ea",
-              "0ab7e93c-2209-443a-9a60-27d3dcc8f7a6",
-              "2e63bd77-b614-48a5-acff-8d009e8b242e",
-              "4f58c517-3f75-475b-a43f-90f9b87ccb9e",
-              "132bb873-4bbe-4a6c-b1b3-0c8909372d60",
-              "dd69da2c-ef38-498c-b91e-f205eec08729",
-              "0aa45dfe-93c9-4b0a-a52d-372496ee7133",
-              "1c5f93e7-f5ed-410b-8a6f-94a03d44407f",
-              "76f95318-85ea-4d2c-8cd8-d75d452c1d47",
-              "e6144762-43be-417c-b5d4-04d16165266e",
-              "2aa1f40a-a4a2-440a-8a01-18ca54d3dd4a",
-              "2e31b5e6-3490-4390-910c-fa5d09d3b8d7",
-              "9ada7725-08c0-42ef-a51a-aa748e3c33aa",
-              "b3b7c9fe-daf7-47cc-aff7-6659d846b2f2",
-              "279dc064-f363-4cea-806a-8ec36440fedb",
-              "d5cdec11-3dcd-4003-8424-924912f29ca3",
-              "cba0f584-bc20-4148-9d97-cdb47f1abe2f",
-              "1c436689-777d-4aa4-84ed-65792da04fc5",
-              "43c3931c-bd97-409c-858c-7c650204ae92",
-              "5c85d53f-74f2-4e83-900b-5fb5425b20bb"
+              "9d104ea5-f029-4ffe-995c-8b5e77c017ad",
+              "60074bff-130d-47fb-8e70-9b468ffa7456",
+              "d572c371-35fc-4a5d-90ee-fdfc0733c30c",
+              "65a7f697-8bf0-4d9e-bbfe-46cc4ff3ab3c",
+              "abe65997-cfe6-49f6-a807-b77dbd97f397",
+              "1a33d7a4-65e9-4967-ae52-fc8df0f192b9",
+              "8623aff0-f407-45b8-8c2d-543fc418e7be",
+              "1fafad7c-9503-4d29-bd0e-550158c79f5f",
+              "2da5f155-05b7-407c-af21-c847a3482509",
+              "095ed10f-8b09-45c2-b6bd-10e29ed288f5",
+              "ea18f447-e01c-4a5d-8471-06477087eb04",
+              "4b8ccafa-a118-4496-a472-2988c5aa1814",
+              "29d9ad45-a44f-453c-a678-e109353dbd92",
+              "6b5d60f4-47c8-43ba-961d-f3cb5231aad2",
+              "9190efd8-1837-4638-b3d8-8839eb00e483",
+              "475671ea-5e8e-4317-b49f-21a73c6d5ed0",
+              "c0c83a91-012f-42b2-81a9-e1164d9668ab",
+              "ec85a2da-ef49-4c98-80d6-dfb6d86d3d21",
+              "c8bfbef4-9a7d-40b8-bb8f-9052101c9a21",
+              "5495be13-7c08-426e-968c-e4c716e20ada",
+              "59dee106-635c-47c8-8407-7fdddc2e3bd1",
+              "bfd95c83-cad3-4113-bd32-c0f4b294170a",
+              "efae513a-8359-4819-8a70-6f69e0d7a580",
+              "dc83c0f5-4205-4e4b-ab5b-c1e22c5297d2"
             ],
             "origin": "report"
           }
@@ -241,7 +241,7 @@
         "appliedRule": "RULE-IAC-ACCESS-CONTROL-004",
         "contributingEvidences": [
           {
-            "id": "35f00aef-69a1-4ca6-9c6e-0f848f568743",
+            "id": "752cbd0c-b4d3-44cd-a4ee-b67e98782199",
             "source": "CORR-IAC-ACCESS-CONTROL-004",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -261,7 +261,7 @@
               "correlationRule": "CORR-IAC-ACCESS-CONTROL-004"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -277,7 +277,7 @@
         "appliedRule": "RULE-IAC-ACCESS-CONTROL-005",
         "contributingEvidences": [
           {
-            "id": "4146da5f-bdd9-4a7b-9577-e36fa4fa942a",
+            "id": "35d60b20-7887-41f8-bf7a-ba04472fcdca",
             "source": "CORR-IAC-ACCESS-CONTROL-005",
             "location": "scenarios/insecure-rbac/setup.yaml:14 & insecure-rbac/setup.yaml:9",
             "type": "Infrastructure",
@@ -311,8 +311,8 @@
               "correlationRule": "CORR-IAC-ACCESS-CONTROL-005"
             },
             "derivedFrom": [
-              "c44b548a-01c6-4c3a-85e6-a6d3ee7368a8",
-              "6b826808-2dd8-49f4-bcc3-a124fa21fefa"
+              "22180400-5b42-4f11-bb7b-ec105cbeb182",
+              "51192704-f8e9-41e4-852f-ae5f0d95402d"
             ],
             "origin": "report"
           }
@@ -328,7 +328,7 @@
         "appliedRule": "RULE-IAC-AUTH-001",
         "contributingEvidences": [
           {
-            "id": "3e541bda-cdef-402c-b5da-5ac9954cdbb7",
+            "id": "6bb5d9a4-caaa-4611-a65a-85bfd40c3857",
             "source": "CORR-IAC-AUTH-001",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -348,7 +348,7 @@
               "correlationRule": "CORR-IAC-AUTH-001"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -364,7 +364,7 @@
         "appliedRule": "RULE-IAC-AUTH-002",
         "contributingEvidences": [
           {
-            "id": "2e449993-0e59-4f77-8402-41d8e7f56ebb",
+            "id": "60c0b9c7-66c3-4363-a48f-137f7ca51c59",
             "source": "CORR-IAC-AUTH-002",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -384,7 +384,7 @@
               "correlationRule": "CORR-IAC-AUTH-002"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -400,7 +400,7 @@
         "appliedRule": "RULE-IAC-AUTH-003",
         "contributingEvidences": [
           {
-            "id": "975f281f-567f-484a-8d8e-72d522f2f768",
+            "id": "ba17d272-4958-4308-a3ba-98ee727334d9",
             "source": "CORR-IAC-AUTH-003",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -420,7 +420,7 @@
               "correlationRule": "CORR-IAC-AUTH-003"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -436,7 +436,7 @@
         "appliedRule": "RULE-IAC-BACKUP-001",
         "contributingEvidences": [
           {
-            "id": "b44da441-4177-4b1c-b622-c49ec6e96301",
+            "id": "f93b4f5a-09f3-48f3-96f5-2bab65b13d75",
             "source": "CORR-IAC-BACKUP-001",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -456,7 +456,7 @@
               "correlationRule": "CORR-IAC-BACKUP-001"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -472,7 +472,7 @@
         "appliedRule": "RULE-IAC-CRYPTO-002",
         "contributingEvidences": [
           {
-            "id": "4ad231fd-da62-47c3-9595-b337a66f5c96",
+            "id": "42d238f7-12d8-424f-b5c2-3dbf199bc9fe",
             "source": "CORR-IAC-CRYPTO-002",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -492,7 +492,7 @@
               "correlationRule": "CORR-IAC-CRYPTO-002"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -508,7 +508,7 @@
         "appliedRule": "RULE-IAC-CRYPTO-003",
         "contributingEvidences": [
           {
-            "id": "63456ecb-ef00-4b39-835a-aa45bb6421fa",
+            "id": "837be8b4-53a1-406a-a7d8-c8de2e051a7c",
             "source": "CORR-IAC-CRYPTO-003",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -528,7 +528,7 @@
               "correlationRule": "CORR-IAC-CRYPTO-003"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -544,7 +544,7 @@
         "appliedRule": "RULE-IAC-CRYPTO-004",
         "contributingEvidences": [
           {
-            "id": "3cd2f365-7eab-498d-a8e7-7ae40030c1af",
+            "id": "4e9c002c-42b4-4e2a-be08-ebd32b0ace4b",
             "source": "CORR-IAC-CRYPTO-004",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -564,7 +564,7 @@
               "correlationRule": "CORR-IAC-CRYPTO-004"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -580,7 +580,7 @@
         "appliedRule": "RULE-IAC-INFRA-001",
         "contributingEvidences": [
           {
-            "id": "9229bba8-85da-4cd2-8c07-2f8c007d0113",
+            "id": "216d8e4f-e70d-41a7-9c48-84ade1603f9f",
             "source": "CORR-IAC-INFRA-001",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -600,7 +600,7 @@
               "correlationRule": "CORR-IAC-INFRA-001"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -616,7 +616,7 @@
         "appliedRule": "RULE-IAC-INFRA-002",
         "contributingEvidences": [
           {
-            "id": "58836f3c-1262-4f4b-b496-555e82c37dc0",
+            "id": "e57f1069-7b5c-4a77-a528-23eb1bfdf068",
             "source": "CORR-IAC-INFRA-002",
             "location": "scenarios/system-monitor/deployment.yaml:31 & scenarios/kube-bench-security/master-job.yaml:9 & scenarios/docker-bench-security/deployment.yaml:97 & scenarios/kube-bench-security/node-job.yaml:54 & scenarios/system-monitor/deployment.yaml:33 & scenarios/health-check/deployment.yaml:97 & scenarios/cache-store/deployment.yaml:36 & scenarios/docker-bench-security/deployment.yaml:28 & scenarios/docker-bench-security/deployment.yaml:29 & scenarios/build-code/deployment.yaml:5 & scenarios/health-check/deployment-simple-alternative.yaml:16 & scenarios/health-check/deployment.yaml:63 & scenarios/internal-proxy/deployment.yaml:60 & hidden-in-layers/Dockerfile:5 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:3 & batch-check/job.yaml:11 & docker-bench-security/deployment.yaml:18 & docker-bench-security/deployment.yaml:18 & docker-bench-security/deployment.yaml:18 & docker-bench-security/deployment.yaml:18 & docker-bench-security/deployment.yaml:18 & health-check/deployment-simple-alternative.yaml:1",
             "type": "Infrastructure",
@@ -790,33 +790,33 @@
               "correlationRule": "CORR-IAC-INFRA-002"
             },
             "derivedFrom": [
-              "b485013c-84af-4eaf-9172-b4452a68f7ce",
-              "0827caf5-f5bc-428e-a9ea-6995503fc858",
-              "0414c7a1-1c7a-4865-b3c8-73c48b142036",
-              "9548a84e-3f1a-4a4b-8131-25a394ca5c99",
-              "4c2c49d6-a68c-4ad9-8ff4-867c42e8ba6e",
-              "f724a1db-3bdf-407d-8b2b-7bfbf1714cb7",
-              "50e7d6f6-63d9-4042-b7bf-dd3aeeb2516a",
-              "a3ad7ab9-9055-43d3-85a8-4638ae1d445c",
-              "f7343970-13f9-4431-a8a4-59cc9fee095f",
-              "ea741f0c-f35b-4da3-8abc-78ae7f932ef2",
-              "32148ada-11fb-43dc-8295-70a6d8b45b4c",
-              "4fb2e538-00c6-4c0a-847f-6ee4dfd42980",
-              "f2ed72cb-f3a7-4895-aa44-0be03b822884",
-              "e59e0ebd-b5e3-417e-a270-56d91acc079f",
-              "f2642375-9e12-477b-ad28-af0ca1b74c33",
-              "a4f26e54-30e6-48e8-8887-adf262d92b01",
-              "a8420aea-becf-447d-a80c-a7bd11d15e10",
-              "4b65307b-3436-4d99-82ee-75b98383296a",
-              "a8d750b1-72a7-4706-b65c-e64c6a6efbcc",
-              "3a164d56-4314-4c04-aa38-b879246ee5a8",
-              "bc44c71c-4245-4269-8fc0-4fe20ac04fbb",
-              "a228bfee-0964-465f-bdf9-c34adf24c9ea",
-              "5b486fe2-0268-4a05-9430-c42687bed4ee",
-              "1b6a1c9a-0bca-408f-a63a-fc6b61d71074",
-              "2f55ee85-6fb2-4122-978b-5c74231271da",
-              "51823370-b312-4bc1-b403-6509c8d0a400",
-              "2b00358e-cba2-4c50-a9f0-fc4b356d32c2"
+              "fd75effb-3c5a-4c07-b95f-a474f33dea95",
+              "5f5b2d11-59d8-41f0-9af7-c94a6cca1895",
+              "d1ce63cb-93a4-46d3-9b4b-04d5a08fcd7a",
+              "75a8a681-d8c4-47ca-8d68-6771c02a9406",
+              "13f404be-96a1-4ebc-af47-386b2cba4b85",
+              "68c62ce9-ac7a-46c0-8cac-2049118465c1",
+              "4524c0bd-6176-4026-acf1-5029d69a258b",
+              "b3a6d2b5-4080-4d35-8b71-be6c73dd4f0e",
+              "a45b7e28-1c7a-4e92-a9f8-b305fe7941be",
+              "6d06b917-c138-4294-8876-fbc1621c8aa9",
+              "421b0653-f58c-4793-a230-4886ff7afec8",
+              "6703a37a-50f3-483e-91a6-9354188ebd6b",
+              "b5f6fa31-8716-4d97-8e38-bd0526193b64",
+              "64af17fd-2b4c-4768-9fd0-33a9e164ff61",
+              "061580cc-176a-4de4-86bb-33d35fec0166",
+              "6950b962-1a09-47ab-8bdf-45c23a928f5e",
+              "78422926-de0f-4741-bce2-c7ea1b2beeaf",
+              "f3b7a8d5-ea3b-4097-b12e-b5fa922a1c18",
+              "7b4dbb8d-ddc4-400f-b86d-1881b93492ac",
+              "173bb038-65e4-4524-91d6-1d22cb35861d",
+              "10a2add9-f892-4dc9-97f6-5afeef1ac185",
+              "22db3d06-bfe6-4577-9747-8249836c28ef",
+              "0410e644-d788-470f-9359-2af396edb060",
+              "b04352f7-cdec-48f6-bf17-896f2d130600",
+              "359586a8-46b6-48a1-addb-6000f323bd7f",
+              "81d8ea31-a3f0-46c1-a8bb-33099f79ca62",
+              "53e60f8d-8be4-4cc2-b69c-00740ed9c863"
             ],
             "origin": "report"
           }
@@ -832,7 +832,7 @@
         "appliedRule": "RULE-IAC-INFRA-006",
         "contributingEvidences": [
           {
-            "id": "125a9330-10a1-4331-8d1b-91afbf8a5707",
+            "id": "d428e8c1-fb2c-4751-b57b-a43d0fafc2b3",
             "source": "CORR-IAC-INFRA-006",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -852,7 +852,7 @@
               "correlationRule": "CORR-IAC-INFRA-006"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -868,7 +868,7 @@
         "appliedRule": "RULE-IAC-INFRA-007",
         "contributingEvidences": [
           {
-            "id": "05c64716-46d5-41ec-930d-d780e3c1fa38",
+            "id": "b84beedb-0af3-4c77-8e67-dcad4580591f",
             "source": "CORR-IAC-INFRA-007",
             "location": "scenarios/cache-store/deployment.yaml:36 & scenarios/health-check/deployment-simple-alternative.yaml:23 & scenarios/health-check/deployment.yaml:16 & scenarios/health-check/deployment-simple-alternative.yaml:23 & scenarios/kube-bench-security/node-job.yaml:5 & scenarios/system-monitor/deployment.yaml:15 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11 & batch-check/job.yaml:11",
             "type": "Infrastructure",
@@ -1025,16 +1025,16 @@
               "correlationRule": "CORR-IAC-INFRA-007"
             },
             "derivedFrom": [
-              "ac69e8e4-9e92-4019-a3bf-fd0f0438a1db",
-              "d6e4a56a-10ae-46f8-a4de-c7439ed1681f",
-              "d839a954-f76a-479e-8ac3-828c15021b01",
-              "2c303b9f-040d-4582-9151-9e0cc9d9ce3c",
-              "79e010d9-41e5-4405-b918-1394eb10f8cd",
-              "bfb51b8d-5122-4196-8045-638e2753b355",
-              "d439a92f-0972-4f36-ac49-b364d2f3da7c",
-              "1e1e61e6-67cb-4ce2-90ff-d00762d3ec0a",
-              "37327b9b-c1ef-4c42-acf8-d09104692983",
-              "91bdd3e2-e0d4-459c-a072-2e49f1dfe6c5"
+              "4671dcd8-921b-4c54-8a01-7bef35377c5a",
+              "215786f9-bb9b-4e86-90f0-6d5330e69566",
+              "67cca794-8ef2-494a-8c9d-3be0fc98ba96",
+              "4f4d8f2e-ef6a-4db1-8d42-8bbf60cb0f49",
+              "46b8f010-4e52-4c73-9d7d-e5289aa3996f",
+              "3081c261-6b65-4447-b1fd-24ebc8b1eb50",
+              "03c98cad-270a-4d91-afa9-f42c4a876727",
+              "5df2c594-21d3-4967-81f6-cb9ea7db68c0",
+              "909558ea-0003-463c-bac5-310b892261d9",
+              "6e680213-3a9a-4b33-920b-c394b9e4a212"
             ],
             "origin": "report"
           }
@@ -1050,7 +1050,7 @@
         "appliedRule": "RULE-IAC-LOG-002",
         "contributingEvidences": [
           {
-            "id": "7218f663-fff3-4b0d-ac8d-c8547ecaa223",
+            "id": "778798dc-5d13-455f-a15e-5ae353187e45",
             "source": "CORR-IAC-LOG-002",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -1070,7 +1070,7 @@
               "correlationRule": "CORR-IAC-LOG-002"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -1086,7 +1086,7 @@
         "appliedRule": "RULE-IAC-LOG-007",
         "contributingEvidences": [
           {
-            "id": "82097fd9-5d8c-486a-8a21-d9c2e49f538d",
+            "id": "0b873136-d231-4ac5-86fc-8d1a3f2c59b2",
             "source": "CORR-IAC-LOG-007",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -1106,7 +1106,7 @@
               "correlationRule": "CORR-IAC-LOG-007"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -1122,7 +1122,7 @@
         "appliedRule": "RULE-IAC-MONITORING-002",
         "contributingEvidences": [
           {
-            "id": "7acffc19-3bb7-4622-b1e6-dc6b6b942d92",
+            "id": "55c1e615-08e7-46b4-aa7c-27edfdd95090",
             "source": "CORR-IAC-MONITORING-002",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -1142,7 +1142,7 @@
               "correlationRule": "CORR-IAC-MONITORING-002"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -1158,7 +1158,7 @@
         "appliedRule": "RULE-IAC-MONITORING-003",
         "contributingEvidences": [
           {
-            "id": "41ab255b-9371-4d01-8d68-7dbe63d8acbc",
+            "id": "7be073c4-8f34-4526-84a4-93c01058b53a",
             "source": "CORR-IAC-MONITORING-003",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -1178,7 +1178,7 @@
               "correlationRule": "CORR-IAC-MONITORING-003"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -1194,7 +1194,7 @@
         "appliedRule": "RULE-IAC-PIPELINE-002",
         "contributingEvidences": [
           {
-            "id": "f27d1460-1c83-4ca8-8002-98bae475a1e9",
+            "id": "a1c0a1a9-ea56-45e1-a587-082ab944a355",
             "source": "CORR-IAC-PIPELINE-002",
             "location": "infrastructure/system-monitor/Dockerfile:4 & infrastructure/goat-home/Dockerfile:1 & infrastructure/build-code/Dockerfile:1 & infrastructure/metadata-db/Dockerfile:11 & infrastructure/build-code/Dockerfile:7 & scenarios/health-check/deployment.yaml:17 & batch-check/Dockerfile:1 & batch-check/job.yaml:11",
             "type": "Infrastructure",
@@ -1349,14 +1349,14 @@
               "correlationRule": "CORR-IAC-PIPELINE-002"
             },
             "derivedFrom": [
-              "73306820-9622-4b3f-9e8e-27020ed13b62",
-              "5db39dd4-e7b1-4ae0-89cb-703e1b706716",
-              "b2ec798a-3de3-4625-8313-ce93f03fca6f",
-              "0b6afb09-cd22-45be-8a5f-71bfb31b7578",
-              "522ba6a4-71c0-4bcb-9c1d-4a78398b79e0",
-              "4617ff6c-7b86-411b-ac3e-47b267a33c14",
-              "9db4efd8-162c-4fa5-9c34-e7d8057faef6",
-              "99012867-f68b-4f44-87f8-6d8bc19eb8dd"
+              "d8023240-7f5b-43a0-b69c-5abad2fba85f",
+              "9fd29d41-ceb9-4b96-b96e-f354625ad1ed",
+              "73b423ec-c127-457b-b42e-ab5f45255397",
+              "4704d1e4-ced2-4d78-93d9-b3a40eb34a80",
+              "29f7700f-2e59-4d04-8f02-f62c5ab433ba",
+              "4aeb03ef-6447-40c0-8a90-3655bf51e270",
+              "11bc5fe6-5bbc-4df1-b012-86d239d642f6",
+              "412d1821-76f4-45e1-b87a-cc8354052906"
             ],
             "origin": "report"
           }
@@ -1372,7 +1372,7 @@
         "appliedRule": "RULE-IAC-PIPELINE-006",
         "contributingEvidences": [
           {
-            "id": "86c65883-3547-4cea-86a6-fa6fb6626238",
+            "id": "a978a9c4-178b-46dd-a177-068e8aa940b5",
             "source": "CORR-IAC-PIPELINE-006",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -1392,7 +1392,7 @@
               "correlationRule": "CORR-IAC-PIPELINE-006"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -1408,7 +1408,7 @@
         "appliedRule": "RULE-IAC-PIPELINE-007",
         "contributingEvidences": [
           {
-            "id": "761bcc67-c3b7-40fb-9389-d48f7ce504e4",
+            "id": "fe319fe1-9c16-42e8-85a0-6e99b474c290",
             "source": "CORR-IAC-PIPELINE-007",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -1428,7 +1428,7 @@
               "correlationRule": "CORR-IAC-PIPELINE-007"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }
@@ -1444,7 +1444,7 @@
         "appliedRule": "RULE-IAC-SECRET-002",
         "contributingEvidences": [
           {
-            "id": "dc884f4d-bec2-4722-acf9-0276a373acc5",
+            "id": "ee8a1d10-a06d-4339-a4e1-8bf5400ac728",
             "source": "CORR-IAC-SECRET-002",
             "location": "scenarios/hunger-check/deployment.yaml:44 & scenarios/system-monitor/deployment.yaml:50 & users-repo/Dockerfile:4",
             "type": "Infrastructure",
@@ -1489,9 +1489,9 @@
               "correlationRule": "CORR-IAC-SECRET-002"
             },
             "derivedFrom": [
-              "5ee5a0a7-e5c1-44eb-92e2-6a01a6a2b454",
-              "1e575c5d-6d46-4fb4-9652-d5284823e55f",
-              "9a99dfcc-305e-40f7-966c-e2f996cd1f69"
+              "c7279d2b-fa34-42d4-a9f4-ae3deb8375c2",
+              "c99140c0-4c5a-40ec-b90a-2bc49ad83739",
+              "28017b3f-db2e-4d8b-b783-85069968e6c4"
             ],
             "origin": "report"
           }
@@ -1507,7 +1507,7 @@
         "appliedRule": "RULE-IAC-SUPPLY-CHAIN-005",
         "contributingEvidences": [
           {
-            "id": "ec3354d2-302b-456c-931e-6b7dfd6d3937",
+            "id": "bb5ea9c6-1504-468a-a91b-7dfb64a79ada",
             "source": "CORR-IAC-SUPPLY-CHAIN-005",
             "location": "infrastructure/hidden-in-layers/Dockerfile:5 & scenarios/cache-store/deployment.yaml:37 & batch-check/job.yaml:11",
             "type": "Infrastructure",
@@ -1657,9 +1657,9 @@
               "correlationRule": "CORR-IAC-SUPPLY-CHAIN-005"
             },
             "derivedFrom": [
-              "6eebb9b4-f28d-4a69-a0d3-8c08d5fe0e65",
-              "870ca0e7-432f-47f5-b629-98bed55b1192",
-              "14f06911-88e4-4c02-9b86-4e34f4b2962e"
+              "24d94110-0f77-4302-b5af-6ec4b46a0e49",
+              "d9e4e718-6918-4fbe-b85c-d1a865c0e660",
+              "c4eda0e6-0962-46f9-be94-3f47cb54a1bd"
             ],
             "origin": "report"
           }
@@ -1675,7 +1675,7 @@
         "appliedRule": "RULE-IAC-SUPPLY-CHAIN-006",
         "contributingEvidences": [
           {
-            "id": "90d5ff18-8cdf-45c0-a7b4-6ce4413e893f",
+            "id": "ec12358f-c221-45ca-88d2-8f23c1450c56",
             "source": "CORR-IAC-SUPPLY-CHAIN-006",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -1695,7 +1695,7 @@
               "correlationRule": "CORR-IAC-SUPPLY-CHAIN-006"
             },
             "derivedFrom": [
-              "2cc3fb8a-a9b1-408d-bf43-c12958a88129"
+              "8a3a41e8-bfcb-4309-9f81-e019989404f6"
             ],
             "origin": "report"
           }

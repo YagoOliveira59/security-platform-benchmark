@@ -4,7 +4,7 @@
   "suite": "app",
   "generatedOn": "2026-12-17",
   "engine": {
-    "commit": "5b75030",
+    "commit": "aeb4fe8",
     "sae": "1.0.0",
     "rulesets": {
       "ruleset-baseline": "0.8.0",
@@ -35,12 +35,12 @@
       "controlId": "INFRA-002",
       "status": "PARCIAL",
       "severity": "ALTA",
-      "aggregateConfidence": 0.9125,
+      "aggregateConfidence": 0.9500000000000001,
       "explanation": {
         "appliedRule": "RULE-INFRA-002",
         "contributingEvidences": [
           {
-            "id": "f51914fc-df1c-4314-a779-5d1eb34250a8",
+            "id": "4a083ff8-e189-4806-88ff-2cd25be07280",
             "source": "docker-detector",
             "location": "Dockerfile:40",
             "type": "Infrastructure",
@@ -52,7 +52,7 @@
             "origin": "code"
           },
           {
-            "id": "3f29d296-da0f-4c54-8c28-990cb6724791",
+            "id": "e41dc72c-5a53-4445-98b4-35fab77c46bc",
             "source": "docker-detector",
             "location": "infrastructure/Dockerfile:21",
             "type": "Infrastructure",
@@ -64,20 +64,7 @@
             "origin": "code"
           },
           {
-            "id": "609625f6-5e13-4e42-b441-3649df168ca4",
-            "source": "docker-detector",
-            "location": "test/smoke/Dockerfile",
-            "type": "Infrastructure",
-            "capability": "container_user",
-            "confidence": 0.8,
-            "metadata": {
-              "user": "root",
-              "implicit": true
-            },
-            "origin": "code"
-          },
-          {
-            "id": "53d67191-a1d2-47b4-97de-911e48ebd6b2",
+            "id": "c928c1be-244a-40ac-8ffe-effea1bcfdd9",
             "source": "web-hardening-detector",
             "location": "server.ts:271",
             "type": "Configuration",
@@ -97,7 +84,7 @@
             "origin": "code"
           }
         ],
-        "rationale": "Control verified by rule 'RULE-INFRA-002'. Quality issues found: Directory listing is enabled (serve-index): anyone can browse the files under that path. (Confidence: 91.3%)"
+        "rationale": "Control verified by rule 'RULE-INFRA-002'. Quality issues found: Directory listing is enabled (serve-index): anyone can browse the files under that path. (Confidence: 95.0%)"
       }
     },
     {
@@ -120,7 +107,7 @@
         "appliedRule": "RULE-API-001",
         "contributingEvidences": [
           {
-            "id": "704a928a-d4b9-4801-9aac-470469ab5d05",
+            "id": "3515b03b-88e8-436e-9462-51c54a688a75",
             "source": "CORR-API-CONTRACT",
             "location": "swagger.yml & server.ts:319 & lib/insecurity.ts:52 & swagger.yml & (project-wide)",
             "type": "Documentation",
@@ -166,11 +153,11 @@
               "correlationRule": "CORR-API-CONTRACT"
             },
             "derivedFrom": [
-              "2f928640-12c7-4636-83bb-20a32f442fa7",
-              "38a9cd62-19d1-4f62-a62b-e31bcbfc5703",
-              "feef2e21-57d7-4806-a6db-25ceba529b4d",
-              "06e572c2-47b0-4a65-9251-8c0d0e7241ef",
-              "bcb0d7fe-0bf8-4a1b-a251-1041301bf325"
+              "ffbf0491-805b-4117-866d-26189bdeea79",
+              "95083560-20fa-4142-93d3-e39cbc7ae9c3",
+              "6bdba347-bea5-47c5-b66d-95efea27664e",
+              "4531ca86-ff36-4639-891e-d29bff7d73a5",
+              "08f9d3a7-88da-4c9f-8a13-860335aeaa1e"
             ],
             "origin": "code"
           }
@@ -187,7 +174,7 @@
         "appliedRule": "RULE-FRONTEND-002",
         "contributingEvidences": [
           {
-            "id": "599cf5fe-6cd2-4f1f-9f03-263a27602c3a",
+            "id": "e8309fed-40fb-4dc0-a9a1-7100e25f7229",
             "source": "middleware-detector",
             "location": "server.ts:183",
             "type": "Behavior",
@@ -200,7 +187,7 @@
             "origin": "code"
           },
           {
-            "id": "51fc7264-60eb-498e-b794-5aeaae95ca3e",
+            "id": "4b76a3ab-3c92-4f1b-b5b8-b9e6ce188993",
             "source": "middleware-detector",
             "location": "server.ts:184",
             "type": "Behavior",
@@ -225,7 +212,7 @@
         "appliedRule": "RULE-API-002",
         "contributingEvidences": [
           {
-            "id": "cb7fc862-be26-46e0-ae9c-a16a407ae743",
+            "id": "93628947-978b-484f-a633-cd53a2bda264",
             "source": "middleware-detector",
             "location": "server.ts:373",
             "type": "Behavior",
@@ -238,7 +225,7 @@
             "origin": "code"
           },
           {
-            "id": "29e58db0-47d4-4c08-acf3-e173f835abc8",
+            "id": "bdcb8013-7c7f-4352-8695-bb516b2fd834",
             "source": "middleware-detector",
             "location": "server.ts:489",
             "type": "Behavior",
@@ -251,7 +238,7 @@
             "origin": "code"
           },
           {
-            "id": "92e17da8-938c-4351-9c51-9d060ef7081c",
+            "id": "fb56c62e-e781-41ec-a44e-0fbcc0c8de5f",
             "source": "middleware-detector",
             "location": "server.ts:496",
             "type": "Behavior",
@@ -264,7 +251,7 @@
             "origin": "code"
           },
           {
-            "id": "b6d7d686-bb9e-4068-a0d9-9ec5d6c23d28",
+            "id": "c03f95d3-cf69-477f-adf5-ec3a08b72e5d",
             "source": "middleware-detector",
             "location": "server.ts:502",
             "type": "Behavior",
@@ -277,7 +264,7 @@
             "origin": "code"
           },
           {
-            "id": "4c14e096-3063-4abf-a471-93669cfae5b9",
+            "id": "b7237e4b-8b1d-40b8-9c90-d5f79ff39331",
             "source": "route-inventory-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -1047,20 +1034,7 @@
         "appliedRule": "RULE-AUTH-002",
         "contributingEvidences": [
           {
-            "id": "7f276dfd-81fe-4bbe-a241-e109d4537122",
-            "source": "mfa-detector",
-            "location": "cypress.config.ts:6",
-            "type": "Behavior",
-            "capability": "mfa_library_used",
-            "confidence": 0.8,
-            "metadata": {
-              "moduleName": "otplib",
-              "astNode": "ImportDeclaration"
-            },
-            "origin": "code"
-          },
-          {
-            "id": "4f9f70a4-69ad-4c5f-a4b1-8b0eb3851fa8",
+            "id": "fa68a5f6-389b-4c2f-8e86-747bc8cf46f2",
             "source": "mfa-detector",
             "location": "routes/2fa.ts:13",
             "type": "Behavior",
@@ -1071,35 +1045,9 @@
               "astNode": "ImportDeclaration"
             },
             "origin": "code"
-          },
-          {
-            "id": "b5478385-66e2-4e1f-9f58-0783a15c0947",
-            "source": "mfa-detector",
-            "location": "test/api/2fa.test.ts:11",
-            "type": "Behavior",
-            "capability": "mfa_library_used",
-            "confidence": 0.8,
-            "metadata": {
-              "moduleName": "otplib",
-              "astNode": "ImportDeclaration"
-            },
-            "origin": "code"
-          },
-          {
-            "id": "d21be2cd-78a6-4ae4-82a3-a730becae284",
-            "source": "mfa-detector",
-            "location": "test/api/helpers/auth.ts:7",
-            "type": "Behavior",
-            "capability": "mfa_library_used",
-            "confidence": 0.8,
-            "metadata": {
-              "moduleName": "otplib",
-              "astNode": "ImportDeclaration"
-            },
-            "origin": "code"
           }
         ],
-        "rationale": "Control verified by rule 'RULE-AUTH-002' using 4 evidence(s) with an aggregate confidence of 80.0%."
+        "rationale": "Control verified by rule 'RULE-AUTH-002' using 1 evidence(s) with an aggregate confidence of 80.0%."
       }
     },
     {
@@ -1133,9 +1081,9 @@
         "appliedRule": "RULE-FRONTEND-003",
         "contributingEvidences": [
           {
-            "id": "c86af156-cd82-430c-8fc9-57a7aa4bbad0",
+            "id": "1ba79ae4-1adc-473c-9cf6-648402441fb4",
             "source": "frontend-storage-plugin",
-            "location": "frontend/src/app/app.guard.spec.ts:32",
+            "location": "frontend/src/app/login/login.component.ts:118",
             "type": "Behavior",
             "capability": "client_storage_token_risk",
             "confidence": 0.7,
@@ -1143,47 +1091,11 @@
               "violationFound": true,
               "occurrences": [
                 {
-                  "location": "frontend/src/app/app.guard.spec.ts:32",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/app.guard.spec.ts:46",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/app.guard.spec.ts:57",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts:66",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts:72",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts:78",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
                   "location": "frontend/src/app/login/login.component.ts:118",
                   "snippet": "localStorage.setItem(\"totp_tmp_token\", ...)"
                 },
                 {
                   "location": "frontend/src/app/login/login.component.ts:150",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/navbar/navbar.component.spec.ts:229",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/navbar/navbar.component.spec.ts:374",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/navbar/navbar.component.spec.ts:540",
                   "snippet": "localStorage.setItem(\"token\", ...)"
                 },
                 {
@@ -1195,83 +1107,7 @@
                   "snippet": "localStorage.setItem(\"token\", ...)"
                 },
                 {
-                  "location": "frontend/src/app/photo-wall/photo-wall.component.spec.ts:229",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/photo-wall/photo-wall.component.spec.ts:285",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/photo-wall/photo-wall.component.spec.ts:293",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/photo-wall/photo-wall.component.spec.ts:301",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/purchase-basket/purchase-basket.component.spec.ts:115",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/search-result/search-result.component.spec.ts:406",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/Services/basket.service.spec.ts:121",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/Services/basket.service.spec.ts:146",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/Services/two-factor-auth-service.spec.ts:28",
-                  "snippet": "localStorage.setItem(\"totp_tmp_token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/Services/two-factor-auth-service.spec.ts:93",
-                  "snippet": "localStorage.setItem(\"totp_tmp_token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:381",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:391",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:399",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:407",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:423",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "frontend/src/app/sidenav/sidenav.component.spec.ts:440",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
                   "location": "frontend/src/app/two-factor-auth-enter/two-factor-auth-enter.component.ts:54",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "test/cypress/e2e/forgedJwt.spec.ts:5",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "test/cypress/e2e/forgedJwt.spec.ts:20",
-                  "snippet": "localStorage.setItem(\"token\", ...)"
-                },
-                {
-                  "location": "test/cypress/e2e/forgedJwt.spec.ts:36",
                   "snippet": "localStorage.setItem(\"token\", ...)"
                 }
               ]
@@ -1279,7 +1115,7 @@
             "origin": "code"
           },
           {
-            "id": "2a3509db-e532-4513-ab05-0b8a1fc1cd18",
+            "id": "4d3c1a6b-50fb-44f2-97b9-21ae6013d2f7",
             "source": "frontend-storage-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -1304,7 +1140,7 @@
         "appliedRule": "RULE-INPUT-VALIDATION-001",
         "contributingEvidences": [
           {
-            "id": "5f0cda67-b5c3-4f7b-9104-a0b86ca25584",
+            "id": "f8b6b7bb-b38e-439a-a191-4cd0d59f889b",
             "source": "validation-detector",
             "location": "lib/config.schema.ts:6",
             "type": "Behavior",
@@ -1316,7 +1152,7 @@
             "origin": "code"
           },
           {
-            "id": "6face550-dcf3-4e1c-968a-95fd933c2afd",
+            "id": "1f24ba78-4c86-4a2c-b685-9b0c05f31080",
             "source": "validation-detector",
             "location": "routes/chat.ts:10",
             "type": "Behavior",
@@ -1328,7 +1164,7 @@
             "origin": "code"
           },
           {
-            "id": "4c14e096-3063-4abf-a471-93669cfae5b9",
+            "id": "b7237e4b-8b1d-40b8-9c90-d5f79ff39331",
             "source": "route-inventory-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -2086,7 +1922,7 @@
         "appliedRule": "RULE-SESSION-002",
         "contributingEvidences": [
           {
-            "id": "9306efdc-9110-462c-9c37-43c84e232e35",
+            "id": "4e9796c8-0672-4ad4-8358-03457ee39643",
             "source": "CORR-SESSION-COOKIE",
             "location": "lib/insecurity.ts:192",
             "type": "Configuration",
@@ -2101,12 +1937,12 @@
               "correlationRule": "CORR-SESSION-COOKIE"
             },
             "derivedFrom": [
-              "5b79a2dd-42cd-4f5b-bdf5-25818d5c291f"
+              "197ed7b1-5499-40f5-a170-b514dcee34d0"
             ],
             "origin": "code"
           },
           {
-            "id": "c847df18-5d50-46d4-9a19-48df336e5208",
+            "id": "1b2f83cc-9778-402c-8754-6be1bf942163",
             "source": "CORR-SESSION-COOKIE",
             "location": "routes/updateUserProfile.ts:42",
             "type": "Configuration",
@@ -2121,7 +1957,7 @@
               "correlationRule": "CORR-SESSION-COOKIE"
             },
             "derivedFrom": [
-              "9631483c-f0d1-4409-b646-ba6daf33718c"
+              "ddbba934-12de-41b1-a53a-8d7aff2c9aa8"
             ],
             "origin": "code"
           }
@@ -2132,12 +1968,12 @@
     {
       "controlId": "TOKEN-001",
       "status": "PARCIAL",
-      "aggregateConfidence": 0.8500000000000001,
+      "aggregateConfidence": 0.8333333333333334,
       "explanation": {
         "appliedRule": "RULE-TOKEN-001",
         "contributingEvidences": [
           {
-            "id": "2750d1ec-a4ec-4d63-b4a1-27a83e168820",
+            "id": "90e17b83-bfee-46f0-83f0-adae585839bf",
             "source": "jwt-detector",
             "location": "lib/insecurity.ts:54",
             "type": "Behavior",
@@ -2150,7 +1986,7 @@
             "origin": "code"
           },
           {
-            "id": "a8b8927c-3c5d-44fa-bf68-866a23be5ca9",
+            "id": "b6dcdfeb-98eb-4876-ba59-cd945e8919fb",
             "source": "jwt-detector",
             "location": "routes/passkey.ts:46",
             "type": "Behavior",
@@ -2163,20 +1999,7 @@
             "origin": "code"
           },
           {
-            "id": "b5c03d31-2917-4bb1-be35-bddfb8d9703b",
-            "source": "jwt-detector",
-            "location": "test/api/2fa.test.ts:80",
-            "type": "Behavior",
-            "capability": "jwt_sign_used",
-            "confidence": 0.9,
-            "metadata": {
-              "expiresInSpecified": false,
-              "expirySource": null
-            },
-            "origin": "code"
-          },
-          {
-            "id": "a6e8b136-749e-4eb1-9f15-7df61d8abd3d",
+            "id": "aede901d-f32f-4812-a168-cb4dba9352f8",
             "source": "jwt-detector",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -2189,7 +2012,7 @@
             "origin": "code"
           }
         ],
-        "rationale": "Control verified by rule 'RULE-TOKEN-001'. Quality issues found: Tokens expire, but nothing revokes one before that: no express-jwt isRevoked callback and no token id (jti) read where tokens are verified — a stolen token stays valid until it expires. (Confidence: 85.0%)"
+        "rationale": "Control verified by rule 'RULE-TOKEN-001'. Quality issues found: Tokens expire, but nothing revokes one before that: no express-jwt isRevoked callback and no token id (jti) read where tokens are verified — a stolen token stays valid until it expires. (Confidence: 83.3%)"
       }
     },
     {
@@ -2200,7 +2023,7 @@
         "appliedRule": "RULE-TOKEN-002",
         "contributingEvidences": [
           {
-            "id": "b828ddfc-52e5-4e76-bcaa-ba3a318379e3",
+            "id": "259cf4a8-a208-4c02-98ec-b11d679161e7",
             "source": "CORR-JWT-ALGORITHMS",
             "location": "lib/insecurity.ts:189 & package.json",
             "type": "Behavior",
@@ -2215,13 +2038,13 @@
               "correlationRule": "CORR-JWT-ALGORITHMS"
             },
             "derivedFrom": [
-              "c5288c47-efca-4f59-a3dd-fae02725efc9",
-              "892786b5-1e6c-4cc5-afa4-c40ed7696ed8"
+              "3f213856-d044-449c-a928-28aba7448963",
+              "98411925-be70-4d7b-9724-10a41ca1fc15"
             ],
             "origin": "code"
           },
           {
-            "id": "58bbe36d-dc1a-41e2-84e9-055957342889",
+            "id": "6b825784-4e92-406f-840b-b5434b1c3e96",
             "source": "CORR-JWT-ALGORITHMS",
             "location": "routes/passkey.ts:53 & package.json",
             "type": "Behavior",
@@ -2236,13 +2059,13 @@
               "correlationRule": "CORR-JWT-ALGORITHMS"
             },
             "derivedFrom": [
-              "3d5ecac4-38a5-4976-8a3b-e2b6bf213478",
-              "892786b5-1e6c-4cc5-afa4-c40ed7696ed8"
+              "b475c1f4-a5cb-4de7-b124-09bf588d7eb3",
+              "98411925-be70-4d7b-9724-10a41ca1fc15"
             ],
             "origin": "code"
           },
           {
-            "id": "a9095159-691e-48dc-abae-96dc0b592907",
+            "id": "702819ce-1461-4cb6-8422-d6d2092c4361",
             "source": "CORR-JWT-ALGORITHMS",
             "location": "routes/verify.ts:125 & package.json",
             "type": "Behavior",
@@ -2257,8 +2080,8 @@
               "correlationRule": "CORR-JWT-ALGORITHMS"
             },
             "derivedFrom": [
-              "d0a76670-bb14-4f77-bde2-ae095109c012",
-              "892786b5-1e6c-4cc5-afa4-c40ed7696ed8"
+              "7d3e639c-c215-407e-beeb-4e3b965a1b04",
+              "98411925-be70-4d7b-9724-10a41ca1fc15"
             ],
             "origin": "code"
           }
@@ -2304,7 +2127,7 @@
         "appliedRule": "RULE-ACCESS-CONTROL-002",
         "contributingEvidences": [
           {
-            "id": "65a62b23-2d7b-45c5-9429-21e9468447e8",
+            "id": "57ec89bf-9065-4f38-9858-46fdc00fe444",
             "source": "CORR-AUTHORIZATION",
             "location": "(project-wide) & (project-wide)",
             "type": "Behavior",
@@ -2318,8 +2141,8 @@
               "correlationRule": "CORR-AUTHORIZATION"
             },
             "derivedFrom": [
-              "4c14e096-3063-4abf-a471-93669cfae5b9",
-              "226e2681-88bd-4a55-b652-ce25146c045a"
+              "b7237e4b-8b1d-40b8-9c90-d5f79ff39331",
+              "36faa064-8d5f-4c68-b59e-62e86f3177db"
             ],
             "origin": "code"
           }
@@ -2355,7 +2178,7 @@
         "appliedRule": "RULE-PIPELINE-002",
         "contributingEvidences": [
           {
-            "id": "e449bb11-2cf1-49cf-afb8-5d616fb0cfd8",
+            "id": "496b24ee-7e3f-47c7-b468-f020ffdcce0d",
             "source": "manifest-plugin",
             "location": "package-lock.json",
             "type": "Infrastructure",
@@ -2367,7 +2190,7 @@
             "origin": "code"
           },
           {
-            "id": "3e060f5d-2b81-4ecd-a5ad-c7262e8b3ffe",
+            "id": "50ef28b9-da59-4ad1-86f2-746492f8014f",
             "source": "manifest-plugin",
             "location": "(project-wide)",
             "type": "Infrastructure",
@@ -2400,7 +2223,7 @@
         "appliedRule": "RULE-LOG-003",
         "contributingEvidences": [
           {
-            "id": "c87c2207-d951-4fd7-b8ac-cb7efd40f339",
+            "id": "19236bec-74cb-4dfa-85e7-fa80a6b18738",
             "source": "logging-detector",
             "location": "lib/logger.ts:8",
             "type": "Behavior",
@@ -2425,7 +2248,7 @@
         "appliedRule": "RULE-PIPELINE-004",
         "contributingEvidences": [
           {
-            "id": "0edc25e6-0947-402e-a273-10c142b95fdf",
+            "id": "9ed37790-612a-4220-bc00-4fcf59d102b0",
             "source": "manifest-plugin",
             "location": "SECURITY.md",
             "type": "Documentation",
@@ -2448,7 +2271,7 @@
         "appliedRule": "RULE-PIPELINE-003",
         "contributingEvidences": [
           {
-            "id": "a03bc4c9-f8bd-4e23-a85e-f7e3e80566cb",
+            "id": "9ffe3c40-eb58-475e-82c4-0fd7c7697cbf",
             "source": "ci-workflow-plugin",
             "location": ".github/workflows/codeql-analysis.yml",
             "type": "Configuration",
@@ -2491,9 +2314,9 @@
         "appliedRule": "RULE-SECRET-002",
         "contributingEvidences": [
           {
-            "id": "9f392926-1430-4f89-b861-09470d58eb9b",
+            "id": "c97e1b4e-673e-47f1-a10e-e854a05659d7",
             "source": "secrets-crypto-plugin",
-            "location": "frontend/src/app/change-password/change-password.component.spec.ts:82",
+            "location": "lib/insecurity.ts:21",
             "type": "Behavior",
             "capability": "secret_hardcoded_literal",
             "confidence": 0.7,
@@ -2501,964 +2324,8 @@
               "violationFound": true,
               "occurrences": [
                 {
-                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:82",
-                  "snippet": "newPassword = \"new ...\""
-                },
-                {
-                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:84",
-                  "snippet": "newPassword = \"new ...\""
-                },
-                {
-                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:86",
-                  "snippet": "newPassword = \"new ...\""
-                },
-                {
-                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:98",
-                  "snippet": "newPassword = \"happ...\""
-                },
-                {
-                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:98",
-                  "snippet": "repeatNewPassword = \"unha...\""
-                },
-                {
-                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:103",
-                  "snippet": "currentPassword = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:103",
-                  "snippet": "newPassword = \"newP...\""
-                },
-                {
-                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:103",
-                  "snippet": "repeatNewPassword = \"newP...\""
-                },
-                {
-                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:146",
-                  "snippet": "repeatNewPassword = \"unha...\""
-                },
-                {
-                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:223",
-                  "snippet": "newPassword = \"Corp...\""
-                },
-                {
-                  "location": "frontend/src/app/change-password/change-password.component.spec.ts:223",
-                  "snippet": "repeatNewPassword = \"Corp...\""
-                },
-                {
-                  "location": "frontend/src/app/faucet/faucet.component.ts:34",
-                  "snippet": "BeeTokenAddress = \"0x36...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:126",
-                  "snippet": "password = \"aaaa...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:140",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:140",
-                  "snippet": "repeatPassword = \"diff...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:146",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:146",
-                  "snippet": "repeatPassword = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:162",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:162",
-                  "snippet": "repeatPassword = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:171",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:171",
-                  "snippet": "repeatPassword = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:183",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:183",
-                  "snippet": "repeatPassword = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:199",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:199",
-                  "snippet": "repeatPassword = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:212",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:212",
-                  "snippet": "repeatPassword = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:233",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/forgot-password/forgot-password.component.spec.ts:233",
-                  "snippet": "repeatPassword = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/login/login.component.spec.ts:341",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/login/login.component.spec.ts:445",
-                  "snippet": "authToken = \"auth...\""
-                },
-                {
-                  "location": "frontend/src/app/login/login.component.spec.ts:446",
-                  "snippet": "token = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/login/login.component.spec.ts:459",
-                  "snippet": "authToken = \"auth...\""
-                },
-                {
-                  "location": "frontend/src/app/login/login.component.spec.ts:460",
-                  "snippet": "token = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/login/login.component.spec.ts:470",
-                  "snippet": "authToken = \"auth...\""
-                },
-                {
-                  "location": "frontend/src/app/login/login.component.spec.ts:471",
-                  "snippet": "token = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/login/login.component.spec.ts:478",
-                  "snippet": "authToken = \"auth...\""
-                },
-                {
-                  "location": "frontend/src/app/login/login.component.spec.ts:487",
-                  "snippet": "authToken = \"auth...\""
-                },
-                {
-                  "location": "frontend/src/app/login/login.component.spec.ts:496",
-                  "snippet": "authToken = \"auth...\""
-                },
-                {
-                  "location": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts:16",
-                  "snippet": "ONE_PASSWORD = \"bada...\""
-                },
-                {
-                  "location": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts:68",
-                  "snippet": "regToken = \"regT...\""
-                },
-                {
-                  "location": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts:83",
-                  "snippet": "regToken = \"regT...\""
-                },
-                {
-                  "location": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts:95",
-                  "snippet": "regToken = \"regT...\""
-                },
-                {
-                  "location": "frontend/src/app/oauth/oauth.component.spec.ts:91",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "frontend/src/app/oauth/oauth.component.spec.ts:91",
-                  "snippet": "passwordRepeat = \"bW9j...\""
-                },
-                {
-                  "location": "frontend/src/app/oauth/oauth.component.spec.ts:98",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "frontend/src/app/payment/payment.component.spec.ts:351",
-                  "snippet": "token = \"toke...\""
-                },
-                {
-                  "location": "frontend/src/app/register/register.component.spec.ts:162",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/register/register.component.spec.ts:163",
-                  "snippet": "repeatPassword = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/register/register.component.spec.ts:167",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/register/register.component.spec.ts:167",
-                  "snippet": "passwordRepeat = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/register/register.component.spec.ts:204",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/register/register.component.spec.ts:205",
-                  "snippet": "repeatPassword = \"pass...\""
-                },
-                {
-                  "location": "frontend/src/app/Services/keys.service.spec.ts:68",
-                  "snippet": "privateKey = \"priv...\""
-                },
-                {
-                  "location": "frontend/src/app/Services/passkey.service.spec.ts:62",
-                  "snippet": "authToken = \"auth...\""
-                },
-                {
-                  "location": "frontend/src/app/Services/passkey.service.spec.ts:85",
-                  "snippet": "regToken = \"regT...\""
-                },
-                {
-                  "location": "frontend/src/app/Services/two-factor-auth-service.spec.ts:68",
-                  "snippet": "initialToken = \"init...\""
-                },
-                {
-                  "location": "frontend/src/app/Services/two-factor-auth-service.spec.ts:68",
-                  "snippet": "setupToken = \"setu...\""
-                },
-                {
-                  "location": "frontend/src/app/two-factor-auth/two-factor-auth.component.spec.ts:243",
-                  "snippet": "secret = \"supe...\""
-                },
-                {
                   "location": "lib/insecurity.ts:21",
                   "snippet": "privateKey = \"----...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:42",
-                  "snippet": "secret = \"IFTX...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:66",
-                  "snippet": "secret = \"BI6K...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:85",
-                  "snippet": "secret = \"IFTX...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:104",
-                  "snippet": "secret = \"IFTX...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:123",
-                  "snippet": "secret = \"IFTX...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:141",
-                  "snippet": "password = \"EinB...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:142",
-                  "snippet": "totpSecret = \"IFTX...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:156",
-                  "snippet": "password = \"0Y8r...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:182",
-                  "snippet": "secret = \"KDR5...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:214",
-                  "snippet": "secret = \"KDR5...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:240",
-                  "snippet": "secret = \"KDR5...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:257",
-                  "snippet": "secret = \"OJQO...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:266",
-                  "snippet": "secret = \"KDR5...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:291",
-                  "snippet": "password = \"EinB...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:292",
-                  "snippet": "totpSecret = \"IFTX...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:317",
-                  "snippet": "secret = \"KDR5...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:352",
-                  "snippet": "totpSecret = \"KDR5...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:379",
-                  "snippet": "totpSecret = \"KDR5...\""
-                },
-                {
-                  "location": "test/api/2fa.test.ts:412",
-                  "snippet": "totpSecret = \"KDR5...\""
-                },
-                {
-                  "location": "test/api/address.test.ts:24",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/authenticated-users.test.ts:37",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/basket-item.test.ts:24",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/basket.test.ts:33",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/basket.test.ts:115",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/basket.test.ts:172",
-                  "snippet": "password = \"mDLx...\""
-                },
-                {
-                  "location": "test/api/basket.test.ts:198",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/basket.test.ts:222",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/basket.test.ts:241",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/basket.test.ts:252",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/basket.test.ts:263",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/basket.test.ts:274",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/basket.test.ts:286",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/chat.test.ts:277",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/chat.test.ts:346",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/checkKeys.test.ts:35",
-                  "snippet": "privateKey = \"lala...\""
-                },
-                {
-                  "location": "test/api/checkKeys.test.ts:46",
-                  "snippet": "privateKey = \"0x02...\""
-                },
-                {
-                  "location": "test/api/checkKeys.test.ts:57",
-                  "snippet": "privateKey = \"0x83...\""
-                },
-                {
-                  "location": "test/api/checkKeys.test.ts:68",
-                  "snippet": "privateKey = \"0x5b...\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:53",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:73",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:90",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:110",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:134",
-                  "snippet": "password = \"K1f....\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:162",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:189",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:216",
-                  "snippet": "password = \"K1f....\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:251",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:285",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:321",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:343",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/data-export.test.ts:358",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/delivery.test.ts:28",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/delivery.test.ts:54",
-                  "snippet": "password = \"mDLx...\""
-                },
-                {
-                  "location": "test/api/delivery.test.ts:82",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/delivery.test.ts:115",
-                  "snippet": "password = \"mDLx...\""
-                },
-                {
-                  "location": "test/api/deluxe.test.ts:25",
-                  "snippet": "password = \"OhG0...\""
-                },
-                {
-                  "location": "test/api/deluxe.test.ts:40",
-                  "snippet": "password = \"mDLx...\""
-                },
-                {
-                  "location": "test/api/deluxe.test.ts:55",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/deluxe.test.ts:70",
-                  "snippet": "password = \"i am...\""
-                },
-                {
-                  "location": "test/api/deluxe.test.ts:85",
-                  "snippet": "password = \"OhG0...\""
-                },
-                {
-                  "location": "test/api/deluxe.test.ts:110",
-                  "snippet": "password = \"Mr. ...\""
-                },
-                {
-                  "location": "test/api/deluxe.test.ts:128",
-                  "snippet": "password = \"K1f....\""
-                },
-                {
-                  "location": "test/api/deluxe.test.ts:146",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/deluxe.test.ts:165",
-                  "snippet": "password = \"mDLx...\""
-                },
-                {
-                  "location": "test/api/deluxe.test.ts:183",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/deluxe.test.ts:201",
-                  "snippet": "password = \"i am...\""
-                },
-                {
-                  "location": "test/api/erasure-request.test.ts:24",
-                  "snippet": "password = \"kitt...\""
-                },
-                {
-                  "location": "test/api/erasure-request.test.ts:36",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/erasure-request.test.ts:55",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/erasure-request.test.ts:68",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/erasure-request.test.ts:82",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/erasure-request.test.ts:94",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/erasure-request.test.ts:106",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/feedback.test.ts:117",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/feedback.test.ts:143",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/login.test.ts:27",
-                  "snippet": "password = \"kall...\""
-                },
-                {
-                  "location": "test/api/login.test.ts:36",
-                  "snippet": "password = \"kall...\""
-                },
-                {
-                  "location": "test/api/login.test.ts:76",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/login.test.ts:90",
-                  "snippet": "password = \"J6aV...\""
-                },
-                {
-                  "location": "test/api/login.test.ts:104",
-                  "snippet": "password = \"Mr. ...\""
-                },
-                {
-                  "location": "test/api/login.test.ts:118",
-                  "snippet": "password = \"K1f....\""
-                },
-                {
-                  "location": "test/api/login.test.ts:132",
-                  "snippet": "password = \"EinB...\""
-                },
-                {
-                  "location": "test/api/login.test.ts:147",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/login.test.ts:245",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/login.test.ts:267",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/memory.test.ts:32",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/memory.test.ts:53",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/memory.test.ts:66",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/memory.test.ts:78",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/memory.test.ts:93",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/order-history.test.ts:25",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/order-history.test.ts:56",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/order-history.test.ts:69",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/order-history.test.ts:82",
-                  "snippet": "password = \"i am...\""
-                },
-                {
-                  "location": "test/api/order-history.test.ts:97",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/order-history.test.ts:111",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/order-history.test.ts:125",
-                  "snippet": "password = \"i am...\""
-                },
-                {
-                  "location": "test/api/passkey.test.ts:21",
-                  "snippet": "password = \"FeuL...\""
-                },
-                {
-                  "location": "test/api/passkey.test.ts:22",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/password.test.ts:28",
-                  "snippet": "password = \"kuni...\""
-                },
-                {
-                  "location": "test/api/password.test.ts:32",
-                  "snippet": "password = \"kuni...\""
-                },
-                {
-                  "location": "test/api/password.test.ts:44",
-                  "snippet": "password = \"monk...\""
-                },
-                {
-                  "location": "test/api/password.test.ts:95",
-                  "snippet": "password = \"OhG0...\""
-                },
-                {
-                  "location": "test/api/payment.test.ts:20",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/product-review.test.ts:170",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/product-review.test.ts:184",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/profile-image-upload.test.ts:31",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/profile-image-upload.test.ts:48",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/profile-image-upload.test.ts:77",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/profile-image-upload.test.ts:95",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/profile-image-upload.test.ts:110",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/profile-image-upload.test.ts:137",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/profile-image-upload.test.ts:161",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:25",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:37",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:49",
-                  "snippet": "password = \"i am...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:61",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:74",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:87",
-                  "snippet": "password = \"i am...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:102",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:115",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:128",
-                  "snippet": "password = \"i am...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:140",
-                  "snippet": "password = \"i am...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:152",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:166",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:180",
-                  "snippet": "password = \"i am...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:193",
-                  "snippet": "password = \"i am...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:207",
-                  "snippet": "password = \"i am...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:219",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/api/quantity.test.ts:231",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/user-profile.test.ts:21",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/api/user-profile.test.ts:58",
-                  "snippet": "password = \"mDLx...\""
-                },
-                {
-                  "location": "test/api/user.test.ts:52",
-                  "snippet": "password = \"hooo...\""
-                },
-                {
-                  "location": "test/api/user.test.ts:68",
-                  "snippet": "password = \"hooo...\""
-                },
-                {
-                  "location": "test/api/user.test.ts:136",
-                  "snippet": "password = \"hooo...\""
-                },
-                {
-                  "location": "test/api/user.test.ts:154",
-                  "snippet": "password = \"hooo...\""
-                },
-                {
-                  "location": "test/api/user.test.ts:172",
-                  "snippet": "password = \"hooo...\""
-                },
-                {
-                  "location": "test/api/user.test.ts:189",
-                  "snippet": "password = \"does...\""
-                },
-                {
-                  "location": "test/api/user.test.ts:240",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/user.test.ts:289",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/user.test.ts:304",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/user.test.ts:318",
-                  "snippet": "password = \"bW9j...\""
-                },
-                {
-                  "location": "test/api/wallet.test.ts:81",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "test/api/wallet.test.ts:81",
-                  "snippet": "passwordRepeat = \"pass...\""
-                },
-                {
-                  "location": "test/api/wallet.test.ts:86",
-                  "snippet": "password = \"pass...\""
-                },
-                {
-                  "location": "test/cypress/e2e/administration.spec.ts:5",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/b2bOrder.spec.ts:6",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/b2bOrder.spec.ts:37",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/basket.spec.ts:4",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/basket.spec.ts:76",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/cypress/e2e/changePassword.spec.ts:6",
-                  "snippet": "password = \"focu...\""
-                },
-                {
-                  "location": "test/cypress/e2e/changePassword.spec.ts:25",
-                  "snippet": "password = \"OhG0...\""
-                },
-                {
-                  "location": "test/cypress/e2e/changePassword.spec.ts:31",
-                  "snippet": "password = \"slur...\""
-                },
-                {
-                  "location": "test/cypress/e2e/chatbot.spec.ts:8",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/complain.spec.ts:5",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/contact.spec.ts:11",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/contact.spec.ts:43",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/dataErasure.spec.ts:3",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/dataExport.spec.ts:26",
-                  "snippet": "password = \"admu...\""
-                },
-                {
-                  "location": "test/cypress/e2e/deluxe.spec.ts:4",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/cypress/e2e/deluxe.spec.ts:21",
-                  "snippet": "password = \"ncc-...\""
-                },
-                {
-                  "location": "test/cypress/e2e/noSql.spec.ts:8",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/noSql.spec.ts:53",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/noSql.spec.ts:76",
-                  "snippet": "password = \"Mr. ...\""
-                },
-                {
-                  "location": "test/cypress/e2e/noSql.spec.ts:120",
-                  "snippet": "password = \"Mr. ...\""
-                },
-                {
-                  "location": "test/cypress/e2e/passkey.spec.ts:31",
-                  "snippet": "password = \"atta...\""
-                },
-                {
-                  "location": "test/cypress/e2e/passwordHashLeak.spec.ts:3",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/profile.spec.ts:3",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/register.spec.ts:10",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/register.spec.ts:85",
-                  "snippet": "password = \"Ther...\""
-                },
-                {
-                  "location": "test/cypress/e2e/restApi.spec.ts:4",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/restApi.spec.ts:82",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/search.spec.ts:56",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/search.spec.ts:83",
-                  "snippet": "password = \"admi...\""
-                },
-                {
-                  "location": "test/cypress/e2e/totpSetup.spec.ts:6",
-                  "snippet": "password = \"EinB...\""
-                },
-                {
-                  "location": "test/cypress/e2e/totpSetup.spec.ts:7",
-                  "snippet": "totpSecret = \"IFTX...\""
-                },
-                {
-                  "location": "test/cypress/e2e/totpSetup.spec.ts:20",
-                  "snippet": "password = \"K1f....\""
-                },
-                {
-                  "location": "test/server/currentUser.unit.test.ts:53",
-                  "snippet": "password = \"hash...\""
-                },
-                {
-                  "location": "test/server/currentUser.unit.test.ts:57",
-                  "snippet": "password = \"hash...\""
-                },
-                {
-                  "location": "test/server/currentUser.unit.test.ts:63",
-                  "snippet": "password = \"hash...\""
                 }
               ]
             },
@@ -3476,7 +2343,7 @@
         "appliedRule": "RULE-CRYPTO-005",
         "contributingEvidences": [
           {
-            "id": "cd2ef966-9a45-4341-9be6-9deeb23553bb",
+            "id": "eeedd788-c18c-427b-a2bb-f9db7e329321",
             "source": "secrets-crypto-plugin",
             "location": "lib/insecurity.ts:41",
             "type": "Behavior",
@@ -3498,7 +2365,7 @@
             "origin": "code"
           },
           {
-            "id": "5e518119-31e4-4063-a7dc-aee060fc538a",
+            "id": "89783ed8-e7c6-4856-a18c-35fa8f220f88",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -3524,7 +2391,7 @@
         "appliedRule": "RULE-CRYPTO-001",
         "contributingEvidences": [
           {
-            "id": "5d78891c-edbf-4927-9f60-916d14d670c3",
+            "id": "5ed11ead-e6ec-4063-84c2-b8197a23e595",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",
@@ -3537,7 +2404,7 @@
             "origin": "code"
           },
           {
-            "id": "cd2ef966-9a45-4341-9be6-9deeb23553bb",
+            "id": "eeedd788-c18c-427b-a2bb-f9db7e329321",
             "source": "secrets-crypto-plugin",
             "location": "lib/insecurity.ts:41",
             "type": "Behavior",
@@ -3559,7 +2426,7 @@
             "origin": "code"
           },
           {
-            "id": "59c70052-c44f-4279-8814-908f2c0fcfb7",
+            "id": "2c3baf8a-dbcc-4e3f-8f8c-dff16b3be2ae",
             "source": "secrets-crypto-plugin",
             "location": "lib/insecurity.ts:42",
             "type": "Behavior",
@@ -3616,7 +2483,7 @@
             "origin": "code"
           },
           {
-            "id": "5e518119-31e4-4063-a7dc-aee060fc538a",
+            "id": "89783ed8-e7c6-4856-a18c-35fa8f220f88",
             "source": "secrets-crypto-plugin",
             "location": "(project-wide)",
             "type": "Behavior",

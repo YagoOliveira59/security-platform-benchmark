@@ -55,7 +55,7 @@ You need Node 18 or later and git. There are no dependencies to install. `verify
 |---|---|
 | `corpus.json` | The 8 projects, each pinned by commit, with its license and why it is in the corpus. |
 | `labels/` | Blind labels: one per control, with its status, `file:line` evidence and the reason. |
-| `results/` | The engine's output: status per control, the rule applied, its rationale and the evidence behind it. For apps, also the statuses of the run without source readers. |
+| `results/` | The engine's output: status per control, the rule applied, its rationale and the evidence behind it. For apps, also the statuses of the run without source readers. Test code (test folders, `*.test`/`*.spec` files, test-runner configs) is never read, so no evidence comes from it. |
 | `scanner-output/` | The Trivy and KICS SARIF that the infrastructure suite grades. |
 | `floors.json` | The floors the private repository's CI enforces on every push. They only go up (a ratchet). |
 | `score.mjs`, `verify-evidence.mjs` | The scorer and the evidence check. |
